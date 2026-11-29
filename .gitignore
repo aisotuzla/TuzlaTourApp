@@ -46,7 +46,6 @@ android/**/*.jks
 *.sln
 *.sw?
 pannellum-2.5.7/
-docs
 .env
 .env.*
 !.env.example

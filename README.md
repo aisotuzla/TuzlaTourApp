@@ -153,6 +153,8 @@ Read the [Privacy Policy](PRIVACY_POLICY.md) and [Cookie Policy](COOKIE_POLICY.m
 - [Cookie Policy](COOKIE_POLICY.md)
 - [Tuzla Quest Player Manual](QUEST_GAME_MANUAL.md)
 - [Events API security setup](docs/EVENTS_API_SECURITY.md)
+- [Project Documentation (English)](docs/PROJECT_DOCUMENTATION.md)
+- [Projektna dokumentacija (bosanski)](docs/PROJEKTNA_DOKUMENTACIJA.md)
 
 ## Deployment notes
 
