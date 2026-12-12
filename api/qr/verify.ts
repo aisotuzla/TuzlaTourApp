@@ -17,18 +17,14 @@ const distanceMeters = (aLat: number, aLon: number, bLat: number, bLon: number) 
   return 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 };
 
-const parseCoordinates = (payload: string): [number, number] | null => {
-  const match = payload.match(/(?:geo:|@|[?&](?:q|query|ll|center)=)?\s*(-?\d+(?:\.\d+)?)(?:%2[cC]|,)\s*(-?\d+(?:\.\d+)?)/i);
-  if (!match) return null;
-  const lat = Number(match[1]);
-  const lon = Number(match[2]);
-  return Number.isFinite(lat) && lat >= -90 && lat <= 90 &&
-    Number.isFinite(lon) && lon >= -180 && lon <= 180 ? [lat, lon] : null;
-};
-
 export default async function handler(req: Request, res: Response) {
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Access-Control-Allow-Origin', process.env.APP_ORIGIN ?? '*');
+  // Same-origin requests need no CORS header. Set APP_ORIGIN only when a
+  // separately hosted frontend is intentionally allowed to call this API.
+  if (process.env.APP_ORIGIN) {
+    res.setHeader('Access-Control-Allow-Origin', process.env.APP_ORIGIN);
+    res.setHeader('Vary', 'Origin');
+  }
 
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -37,13 +33,8 @@ export default async function handler(req: Request, res: Response) {
 
   const body = req.body as { payload?: unknown; latitude?: unknown; longitude?: unknown } | null;
   const payload = typeof body?.payload === 'string' ? body.payload.trim() : '';
-  const latitude = Number(body?.latitude);
-  const longitude = Number(body?.longitude);
-
-  if (!payload || payload.length > 2048) return res.status(400).json({ error: 'A valid QR payload is required' });
-  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
-      !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-    return res.status(400).json({ error: 'Valid device coordinates are required' });
+  if (!payload || payload.length > 2048) {
+    return res.status(400).json({ error: 'A valid QR payload is required' });
   }
 
   const databaseUrl = process.env.DATABASE_URL;
@@ -52,9 +43,9 @@ export default async function handler(req: Request, res: Response) {
   try {
     const sql = neon(databaseUrl);
     const payloadHash = createHash('sha256').update(payload, 'utf8').digest('hex');
-    const exact = await sql`
+    const rows = await sql`
       select l.id, l.slug, l.name, l.name_bs, l.category, l.latitude, l.longitude,
-             l.image_path, q.radius_meters
+             l.image_path, q.radius_meters, q.gps_required
       from public.qr_codes q
       join public.locations l on l.id = q.location_id
       where q.payload_sha256 = ${payloadHash}
@@ -62,40 +53,45 @@ export default async function handler(req: Request, res: Response) {
       limit 1
     `;
 
-    let location = exact[0] ?? null;
-    let radiusMeters = location ? Number(location.radius_meters) : 20;
-
-    // Existing physical QR stickers may encode a geographic point rather than a
-    // random token. Resolve those legacy coordinate payloads against the POI list.
-    if (!location) {
-      const qrPoint = parseCoordinates(payload);
-      if (qrPoint) {
-        const nearby = await sql`
-          select id, slug, name, name_bs, category, latitude, longitude, image_path
-          from public.locations where is_active = true
-        `;
-        const candidates = nearby.map((item) => ({
-          item,
-          distance: distanceMeters(qrPoint[0], qrPoint[1], Number(item.latitude), Number(item.longitude)),
-        })).sort((a, b) => a.distance - b.distance);
-        if (candidates[0] && candidates[0].distance <= 60) location = candidates[0].item;
-      }
-    }
-
+    const location = rows[0] ?? null;
     if (!location) return res.status(404).json({ ok: false, code: 'qr_not_recognized' });
 
-    const distance = distanceMeters(latitude, longitude, Number(location.latitude), Number(location.longitude));
-    if (distance > radiusMeters) {
-      return res.status(200).json({ ok: false, code: 'outside_radius', distance_meters: Math.round(distance), radius_meters: radiusMeters });
+    const gpsRequired = Boolean(location.gps_required);
+    let distance: number | null = null;
+    const radiusMeters = Number(location.radius_meters);
+
+    if (gpsRequired) {
+      const latitude = Number(body?.latitude);
+      const longitude = Number(body?.longitude);
+      if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
+          !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+        return res.status(400).json({ error: 'Valid device coordinates are required for this QR code' });
+      }
+
+      distance = distanceMeters(
+        latitude, longitude, Number(location.latitude), Number(location.longitude),
+      );
+      if (distance > radiusMeters) {
+        return res.status(200).json({
+          ok: false,
+          code: 'outside_radius',
+          distance_meters: Math.round(distance),
+          radius_meters: radiusMeters,
+        });
+      }
     }
 
     return res.status(200).json({
       ok: true,
       location: {
-        id: location.id, slug: location.slug, name: location.name,
-        name_bs: location.name_bs, category: location.category, image_path: location.image_path,
+        id: location.id,
+        slug: location.slug,
+        name: location.name,
+        name_bs: location.name_bs,
+        category: location.category,
+        image_path: location.image_path,
       },
-      distance_meters: Math.round(distance),
+      distance_meters: distance === null ? null : Math.round(distance),
     });
   } catch (error) {
     console.error('[api/qr/verify]', error);
