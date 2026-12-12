@@ -76,10 +76,19 @@ export default async function handler(req: Request, res: Response) {
       rewards: rewardRows,
     });
   } catch (error) {
-    const databaseCode = typeof error === 'object' && error !== null && 'code' in error
-      ? String((error as { code?: unknown }).code).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
+    const errorRecord = typeof error === 'object' && error !== null ? error as { code?: unknown; message?: unknown; name?: unknown } : {};
+    const databaseCode = typeof errorRecord.code === 'string'
+      ? errorRecord.code.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
       : undefined;
-    console.error('[api/player/progress] Database/auth operation failed:', databaseCode || 'unknown');
-    return res.status(500).json({ error: 'Unable to load player progress', code: 'database_error', database_code: databaseCode });
+    const diagnostic = typeof errorRecord.message === 'string'
+      ? errorRecord.message.replace(/postgres(?:ql)?:\/\/[^\s]+/gi, '[database connection]').replace(/password\s*[:=]\s*[^\s,;]+/gi, 'password=[redacted]').slice(0, 180)
+      : typeof errorRecord.name === 'string' ? errorRecord.name.slice(0, 80) : 'Unknown server error';
+    console.error('[api/player/progress] Database/auth operation failed:', { code: databaseCode || 'unknown', diagnostic });
+    return res.status(500).json({
+      error: 'Unable to load player progress',
+      code: 'database_error',
+      database_code: databaseCode || 'unclassified_database_error',
+      diagnostic,
+    });
   }
 }
