@@ -150,53 +150,57 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
         setMessage(t.signed);
         onAuthenticated?.();
       } else {
-        const { data: current } = await supabase.auth.getSession();
         const metadata = { display_name: displayName.trim() || 'Tuzla Explorer' };
 
-        if (current.session?.user?.is_anonymous) {
-          // Upgrade the current guest identity so previously earned progress stays with the player.
-          const { data, error: updateError } = await supabase.auth.updateUser({
-            email: cleanEmail,
-            password,
+        // Create a normal email/password account. Do not call updateUser() on the
+        // auto-created anonymous guest: Supabase requires email verification
+        // before a password can be added to an anonymous identity, and that
+        // flow was causing email_exists / rate-limit failures for this form.
+        const { data, error: signUpError } = await supabase.auth.signUp({
+          email: cleanEmail,
+          password,
+          options: {
             data: metadata,
-          });
-          if (updateError) throw updateError;
-
-          if (data.user) {
-            const { error: profileError } = await supabase.from('profiles').upsert(
-              { id: data.user.id, display_name: metadata.display_name },
-              { onConflict: 'id' }
-            );
-            if (profileError) throw profileError;
-          }
-          setMessage(t.confirm);
+            emailRedirectTo: window.location.origin,
+          },
+        });
+        if (signUpError) throw signUpError;
+        if (data.session && data.user) {
+          const { error: profileError } = await supabase.from('profiles').upsert(
+            { id: data.user.id, display_name: metadata.display_name },
+            { onConflict: 'id' }
+          );
+          if (profileError) throw profileError;
+          setMessage(t.created);
           onAuthenticated?.();
         } else {
-          const { data, error: signUpError } = await supabase.auth.signUp({
-            email: cleanEmail,
-            password,
-            options: {
-              data: metadata,
-              emailRedirectTo: window.location.origin,
-            },
-          });
-          if (signUpError) throw signUpError;
-          if (data.session && data.user) {
-            const { error: profileError } = await supabase.from('profiles').upsert(
-              { id: data.user.id, display_name: metadata.display_name },
-              { onConflict: 'id' }
-            );
-            if (profileError) throw profileError;
-            setMessage(t.created);
-            onAuthenticated?.();
-          } else {
-            setMessage(t.confirm);
-          }
+          setMessage(t.confirm);
         }
       }
     } catch (err) {
       console.error('[Player auth]', err);
-      setError(err instanceof Error ? err.message : t.generic);
+      const authError = err as { code?: string; message?: string };
+      const code = authError?.code || '';
+      const rawMessage = authError?.message || '';
+      if (code === 'email_exists' || /already registered|already been registered/i.test(rawMessage)) {
+        setError(lang === 'bs'
+          ? 'Ovaj email već ima račun. Izaberite „Prijava” ili „Zaboravljena lozinka?”.'
+          : 'This email already has an account. Choose “Sign in” or “Forgot password?”.');
+      } else if (code === 'invalid_credentials') {
+        setError(lang === 'bs'
+          ? 'Email ili lozinka nisu ispravni. Ako ste zaboravili lozinku, koristite „Zaboravljena lozinka?”.'
+          : 'Email or password is incorrect. If you forgot your password, use “Forgot password?”.');
+      } else if (code === 'email_not_confirmed') {
+        setError(lang === 'bs'
+          ? 'Email adresa još nije potvrđena. Provjerite pristiglu poštu i neželjenu poštu.'
+          : 'Your email is not confirmed yet. Check your inbox and spam folder.');
+      } else if (code === 'over_email_send_rate_limit' || /email rate limit exceeded/i.test(rawMessage)) {
+        setError(lang === 'bs'
+          ? 'Previše email poruka poslano je u kratkom roku. Sačekajte prije novog pokušaja.'
+          : 'Too many emails were sent in a short time. Please wait before trying again.');
+      } else {
+        setError(rawMessage || t.generic);
+      }
     } finally {
       setBusy(false);
     }
