@@ -130,3 +130,120 @@ insert into public.reward_catalog (id,title,description,reward_type,phase_id) va
 on conflict (id) do update set title=excluded.title,description=excluded.description,reward_type=excluded.reward_type,phase_id=excluded.phase_id;
 
 -- Application tables are server-only. Do not grant anon/authenticated access.
+
+
+-- Atomic, server-authoritative Quest claim. The caller must first validate the
+-- Supabase JWT and pass its subject UUID; clients cannot call this SQL directly.
+create or replace function public.complete_tuzla_quest(
+  p_auth_subject uuid,
+  p_quest_id text,
+  p_qr_payload text,
+  p_lat double precision,
+  p_lon double precision
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v_player public.players%rowtype;
+  v_quest public.quests%rowtype;
+  v_location public.locations%rowtype;
+  v_qr public.qr_codes%rowtype;
+  v_distance double precision;
+  v_completed_count integer;
+  v_phase_count integer;
+  v_completion_id uuid;
+  v_xp_total integer;
+begin
+  if p_auth_subject is null or p_quest_id is null or p_qr_payload is null
+     or length(p_qr_payload) = 0 or length(p_qr_payload) > 2048 then
+    return jsonb_build_object('ok',false,'code','invalid_request');
+  end if;
+  if p_lat is null or p_lon is null or p_lat not between -90 and 90 or p_lon not between -180 and 180 then
+    return jsonb_build_object('ok',false,'code','invalid_gps');
+  end if;
+
+  insert into public.players(auth_provider,auth_subject)
+  values ('supabase',p_auth_subject)
+  on conflict (auth_provider,auth_subject) do update set updated_at=now()
+  returning * into v_player;
+  if not v_player.is_active then
+    return jsonb_build_object('ok',false,'code','player_inactive');
+  end if;
+
+  select * into v_quest from public.quests
+  where id=p_quest_id and is_active=true;
+  if not found then return jsonb_build_object('ok',false,'code','quest_not_found'); end if;
+
+  -- A phase is unlocked only after every quest in all earlier phases is complete.
+  select count(*) into v_completed_count
+  from public.quests q
+  where q.is_active=true and q.phase_id < v_quest.phase_id
+    and not exists (
+      select 1 from public.quest_completions c
+      where c.player_id=v_player.id and c.quest_id=q.id
+    );
+  if v_completed_count > 0 then
+    return jsonb_build_object('ok',false,'code','phase_locked');
+  end if;
+
+  if exists(select 1 from public.quest_completions where player_id=v_player.id and quest_id=p_quest_id) then
+    return jsonb_build_object('ok',false,'code','already_completed');
+  end if;
+
+  select * into v_location from public.locations
+  where id=v_quest.location_id and is_active=true;
+  select * into v_qr from public.qr_codes
+  where location_id=v_quest.location_id
+    and payload_sha256=encode(digest(p_qr_payload,'sha256'),'hex')
+    and is_active=true
+  limit 1;
+  if not found then return jsonb_build_object('ok',false,'code','qr_not_recognized'); end if;
+
+  v_distance := 6371000 * 2 * asin(sqrt(
+    power(sin(radians(p_lat-v_location.latitude)/2),2) +
+    cos(radians(v_location.latitude))*cos(radians(p_lat))*
+    power(sin(radians(p_lon-v_location.longitude)/2),2)
+  ));
+  if v_distance > least(v_quest.geofence_radius_meters,v_qr.radius_meters) then
+    return jsonb_build_object('ok',false,'code','outside_radius',
+      'distance_meters',round(v_distance)::integer,
+      'radius_meters',least(v_quest.geofence_radius_meters,v_qr.radius_meters));
+  end if;
+
+  insert into public.quest_completions(player_id,quest_id,location_id,qr_code_id,xp_awarded,distance_meters)
+  values(v_player.id,v_quest.id,v_location.id,v_qr.id,v_quest.xp_reward,v_distance)
+  returning id into v_completion_id;
+
+  insert into public.xp_ledger(player_id,amount,event_type,event_key,quest_completion_id,metadata)
+  values(v_player.id,v_quest.xp_reward,'quest_completion','quest:'||v_player.id::text||':'||v_quest.id,
+         v_completion_id,jsonb_build_object('quest_id',v_quest.id,'phase_id',v_quest.phase_id));
+
+  if v_quest.reward_key is not null then
+    insert into public.player_rewards(player_id,reward_id,source_completion_id)
+    values(v_player.id,v_quest.reward_key,v_completion_id)
+    on conflict(player_id,reward_id) do nothing;
+  end if;
+
+  select coalesce(sum(amount),0)::integer into v_xp_total
+  from public.xp_ledger where player_id=v_player.id;
+  select count(*) into v_phase_count
+  from public.quests q
+  where q.phase_id=v_quest.phase_id and q.is_active=true
+    and exists(select 1 from public.quest_completions c where c.player_id=v_player.id and c.quest_id=q.id);
+
+  return jsonb_build_object(
+    'ok',true,'code','completed','quest_id',v_quest.id,
+    'xp_awarded',v_quest.xp_reward,'xp_total',v_xp_total,
+    'level',floor(v_xp_total/500.0)::integer+1,
+    'phase_id',v_quest.phase_id,'phase_completed',
+    v_phase_count=(select count(*) from public.quests where phase_id=v_quest.phase_id and is_active=true),
+    'distance_meters',round(v_distance)::integer
+  );
+exception when unique_violation then
+  return jsonb_build_object('ok',false,'code','already_completed');
+end;
+$$;
+
+revoke all on function public.complete_tuzla_quest(uuid,text,text,double precision,double precision) from public, anon, authenticated;
