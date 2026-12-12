@@ -266,26 +266,9 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
         const gpsFix = await getGpsFix();
 
-        // 25m GPS Range Check: task is done when qr code and gps in range of 25m from POI location is matched
-        const coords = QUEST_TARGET_COORDS[target.id];
-        if (gpsFix && coords) {
-          const dist = getDistance(gpsFix.lat, gpsFix.lon, coords.lat, coords.lon);
-          if (dist > 25) {
-            setScannerFeedback({
-              text: lang === 'bs'
-                ? `Nalazite se izvan dometa (${Math.round(dist)}m). Morate biti unutar 25m od lokacije!`
-                : lang === 'de'
-                  ? `Zu weit entfernt (${Math.round(dist)}m). Maximal 25m Entfernung erlaubt!`
-                  : `You are out of range (${Math.round(dist)}m). You must be within 25m of the location!`,
-              type: 'error'
-            });
-            setTimeout(() => {
-              setScannerFeedback(null);
-              scanInProgressRef.current = false;
-            }, 4000);
-            return;
-          }
-        }
+        // Supabase is the source of truth for the 20m geofence. Do not reject
+        // locally using a second radius: the server returns the measured distance
+        // and configured radius and is the only authority that awards XP.
 
         let completion: { ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number };
         try {
