@@ -36,7 +36,7 @@ create table if not exists public.quests (
   description jsonb not null default '{}'::jsonb,
   xp_reward integer not null default 100 check (xp_reward >= 0),
   sort_order smallint not null,
-  geofence_radius_meters integer not null default 20 check (geofence_radius_meters between 1 and 1000),
+  geofence_radius_meters integer not null default 20 check (geofence_radius_meters = 20),
   reward_key text,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
