@@ -401,7 +401,7 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
 
   // Persist Walking to Health statistics in Neon; no rewards or XP are issued here.
   useEffect(() => {
-    if (!isHydrated || !remoteLoadedRef.current || totalSteps === 0) return;
+    if (!isHydrated || !remoteLoadedRef.current) return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) return;
 
     const timer = setTimeout(async () => {
