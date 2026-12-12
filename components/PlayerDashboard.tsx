@@ -454,10 +454,21 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
         headers: { Authorization: `Bearer ${playerSession.access_token}` },
         cache: 'no-store',
       });
-      const dashboardData = await response.json();
+      const responseText = await response.text();
+      let dashboardData: any = {};
+      try {
+        dashboardData = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        dashboardData = { error: responseText.slice(0, 160) || 'The player service returned an invalid response.' };
+      }
       if (!response.ok) {
-        const detail = Array.isArray(dashboardData?.missing) ? dashboardData.missing.join(', ') : dashboardData?.database_code;
-        throw new Error([dashboardData?.error || 'Unable to load player progress.', detail].filter(Boolean).join(' — '));
+        const details = [
+          dashboardData?.code,
+          Array.isArray(dashboardData?.missing) ? dashboardData.missing.join(', ') : null,
+          typeof dashboardData?.database_code === 'string' ? dashboardData.database_code : null,
+          typeof dashboardData?.diagnostic === 'string' ? dashboardData.diagnostic : null,
+        ].filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
+        throw new Error([dashboardData?.error || 'Unable to load player progress.', ...details].join(' — '));
       }
 
       const xpTotal = Number(dashboardData.xp_total || 0);
