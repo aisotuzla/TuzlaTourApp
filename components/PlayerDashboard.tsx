@@ -455,7 +455,10 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
         cache: 'no-store',
       });
       const dashboardData = await response.json();
-      if (!response.ok) throw new Error(dashboardData?.error || 'Unable to load player progress.');
+      if (!response.ok) {
+        const detail = Array.isArray(dashboardData?.missing) ? dashboardData.missing.join(', ') : dashboardData?.database_code;
+        throw new Error([dashboardData?.error || 'Unable to load player progress.', detail].filter(Boolean).join(' — '));
+      }
 
       const xpTotal = Number(dashboardData.xp_total || 0);
       const level = Number(dashboardData.level || 1);
