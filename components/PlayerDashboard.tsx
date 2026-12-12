@@ -745,8 +745,8 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               </h3>
               <p className="text-xs text-slate-300 font-medium max-w-sm mx-auto">
                 {lang === 'bs'
-                  ? 'Pratite kompas, priđite unutar 25m od lokacije i skenirajte QR kod za osvajanje nagrade i prelazak u novu fazu!'
-                  : 'Follow the compass, get within 25m of the location and scan the QR code to win rewards and advance!'}
+                  ? 'Pratite kompas, priđite unutar 20m od lokacije i skenirajte QR kod za osvajanje nagrade i prelazak u novu fazu!'
+                  : 'Follow the compass, get within 20m of the location and scan the QR code to win rewards and advance!'}
               </p>
             </div>
             <button
