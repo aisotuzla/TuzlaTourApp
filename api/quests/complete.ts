@@ -27,10 +27,16 @@ export default async function handler(req: Request, res: Response) {
   }
 
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
   const databaseUrl = process.env.DATABASE_URL;
-  if (!supabaseUrl || !supabaseKey || !databaseUrl) {
-    return res.status(503).json({ ok: false, code: 'service_not_configured' });
+  const missing = [
+    !supabaseUrl ? 'SUPABASE_URL or VITE_SUPABASE_URL' : null,
+    !supabaseKey ? 'SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY' : null,
+    !databaseUrl ? 'DATABASE_URL' : null,
+  ].filter(Boolean);
+  if (missing.length) {
+    console.error('[api/quests/complete] Missing configuration:', missing);
+    return res.status(503).json({ ok: false, code: 'service_not_configured', missing });
   }
 
   try {
@@ -48,7 +54,10 @@ export default async function handler(req: Request, res: Response) {
     `;
     return res.status(200).json(rows[0]?.result ?? { ok: false, code: 'empty_response' });
   } catch (error) {
-    console.error('[api/quests/complete]', error);
-    return res.status(500).json({ ok: false, code: 'quest_completion_failed' });
+    const databaseCode = typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
+      : undefined;
+    console.error('[api/quests/complete] Database/auth operation failed:', databaseCode || 'unknown');
+    return res.status(500).json({ ok: false, code: 'database_error', database_code: databaseCode });
   }
 }
