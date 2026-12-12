@@ -190,11 +190,22 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
       if (mode === 'signin') {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
         if (signInError) throw signInError;
+        try { localStorage.removeItem('tuzla_pending_player_email'); } catch { /* ignore storage errors */ }
+        setPendingPasswordSetup(false);
+        setAuthStage('credentials');
         setMessage(t.signed);
         onAuthenticated?.();
       } else if (authStage === 'set-password') {
         const { error: passwordError } = await supabase.auth.updateUser({ password });
         if (passwordError) throw passwordError;
+        const { data: currentUser } = await supabase.auth.getUser();
+        if (currentUser.user) {
+          const { error: profileError } = await supabase.from('profiles').upsert(
+            { id: currentUser.user.id, display_name: displayName.trim() || 'Tuzla Explorer' },
+            { onConflict: 'id' }
+          );
+          if (profileError) throw profileError;
+        }
         try { localStorage.removeItem('tuzla_pending_player_email'); } catch { /* ignore storage errors */ }
         setPendingPasswordSetup(false);
         setAuthStage('credentials');
@@ -210,10 +221,10 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
           // Preserve the guest's existing quest/XP rows by linking the email
           // identity to this same anonymous user. Supabase requires email
           // verification before a password can be added.
-          const { error: linkError } = await supabase.auth.updateUser({
-            email: cleanEmail,
-            data: metadata,
-          });
+          const { error: linkError } = await supabase.auth.updateUser(
+            { email: cleanEmail, data: metadata },
+            { emailRedirectTo: window.location.origin }
+          );
           if (linkError) throw linkError;
           try { localStorage.setItem('tuzla_pending_player_email', cleanEmail); } catch { /* ignore storage errors */ }
           setEmail(cleanEmail);
@@ -392,7 +403,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
                 )}
                 <label className="grid gap-1 text-[11px] font-bold text-slate-600">
                   {t.email}
-                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required disabled={authStage === 'set-password'} className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60" />
                 </label>
                 <label className="grid gap-1 text-[11px] font-bold text-slate-600">
                   {t.password}
@@ -400,7 +411,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
                 </label>
                 <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
                   <button type="submit" disabled={busy} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-800 px-4 py-2 text-xs font-black text-white shadow-md hover:from-blue-600 hover:to-blue-700 disabled:opacity-50">
-                    <LockKeyhole className="h-3.5 w-3.5" /> {busy ? t.working : mode === 'signup' ? t.createAction : t.signInAction}
+                    <LockKeyhole className="h-3.5 w-3.5" /> {busy ? t.working : authStage === 'set-password' ? (lang === 'bs' ? 'Sačuvaj lozinku' : 'Save password') : mode === 'signup' ? t.createAction : t.signInAction}
                   </button>
                   {mode === 'signin' && (
                     <button type="button" onClick={handleResetPassword} disabled={busy} className="text-xs font-bold text-blue-700 underline underline-offset-2 disabled:opacity-50">
