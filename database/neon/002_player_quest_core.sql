@@ -30,6 +30,8 @@ create table if not exists public.quests (
   id text primary key,
   phase_id smallint not null references public.quest_phases(id),
   location_id text not null unique references public.locations(id),
+  target_latitude double precision not null check (target_latitude between -90 and 90),
+  target_longitude double precision not null check (target_longitude between -180 and 180),
   title jsonb not null,
   description jsonb not null default '{}'::jsonb,
   xp_reward integer not null default 100 check (xp_reward >= 0),
@@ -109,20 +111,20 @@ insert into public.quest_phases (id, slug, title, description, sort_order, badge
 (4,'grand-finale','{"en":"Winner of Salt City","bs":"Pobjednik Slanog Grada"}','{"en":"The final destination of Tuzla Quest.","bs":"Završna destinacija Tuzla Questa."}',4,'grand_finale')
 on conflict (id) do update set slug=excluded.slug,title=excluded.title,description=excluded.description,sort_order=excluded.sort_order,badge_key=excluded.badge_key;
 
-insert into public.quests (id,phase_id,location_id,title,description,xp_reward,sort_order,reward_key) values
-('trg_slobode',1,'freedom-square','{"en":"Freedom Square","bs":"Trg slobode"}','{"en":"The largest city square in Bosnia and Herzegovina, centered around the landmark fountain.","bs":"Najveći gradski trg u Bosni i Hercegovini, sa prepoznatljivom centralnom fontanom."}',100,1,null),
-('stara_cesma',1,'drinking-fountain','{"en":"Old Town Fountain","bs":"Stara česma"}','{"en":"Historic stone public fountain dating back to the late 19th century.","bs":"Historijska kamena javna česma iz kasnog 19. stoljeća."}',100,2,null),
-('kapija',1,'kapija','{"en":"Kapija Memorial","bs":"Memorijal Kapija"}','{"en":"Memorial honoring the young people killed on 25 May 1995.","bs":"Spomenik mladima stradalim 25. maja 1995. godine."}',100,3,null),
-('mesa_selimovic',1,'mesa-selimovic','{"en":"Meša Selimović Monument","bs":"Spomenik Meši Selimoviću"}','{"en":"Monument to Tuzla-born writer Meša Selimović and painter Ismet Mujezinović.","bs":"Spomenik tuzlanskom književniku Meši Selimoviću i slikaru Ismetu Mujezinoviću."}',100,4,null),
-('tvrtko_park',2,'king-tvrtko-i','{"en":"King Tvrtko Park","bs":"Park kralja Tvrtka"}','{"en":"Monument of the first King of Bosnia, Tvrtko I Kotromanić.","bs":"Spomenik prvom bosanskom kralju Tvrtku I Kotromaniću."}',100,1,'tvrtko_scratch_card'),
-('palacinkara',2,'panckaces-house-bagi','{"en":"Bagi Crêperie","bs":"Palačinkara kod Bagija"}','{"en":"Local sweet gastronomy destination in the pedestrian core.","bs":"Poznata lokalna gastronomska destinacija u pješačkoj zoni."}',100,2,null),
-('salt_square',2,'salt-square','{"en":"Salt Square","bs":"Soni trg"}','{"en":"Archaeological square celebrating Tuzla’s salt-extraction heritage.","bs":"Arheološki trg posvećen tuzlanskoj tradiciji eksploatacije soli."}',100,3,null),
-('panonika',3,'pannonian-lakes','{"en":"Pannonian Salt Lakes","bs":"Panonska jezera"}','{"en":"Salt lakes in the city center with mineral water and pebble beaches.","bs":"Slana jezera u centru grada sa mineralnom vodom i šljunčanim plažama."}',100,1,null),
-('slapovi',3,'slapovi','{"en":"Saline Waterfalls","bs":"Slani slapovi"}','{"en":"Therapeutic saline waterfalls within the Pannonian complex.","bs":"Slani slapovi u sklopu kompleksa Panonika."}',100,2,null),
-('slana_banja',3,'slana-banja','{"en":"Slana Banja Park","bs":"Park Slana Banja"}','{"en":"Forested memorial park with walking avenues and viewpoints.","bs":"Šumski memorijalni park sa šetalištima i vidikovcima."}',100,3,null),
-('atelje_ismet',3,'atelje-ismet-mujezinovic','{"en":"Atelier Ismet Mujezinović","bs":"Atelje Ismet Mujezinović"}','{"en":"Preserved studio and gallery of a major Bosnian artist.","bs":"Sačuvani atelje i galerija jednog od najznačajnijih bh. umjetnika."}',100,4,null),
-('bingo_city_centar',4,'bingo-city-center','{"en":"Bingo City Center","bs":"Bingo City Centar"}','{"en":"Modern retail, cinema and gathering hub marking the quest finale.","bs":"Savremeni trgovački, kino i društveni centar koji označava finale potrage."}',100,1,'grand_finale_badge')
-on conflict (id) do update set phase_id=excluded.phase_id,location_id=excluded.location_id,title=excluded.title,description=excluded.description,xp_reward=excluded.xp_reward,sort_order=excluded.sort_order,reward_key=excluded.reward_key;
+insert into public.quests (id,phase_id,location_id,target_latitude,target_longitude,title,description,xp_reward,sort_order,reward_key) values
+('trg_slobode',1,'freedom-square',44.5395175,18.6749037,'{"en":"Freedom Square","bs":"Trg slobode"}','{"en":"The largest city square in Bosnia and Herzegovina, centered around the landmark fountain.","bs":"Najveći gradski trg u Bosni i Hercegovini, sa prepoznatljivom centralnom fontanom."}',100,1,null),
+('stara_cesma',1,'drinking-fountain',44.5389820,18.6755800,'{"en":"Old Town Fountain","bs":"Stara česma"}','{"en":"Historic stone public fountain dating back to the late 19th century.","bs":"Historijska kamena javna česma iz kasnog 19. stoljeća."}',100,2,null),
+('kapija',1,'kapija',44.5386300,18.6768050,'{"en":"Kapija Memorial","bs":"Memorijal Kapija"}','{"en":"Memorial honoring the young people killed on 25 May 1995.","bs":"Spomenik mladima stradalim 25. maja 1995. godine."}',100,3,null),
+('mesa_selimovic',1,'mesa-selimovic',44.5370993,18.6781216,'{"en":"Meša Selimović Monument","bs":"Spomenik Meši Selimoviću"}','{"en":"Monument to Tuzla-born writer Meša Selimović and painter Ismet Mujezinović.","bs":"Spomenik tuzlanskom književniku Meši Selimoviću i slikaru Ismetu Mujezinoviću."}',100,4,null),
+('tvrtko_park',2,'king-tvrtko-i',44.5380826,18.6783327,'{"en":"King Tvrtko Park","bs":"Park kralja Tvrtka"}','{"en":"Monument of the first King of Bosnia, Tvrtko I Kotromanić.","bs":"Spomenik prvom bosanskom kralju Tvrtku I Kotromaniću."}',100,1,'tvrtko_scratch_card'),
+('palacinkara',2,'panckaces-house-bagi',44.5383762,18.6775339,'{"en":"Bagi Crêperie","bs":"Palačinkara kod Bagija"}','{"en":"Local sweet gastronomy destination in the pedestrian core.","bs":"Poznata lokalna gastronomska destinacija u pješačkoj zoni."}',100,2,null),
+('salt_square',2,'salt-square',44.5382182,18.6759398,'{"en":"Salt Square","bs":"Soni trg"}','{"en":"Archaeological square celebrating Tuzla’s salt-extraction heritage.","bs":"Arheološki trg posvećen tuzlanskoj tradiciji eksploatacije soli."}',100,3,null),
+('panonika',3,'pannonian-lakes',44.5390760,18.6794880,'{"en":"Pannonian Salt Lakes","bs":"Panonska jezera"}','{"en":"Salt lakes in the city center with mineral water and pebble beaches.","bs":"Slana jezera u centru grada sa mineralnom vodom i šljunčanim plažama."}',100,1,null),
+('slapovi',3,'slapovi',44.5404243,18.6819408,'{"en":"Saline Waterfalls","bs":"Slani slapovi"}','{"en":"Therapeutic saline waterfalls within the Pannonian complex.","bs":"Slani slapovi u sklopu kompleksa Panonika."}',100,2,null),
+('slana_banja',3,'slana-banja',44.5369610,18.6879830,'{"en":"Slana Banja Park","bs":"Park Slana Banja"}','{"en":"Forested memorial park with walking avenues and viewpoints.","bs":"Šumski memorijalni park sa šetalištima i vidikovcima."}',100,3,null),
+('atelje_ismet',3,'atelje-ismet-mujezinovic',44.5371465,18.6810454,'{"en":"Atelier Ismet Mujezinović","bs":"Atelje Ismet Mujezinović"}','{"en":"Preserved studio and gallery of a major Bosnian artist.","bs":"Sačuvani atelje i galerija jednog od najznačajnijih bh. umjetnika."}',100,4,null),
+('bingo_city_centar',4,'bingo-city-center',44.5321770,18.6517430,'{"en":"Bingo City Center","bs":"Bingo City Centar"}','{"en":"Modern retail, cinema and gathering hub marking the quest finale.","bs":"Savremeni trgovački, kino i društveni centar koji označava finale potrage."}',100,1,'grand_finale_badge')
+on conflict (id) do update set phase_id=excluded.phase_id,location_id=excluded.location_id,target_latitude=excluded.target_latitude,target_longitude=excluded.target_longitude,title=excluded.title,description=excluded.description,xp_reward=excluded.xp_reward,sort_order=excluded.sort_order,reward_key=excluded.reward_key;
 
 insert into public.reward_catalog (id,title,description,reward_type,phase_id) values
 ('tvrtko_scratch_card','{"en":"King Tvrtko Scratch Card","bs":"Grebalica kralja Tvrtka"}','{"en":"Digital scratch-card reward unlocked at King Tvrtko Park.","bs":"Digitalna grebalica koja se otključava u Parku kralja Tvrtka."}','digital',2),
@@ -203,8 +205,8 @@ begin
 
   v_distance := 6371000 * 2 * asin(sqrt(
     power(sin(radians(p_lat-v_location.latitude)/2),2) +
-    cos(radians(v_location.latitude))*cos(radians(p_lat))*
-    power(sin(radians(p_lon-v_location.longitude)/2),2)
+    cos(radians(v_quest.target_latitude))*cos(radians(p_lat))*
+    power(sin(radians(p_lon-v_quest.target_longitude)/2),2)
   ));
   if v_distance > least(v_quest.geofence_radius_meters,v_qr.radius_meters) then
     return jsonb_build_object('ok',false,'code','outside_radius',
