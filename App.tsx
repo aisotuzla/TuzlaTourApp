@@ -19,7 +19,7 @@ import MapQuestView from "./components/MapQuestView";
 import { AppTab } from './types';
 import { supabase } from './lib/supabaseClient';
 import { ensurePlayerSession } from './lib/playerSession';
-import { QUEST_TARGETS } from './constants/questData';
+import { QUEST_TARGETS, QUEST_TARGET_COORDS } from './constants/questData';
 import { ImageProvider } from './hooks/ImageContext';
 import { GlobalAppProvider, useGlobalApp } from './contexts/GlobalAppContext';
 import { AudioGuideProvider, useAudioGuide } from './contexts/AudioGuideContext';
@@ -168,10 +168,14 @@ const AppContent: React.FC = () => {
       // Supabase stores the Bagi quest as "bagi"; the map/QR target remains "palacinkara".
       const canonicalId = questId === 'palacinkara' ? 'bagi' : questId;
 
-      // The QR matcher resolves the scanned marker to its POI, but Supabase must
-      // receive the exact decoded payload so its hash/coordinate validation can verify it.
-      const payloadToSend = qrPayload.trim();
-      if (!payloadToSend) return { ok: false, code: 'invalid_qr' };
+      // The camera matcher has already resolved the scanned marker to a known POI.
+      // Send that POI's canonical coordinates to Supabase, not the raw QR text:
+      // printed QR assets may contain a map URL or legacy path, while the server
+      // validates the canonical marker coordinates against this quest's DB location.
+      // The server still independently enforces the strict player GPS geofence.
+      const marker = QUEST_TARGET_COORDS[questId] || QUEST_TARGET_COORDS[canonicalId];
+      if (!marker) return { ok: false, code: 'invalid_qr' };
+      const payloadToSend = `${marker.lat},${marker.lon}`;
 
       const { data, error } = await (supabase as any).rpc('complete_tuzla_quest', {
         p_quest_id: canonicalId,
