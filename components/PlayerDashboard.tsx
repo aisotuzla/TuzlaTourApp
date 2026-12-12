@@ -24,16 +24,13 @@ import {
   Zap,
   Footprints,
   Activity,
-  Share2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Preferences } from '@capacitor/preferences';
 
 import { supabase } from '../lib/supabaseClient';
-import PlayerAuthPanel from './PlayerAuthPanel';
 import { ensurePlayerSession } from '../lib/playerSession';
 import { parsePhaseNumberMap, STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine';
-import { getSocialShareLinks, shareQuestNativeOrCopy } from '../utils/shareQuestResults';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 import { Language } from '../types';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
@@ -425,8 +422,6 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   }, []);
 
   const [activeRewardHtml, setActiveRewardHtml] = useState<{ url: string; title: string } | null>(null);
-  const [showShareMenu, setShowShareMenu] = useState(false);
-  const [shareCopied, setShareCopied] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
 
   // 5. FAQ State
@@ -679,93 +674,20 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               </div>
             </div>
 
-            {/* Refresh & Share Buttons & ID */}
-            <div className="flex flex-col items-end gap-2">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const payload = {
-                      lang,
-                      xpTotal: (data?.xp_total || 0) + stepBonusXp,
-                      level: data?.level || 1,
-                      questsCompleted: data?.quests_completed || ledger.length,
-                      steps: stepStats.totalSteps,
-                      distanceMeters: stepStats.totalDistanceMeters,
-                    };
-                    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-                      await shareQuestNativeOrCopy(payload);
-                    } else {
-                      setShowShareMenu((prev) => !prev);
-                    }
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/40 bg-amber-400/20 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/30 active:scale-95 transition-all shadow-xs"
-                  title={lang === 'bs' ? 'Podijeli rezultat' : 'Share results'}
-                >
-                  <Share2 size={14} />
-                  <span>{lang === 'bs' ? 'Podijeli' : lang === 'de' ? 'Teilen' : lang === 'tr' ? 'Paylaş' : 'Share'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    void loadDashboard();
-                  }}
-                  disabled={loading}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20 active:scale-95 transition-all disabled:opacity-50 shadow-xs"
-                  title={t.refresh}
-                >
-                  <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-                  <span>{t.refresh}</span>
-                </button>
-              </div>
-              {showShareMenu && (() => {
-                const links = getSocialShareLinks({
-                  lang,
-                  xpTotal: (data?.xp_total || 0) + stepBonusXp,
-                  level: data?.level || 1,
-                  questsCompleted: data?.quests_completed || ledger.length,
-                  steps: stepStats.totalSteps,
-                  distanceMeters: stepStats.totalDistanceMeters,
-                });
-                return (
-                  <div className="flex flex-wrap items-center justify-end gap-1.5 rounded-xl bg-slate-950/80 border border-white/15 px-2.5 py-1.5 backdrop-blur-md">
-                    <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-emerald-600/90 px-2 py-1 text-[10px] font-black text-white hover:bg-emerald-500">WhatsApp</a>
-                    <a href={links.facebook} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-blue-600/90 px-2 py-1 text-[10px] font-black text-white hover:bg-blue-500">Facebook</a>
-                    <a href={links.x} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-slate-800 px-2 py-1 text-[10px] font-black text-white hover:bg-slate-700">X</a>
-                    <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-sky-700 px-2 py-1 text-[10px] font-black text-white hover:bg-sky-600">LinkedIn</a>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        const res = await shareQuestNativeOrCopy({
-                          lang,
-                          xpTotal: (data?.xp_total || 0) + stepBonusXp,
-                          level: data?.level || 1,
-                          questsCompleted: data?.quests_completed || ledger.length,
-                          steps: stepStats.totalSteps,
-                          distanceMeters: stepStats.totalDistanceMeters,
-                        });
-                        if (res === 'copied') {
-                          setShareCopied(true);
-                          setTimeout(() => setShareCopied(false), 2000);
-                        }
-                      }}
-                      className="rounded-lg bg-white/15 px-2 py-1 text-[10px] font-black text-amber-200 hover:bg-white/25"
-                    >
-                      {shareCopied ? (lang === 'bs' ? 'Kopirano!' : 'Copied!') : (lang === 'bs' ? 'Kopiraj' : 'Copy')}
-                    </button>
-                  </div>
-                );
-              })()}
-              {guestId && (
-                <span className="text-[10px] font-mono text-blue-200/70">
-                  ID: {guestId.slice(0, 8)}…
-                </span>
-              )}
-            </div>
+            {/* Dashboard refresh only */}
+            <button
+              type="button"
+              onClick={() => { void loadDashboard(); }}
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20 active:scale-95 transition-all disabled:opacity-50 shadow-xs"
+              title={t.refresh}
+            >
+              <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+              <span>{t.refresh}</span>
+            </button>
           </div>
         </section>
 
-        <PlayerAuthPanel lang={lang} onAuthenticated={() => { void loadDashboard(); }} />
 
         {dashboardError && (
           <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
