@@ -26,7 +26,7 @@ create table if not exists public.qr_codes (
   label text,
   payload_sha256 text not null unique check (payload_sha256 ~ '^[a-f0-9]{64}$'),
   gps_required boolean not null default true,
-  radius_meters integer not null default 20 check (radius_meters between 1 and 1000),
+  radius_meters integer not null default 20 check (radius_meters = 20),
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
