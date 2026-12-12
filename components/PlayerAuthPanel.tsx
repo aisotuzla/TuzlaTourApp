@@ -123,6 +123,19 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    try {
+      const pendingEmail = localStorage.getItem('tuzla_pending_player_email')?.trim().toLowerCase();
+      if (pendingEmail) {
+        setEmail(pendingEmail);
+        setPendingPasswordSetup(true);
+        setAuthStage('verify-email');
+      }
+    } catch {
+      // Continue with the normal sign-in form if storage is unavailable.
+    }
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     supabase.auth.getSession().then(({ data }) => {
       if (mounted) setSession(data.session);
