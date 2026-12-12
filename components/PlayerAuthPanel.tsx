@@ -22,6 +22,12 @@ const copy = {
     switchToCreate: 'New here? Create an account',
     email: 'Email address',
     password: 'Password (at least 8 characters)',
+    linkSent: 'We sent a verification link to this email. Open it, return to the app, then set your password.',
+    verifyReturn: 'After confirming your email, return here. The app will then let you set your password.',
+    emailVerified: 'Email verified. Set your password to finish creating the account.',
+    confirmedButton: 'I confirmed my email',
+    waiting: 'Confirmation is not detected yet. Open the email link, then try again.',
+    savePassword: 'Save password',
     name: 'Explorer name (optional)',
     signOut: 'Sign out',
     working: 'Please wait…',
@@ -46,6 +52,12 @@ const copy = {
     switchToCreate: 'Nemate račun? Kreirajte ga',
     email: 'Email adresa',
     password: 'Lozinka (najmanje 8 znakova)',
+    linkSent: 'Poslali smo link za potvrdu na ovaj email. Otvorite ga, vratite se u aplikaciju i zatim postavite lozinku.',
+    verifyReturn: 'Nakon potvrde emaila vratite se ovdje. Aplikacija će zatim omogućiti postavljanje lozinke.',
+    emailVerified: 'Email je potvrđen. Sada postavite lozinku da završite registraciju.',
+    confirmedButton: 'Potvrdio sam email',
+    waiting: 'Potvrda još nije registrovana. Otvorite link iz emaila pa pokušajte ponovo.',
+    savePassword: 'Sačuvaj lozinku',
     name: 'Ime istraživača (opcionalno)',
     signOut: 'Odjava',
     working: 'Sačekajte…',
@@ -70,6 +82,12 @@ const copy = {
     switchToCreate: 'Neu hier? Konto erstellen',
     email: 'E-Mail-Adresse',
     password: 'Passwort (mindestens 8 Zeichen)',
+    linkSent: 'Wir haben einen Bestätigungslink an diese E-Mail gesendet. Öffnen Sie ihn, kehren Sie zur App zurück und legen Sie anschließend Ihr Passwort fest.',
+    verifyReturn: 'Kehren Sie nach der Bestätigung Ihrer E-Mail hierher zurück. Anschließend können Sie Ihr Passwort festlegen.',
+    emailVerified: 'E-Mail bestätigt. Legen Sie Ihr Passwort fest, um die Registrierung abzuschließen.',
+    confirmedButton: 'E-Mail bestätigt',
+    waiting: 'Die Bestätigung wurde noch nicht erkannt. Öffnen Sie den Link in der E-Mail und versuchen Sie es erneut.',
+    savePassword: 'Passwort speichern',
     name: 'Entdeckername (optional)',
     signOut: 'Abmelden',
     working: 'Bitte warten…',
@@ -94,6 +112,12 @@ const copy = {
     switchToCreate: 'Yeni misiniz? Hesap oluşturun',
     email: 'E-posta adresi',
     password: 'Şifre (en az 8 karakter)',
+    linkSent: 'Bu e-posta adresine doğrulama bağlantısı gönderdik. Bağlantıyı açın, uygulamaya geri dönün ve şifrenizi belirleyin.',
+    verifyReturn: 'E-postanızı doğruladıktan sonra buraya dönün. Ardından şifrenizi belirleyebilirsiniz.',
+    emailVerified: 'E-posta doğrulandı. Hesap oluşturmayı tamamlamak için şifrenizi belirleyin.',
+    confirmedButton: 'E-postamı doğruladım',
+    waiting: 'Doğrulama henüz algılanmadı. E-postadaki bağlantıyı açıp tekrar deneyin.',
+    savePassword: 'Şifreyi kaydet',
     name: 'Kaşif adı (isteğe bağlı)',
     signOut: 'Çıkış yap',
     working: 'Lütfen bekleyin…',
@@ -179,9 +203,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
       setPendingPasswordSetup(true);
       setAuthStage('set-password');
       setMode('signup');
-      setMessage(lang === 'bs'
-        ? 'Email je potvrđen. Sada postavite lozinku da završite registraciju.'
-        : 'Email verified. Set your password to finish creating the account.');
+      setMessage(t.emailVerified);
     };
     void syncVerifiedGuestEmail();
     return () => {
@@ -243,9 +265,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
           setEmail(cleanEmail);
           setPendingPasswordSetup(true);
           setAuthStage('verify-email');
-          setMessage(lang === 'bs'
-            ? 'Poslali smo link za potvrdu na ovaj email. Otvorite ga, vratite se u aplikaciju i zatim postavite lozinku.'
-            : 'We sent a verification link to this email. Open it, return to the app, then set your password.');
+          setMessage(t.linkSent);
         } else {
           // Fallback for a visitor who has no anonymous guest session.
           const { data, error: signUpError } = await supabase.auth.signUp({
@@ -378,7 +398,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
               {authStage === 'verify-email' ? (
                 <div className="mt-3 space-y-2">
                   <p className="text-xs leading-relaxed text-slate-600">
-                    {lang === 'bs' ? 'Nakon potvrde emaila vratite se ovdje. Aplikacija će zatim omogućiti postavljanje lozinke.' : 'After confirming your email, return here. The app will then let you set your password.'}
+                    {t.verifyReturn}
                   </p>
                   <button type="button" onClick={async () => {
                     setBusy(true);
@@ -389,9 +409,9 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
                       if (data.session) setSession(data.session);
                       if (data.session?.user?.email && !data.session.user.is_anonymous) {
                         setAuthStage('set-password');
-                        setMessage(lang === 'bs' ? 'Email je potvrđen. Sada postavite lozinku.' : 'Email verified. Set your password now.');
+                        setMessage(t.emailVerified);
                       } else {
-                        setMessage(lang === 'bs' ? 'Potvrda još nije registrovana. Otvorite link iz emaila pa pokušajte ponovo.' : 'Confirmation is not detected yet. Open the email link, then try again.');
+                        setMessage(t.waiting);
                       }
                     } catch (e) {
                       setError(e instanceof Error ? e.message : t.generic);
@@ -399,7 +419,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
                       setBusy(false);
                     }
                   }} disabled={busy} className="rounded-xl bg-gradient-to-r from-blue-700 to-blue-800 px-4 py-2 text-xs font-black text-white disabled:opacity-50">
-                    {lang === 'bs' ? 'Potvrdio sam email' : 'I confirmed my email'}
+                    {t.confirmedButton}
                   </button>
                 </div>
               ) : authStage === 'set-password' || authStage === 'credentials' ? (
@@ -420,7 +440,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
                 </label>
                 <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
                   <button type="submit" disabled={busy} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-800 px-4 py-2 text-xs font-black text-white shadow-md hover:from-blue-600 hover:to-blue-700 disabled:opacity-50">
-                    <LockKeyhole className="h-3.5 w-3.5" /> {busy ? t.working : authStage === 'set-password' ? (lang === 'bs' ? 'Sačuvaj lozinku' : 'Save password') : mode === 'signup' ? t.createAction : t.signInAction}
+                    <LockKeyhole className="h-3.5 w-3.5" /> {busy ? t.working : authStage === 'set-password' ? t.savePassword : mode === 'signup' ? t.createAction : t.signInAction}
                   </button>
                   {mode === 'signin' && (
                     <button type="button" onClick={handleResetPassword} disabled={busy} className="text-xs font-bold text-blue-700 underline underline-offset-2 disabled:opacity-50">
