@@ -17,9 +17,7 @@ import ReloadPrompt from './components/ReloadPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
 import MapQuestView from "./components/MapQuestView";
 import { AppTab } from './types';
-import { supabase } from './lib/supabaseClient';
 import { ensurePlayerSession } from './lib/playerSession';
-import { QUEST_TARGETS, QUEST_TARGET_COORDS } from './constants/questData';
 import { ImageProvider } from './hooks/ImageContext';
 import { GlobalAppProvider, useGlobalApp } from './contexts/GlobalAppContext';
 import { AudioGuideProvider, useAudioGuide } from './contexts/AudioGuideContext';
@@ -163,32 +161,25 @@ const AppContent: React.FC = () => {
     try {
       const playerSession = await ensurePlayerSession(lang === 'bs' ? 'Gost istraživač' : 'Guest explorer');
       if (!playerSession.user) return { ok: false, code: 'auth_required' };
-
-      // Keep the public POI id separate from the database quest id.
-      // Supabase stores the Bagi quest as "bagi"; the map/QR target remains "palacinkara".
-      const canonicalId = questId === 'palacinkara' ? 'bagi' : questId;
-
-      // The camera matcher has already resolved the scanned marker to a known POI.
-      // Send that POI's canonical coordinates to Supabase, not the raw QR text:
-      // printed QR assets may contain a map URL or legacy path, while the server
-      // validates the canonical marker coordinates against this quest's DB location.
-      // The server still independently enforces the strict player GPS geofence.
-      const marker = QUEST_TARGET_COORDS[questId] || QUEST_TARGET_COORDS[canonicalId];
-      if (!marker) return { ok: false, code: 'invalid_qr' };
-      const payloadToSend = `${marker.lat},${marker.lon}`;
-
-      const { data, error } = await (supabase as any).rpc('complete_tuzla_quest', {
-        p_quest_id: canonicalId,
-        p_qr_payload: payloadToSend,
-        p_lat: position?.lat ?? null,
-        p_lon: position?.lon ?? null
+      if (!position) return { ok: false, code: 'gps_required' };
+      const response = await fetch('/api/quests/complete', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${playerSession.access_token}`,
+        },
+        body: JSON.stringify({
+          quest_id: questId,
+          qr_payload: qrPayload,
+          latitude: position.lat,
+          longitude: position.lon,
+        }),
       });
-      if (error) throw error;
-
-      if (data?.ok) {
+      const result = await response.json();
+      if (result?.ok) {
         setUnlockedRewards((previous) => previous.includes(questId) ? previous : [...previous, questId]);
       }
-      return data || { ok: false, code: 'empty_response' };
+      return result || { ok: false, code: 'empty_response' };
     } catch (error) {
       console.error('[Quest] Secure completion failed:', error);
       const message = error instanceof Error ? error.message : 'quest_completion_failed';
