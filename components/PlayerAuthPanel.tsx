@@ -233,14 +233,8 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
       } else if (authStage === 'set-password') {
         const { error: passwordError } = await supabase.auth.updateUser({ password });
         if (passwordError) throw passwordError;
-        const { data: currentUser } = await supabase.auth.getUser();
-        if (currentUser.user) {
-          const { error: profileError } = await supabase.from('profiles').upsert(
-            { id: currentUser.user.id, display_name: displayName.trim() || String(currentUser.user.user_metadata?.display_name || 'Tuzla Explorer') },
-            { onConflict: 'id' }
-          );
-          if (profileError) throw profileError;
-        }
+        // The display name is already stored in Supabase Auth metadata.
+        // Neon creates/updates the player record through the player API.
         try { localStorage.removeItem('tuzla_pending_player_email'); } catch { /* ignore storage errors */ }
         setPendingPasswordSetup(false);
         setAuthStage('credentials');
