@@ -201,7 +201,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
         const { data: currentUser } = await supabase.auth.getUser();
         if (currentUser.user) {
           const { error: profileError } = await supabase.from('profiles').upsert(
-            { id: currentUser.user.id, display_name: displayName.trim() || 'Tuzla Explorer' },
+            { id: currentUser.user.id, display_name: displayName.trim() || String(currentUser.user.user_metadata?.display_name || 'Tuzla Explorer') },
             { onConflict: 'id' }
           );
           if (profileError) throw profileError;
@@ -265,7 +265,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
       const authError = err as { code?: string; message?: string };
       const code = authError?.code || '';
       const rawMessage = authError?.message || '';
-      if (code === 'email_exists' || /already registered|already been registered/i.test(rawMessage)) {
+      if (code === 'email_exists' || code === 'identity_already_exists' || code === 'email_address_not_authorized' || /already registered|already been registered|already exists/i.test(rawMessage)) {
         setError(lang === 'bs'
           ? 'Ovaj email već ima račun. Izaberite „Prijava” ili „Zaboravljena lozinka?”.'
           : 'This email already has an account. Choose “Sign in” or “Forgot password?”.');
@@ -273,10 +273,6 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
         setError(lang === 'bs'
           ? 'Email ili lozinka nisu ispravni. Ako ste zaboravili lozinku, koristite „Zaboravljena lozinka?”.'
           : 'Email or password is incorrect. If you forgot your password, use “Forgot password?”.');
-      } else if (code === 'identity_already_exists' || code === 'email_address_not_authorized' || code === 'email_exists' || /already registered|already been registered|already exists/i.test(rawMessage)) {
-        setError(lang === 'bs'
-          ? 'Ovaj email već je povezan s računom. Izaberite „Prijava”.'
-          : 'This email is already linked to an account. Choose “Sign in”.');
       } else if (code === 'email_not_confirmed') {
         setError(lang === 'bs'
           ? 'Email adresa još nije potvrđena. Provjerite pristiglu poštu i neželjenu poštu.'
