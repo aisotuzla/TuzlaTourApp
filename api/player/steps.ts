@@ -35,10 +35,16 @@ export default async function handler(req: Request, res: Response) {
   if (!token) return res.status(401).json({ error: 'Authentication required' });
 
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
   const databaseUrl = process.env.DATABASE_URL;
-  if (!supabaseUrl || !supabaseKey || !databaseUrl) {
-    return res.status(503).json({ error: 'Step counter service is not configured' });
+  const missing = [
+    !supabaseUrl ? 'SUPABASE_URL or VITE_SUPABASE_URL' : null,
+    !supabaseKey ? 'SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY' : null,
+    !databaseUrl ? 'DATABASE_URL' : null,
+  ].filter(Boolean);
+  if (missing.length) {
+    console.error('[api/player/steps] Missing configuration:', missing);
+    return res.status(503).json({ error: 'Step counter service is not configured', code: 'service_not_configured', missing });
   }
 
   try {
