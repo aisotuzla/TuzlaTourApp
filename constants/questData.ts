@@ -323,19 +323,19 @@ export function getCurrentQuestPhase(unlockedRewards: string[]): number {
 export const QUEST_GAME_RULES: Record<Language, { title: string; text: string }> = {
   bs: {
     title: 'Pravila igre potrage',
-    text: 'Pronađite označene lokacije na mapi grada. Pratite kompas i GPS mjerenje udaljenosti. Kada stignete unutar 25m od lokacije, pronađite QR kod i skenirajte ga kako biste osvojili značku i prešli u sljedeću fazu.',
+    text: 'Pronađite označene lokacije na mapi grada. Pratite kompas i GPS mjerenje udaljenosti. Kada stignete unutar 20m od lokacije, pronađite QR kod i skenirajte ga kako biste osvojili značku i prešli u sljedeću fazu.',
   },
   en: {
     title: 'Quest Game Rules',
-    text: 'Find the marked locations on the city map. Follow the compass and GPS distance meter. When you are within 25m of the location, scan the QR code to claim your badge and advance to the next phase.',
+    text: 'Find the marked locations on the city map. Follow the compass and GPS distance meter. When you are within 20m of the location, scan the QR code to claim your badge and advance to the next phase.',
   },
   de: {
     title: 'Regeln für das Suchspiel',
-    text: 'Finden Sie die markierten Orte auf der Stadtkarte. Folgen Sie dem Kompass und der GPS-Entfernungsmessung. Wenn Sie sich innerhalb von 25m befinden, scannen Sie den QR-Code, um Abzeichen und Belohnungen freizuschalten.',
+    text: 'Finden Sie die markierten Orte auf der Stadtkarte. Folgen Sie dem Kompass und der GPS-Entfernungsmessung. Wenn Sie sich innerhalb von 20m befinden, scannen Sie den QR-Code, um Abzeichen und Belohnungen freizuschalten.',
   },
   tr: {
     title: 'Keşif Oyunu Kuralları',
-    text: 'Şehir haritasında işaretlenmiş konumları bulun. Pusula ve GPS mesafe ölçerini takip edin. Konuma 25m yaklaştığınızda QR kodunu tarayın ve rozetler kazanarak sonraki aşamaya geçin.',
+    text: 'Şehir haritasında işaretlenmiş konumları bulun. Pusula ve GPS mesafe ölçerini takip edin. Konuma 20m yaklaştığınızda QR kodunu tarayın ve rozetler kazanarak sonraki aşamaya geçin.',
   },
 };
 
