@@ -322,6 +322,48 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
               de: 'Du hast diese Quest bereits abgeschlossen.',
               tr: 'Bu görevi zaten tamamladiniz.'
             },
+            qr_not_recognized: {
+              en: 'The QR code is not registered in the Quest database. The QR-code seed needs to be synced.',
+              bs: 'QR kod nije registrovan u Quest bazi. Potrebno je ponovo sinhronizovati QR kodove.',
+              de: 'Der QR-Code ist nicht in der Quest-Datenbank registriert. Die QR-Codes müssen synchronisiert werden.',
+              tr: 'QR kodu Quest veritabanına kayıtlı değil. QR kodları yeniden eşitlenmelidir.'
+            },
+            phase_locked: {
+              en: 'Complete the earlier Quest locations in this phase sequence first.',
+              bs: 'Prvo završite prethodne lokacije u redoslijedu potrage.',
+              de: 'Schließe zuerst die vorherigen Quest-Orte in der vorgegebenen Reihenfolge ab.',
+              tr: 'Önce görev sırasındaki önceki konumları tamamlayın.'
+            },
+            quest_not_found: {
+              en: 'This Quest is missing from the active Quest catalogue.',
+              bs: 'Ova potraga nedostaje u aktivnom katalogu.',
+              de: 'Diese Quest fehlt im aktiven Quest-Katalog.',
+              tr: 'Bu görev etkin görev kataloğunda bulunamadı.'
+            },
+            invalid_gps: {
+              en: 'The GPS coordinates are invalid. Enable location services and try again.',
+              bs: 'GPS koordinate nisu ispravne. Uključite lokaciju i pokušajte ponovo.',
+              de: 'Die GPS-Koordinaten sind ungültig. Aktiviere den Standort und versuche es erneut.',
+              tr: 'GPS koordinatları geçersiz. Konum hizmetlerini açıp tekrar deneyin.'
+            },
+            service_not_configured: {
+              en: 'The Preview server is missing a required service setting. The deployment configuration needs fixing.',
+              bs: 'Preview serveru nedostaje obavezna postavka servisa. Potrebno je ispraviti konfiguraciju.',
+              de: 'Dem Preview-Server fehlt eine erforderliche Einstellung. Die Deployment-Konfiguration muss korrigiert werden.',
+              tr: 'Preview sunucusunda gerekli bir servis ayarı eksik. Dağıtım yapılandırması düzeltilmelidir.'
+            },
+            invalid_session: {
+              en: 'Your guest session has expired. Reload the app and try again.',
+              bs: 'Gostujuća sesija je istekla. Osvježite aplikaciju i pokušajte ponovo.',
+              de: 'Deine Gastsitzung ist abgelaufen. Lade die App neu und versuche es erneut.',
+              tr: 'Misafir oturumunuzun süresi doldu. Uygulamayı yenileyip tekrar deneyin.'
+            },
+            database_error: {
+              en: 'The Quest database rejected the request. The server log now records the database error code.',
+              bs: 'Quest baza je odbila zahtjev. Serverski zapis sada bilježi šifru greške baze.',
+              de: 'Die Quest-Datenbank hat die Anfrage abgelehnt. Das Serverprotokoll zeichnet nun den Fehlercode auf.',
+              tr: 'Quest veritabanı isteği reddetti. Sunucu günlüğü artık veritabanı hata kodunu kaydediyor.'
+            },
             auth_required: {
               en: 'Guest player session is unavailable. Please try again.',
               bs: 'Sesija gosta nije dostupna. Pokušajte ponovo.',
