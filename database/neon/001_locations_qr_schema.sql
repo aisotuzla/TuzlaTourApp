@@ -30,6 +30,12 @@ create table if not exists public.qr_codes (
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
+;
+
+-- Enforce the Quest GPS radius consistently, including databases created by
+-- earlier versions of this migration.
+alter table public.qr_codes alter column radius_meters set default 20;
+update public.qr_codes set radius_meters = 20 where radius_meters <> 20;
 create index if not exists qr_codes_location_active_idx on public.qr_codes(location_id, is_active);
 comment on table public.locations is 'Canonical public tourist POI catalogue.';
 comment on table public.qr_codes is 'QR payload hashes mapped to locations; raw payloads are never stored.';
