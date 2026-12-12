@@ -76,7 +76,10 @@ export default async function handler(req: Request, res: Response) {
       rewards: rewardRows,
     });
   } catch (error) {
-    console.error('[api/player/progress]', error);
-    return res.status(500).json({ error: 'Unable to load player progress' });
+    const databaseCode = typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
+      : undefined;
+    console.error('[api/player/progress] Database/auth operation failed:', databaseCode || 'unknown');
+    return res.status(500).json({ error: 'Unable to load player progress', code: 'database_error', database_code: databaseCode });
   }
 }
