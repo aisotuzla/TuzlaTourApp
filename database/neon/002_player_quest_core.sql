@@ -246,4 +246,4 @@ exception when unique_violation then
 end;
 $$;
 
-revoke all on function public.complete_tuzla_quest(uuid,text,text,double precision,double precision) from public, anon, authenticated;
+revoke all on function public.complete_tuzla_quest(uuid,text,text,double precision,double precision) from public;
