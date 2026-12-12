@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LockKeyhole, LogOut, Mail, ShieldCheck, UserRound } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Session } from '@supabase/supabase-js';
@@ -112,6 +112,9 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
   const t = copy[lang] || copy.en;
   const [session, setSession] = useState<Session | null>(null);
   const [mode, setMode] = useState<'signin' | 'signup'>('signup');
+  const [authStage, setAuthStage] = useState<'credentials' | 'verify-email' | 'set-password'>('credentials');
+  const [pendingPasswordSetup, setPendingPasswordSetup] = useState(false);
+  const pendingEmailRefreshRef = useRef<string | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -133,6 +136,46 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
     };
   }, []);
 
+  // A guest is converted by verifying an email identity first, then setting
+  // its password. Supabase deliberately separates these two steps.
+  useEffect(() => {
+    let cancelled = false;
+    const syncVerifiedGuestEmail = async () => {
+      let pendingEmail = '';
+      try {
+        pendingEmail = localStorage.getItem('tuzla_pending_player_email')?.trim().toLowerCase() || '';
+      } catch {
+        return;
+      }
+      if (!pendingEmail || !session?.user?.email || session.user.email.toLowerCase() !== pendingEmail) return;
+
+      if (session.user.is_anonymous) {
+        if (pendingEmailRefreshRef.current === pendingEmail) return;
+        pendingEmailRefreshRef.current = pendingEmail;
+        const { data, error } = await supabase.auth.refreshSession();
+        if (cancelled) return;
+        if (error) {
+          setError(error.message);
+          return;
+        }
+        if (data.session) setSession(data.session);
+        return;
+      }
+
+      setEmail(pendingEmail);
+      setPendingPasswordSetup(true);
+      setAuthStage('set-password');
+      setMode('signup');
+      setMessage(lang === 'bs'
+        ? 'Email je potvrđen. Sada postavite lozinku da završite registraciju.'
+        : 'Email verified. Set your password to finish creating the account.');
+    };
+    void syncVerifiedGuestEmail();
+    return () => {
+      cancelled = true;
+    };
+  }, [session?.user?.email, session?.user?.is_anonymous, lang]);
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setBusy(true);
@@ -149,32 +192,61 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
         if (signInError) throw signInError;
         setMessage(t.signed);
         onAuthenticated?.();
+      } else if (authStage === 'set-password') {
+        const { error: passwordError } = await supabase.auth.updateUser({ password });
+        if (passwordError) throw passwordError;
+        try { localStorage.removeItem('tuzla_pending_player_email'); } catch { /* ignore storage errors */ }
+        setPendingPasswordSetup(false);
+        setAuthStage('credentials');
+        const { data: refreshed } = await supabase.auth.refreshSession();
+        if (refreshed.session) setSession(refreshed.session);
+        setMessage(t.created);
+        onAuthenticated?.();
       } else {
         const metadata = { display_name: displayName.trim() || 'Tuzla Explorer' };
+        const { data: current } = await supabase.auth.getSession();
 
-        // Create a normal email/password account. Do not call updateUser() on the
-        // auto-created anonymous guest: Supabase requires email verification
-        // before a password can be added to an anonymous identity, and that
-        // flow was causing email_exists / rate-limit failures for this form.
-        const { data, error: signUpError } = await supabase.auth.signUp({
-          email: cleanEmail,
-          password,
-          options: {
+        if (current.session?.user?.is_anonymous) {
+          // Preserve the guest's existing quest/XP rows by linking the email
+          // identity to this same anonymous user. Supabase requires email
+          // verification before a password can be added.
+          const { error: linkError } = await supabase.auth.updateUser({
+            email: cleanEmail,
             data: metadata,
-            emailRedirectTo: window.location.origin,
-          },
-        });
-        if (signUpError) throw signUpError;
-        if (data.session && data.user) {
-          const { error: profileError } = await supabase.from('profiles').upsert(
-            { id: data.user.id, display_name: metadata.display_name },
-            { onConflict: 'id' }
-          );
-          if (profileError) throw profileError;
-          setMessage(t.created);
-          onAuthenticated?.();
+          });
+          if (linkError) throw linkError;
+          try { localStorage.setItem('tuzla_pending_player_email', cleanEmail); } catch { /* ignore storage errors */ }
+          setEmail(cleanEmail);
+          setPendingPasswordSetup(true);
+          setAuthStage('verify-email');
+          setMessage(lang === 'bs'
+            ? 'Poslali smo link za potvrdu na ovaj email. Otvorite ga, vratite se u aplikaciju i zatim postavite lozinku.'
+            : 'We sent a verification link to this email. Open it, return to the app, then set your password.');
         } else {
-          setMessage(t.confirm);
+          // Fallback for a visitor who has no anonymous guest session.
+          const { data, error: signUpError } = await supabase.auth.signUp({
+            email: cleanEmail,
+            password,
+            options: {
+              data: metadata,
+              emailRedirectTo: window.location.origin,
+            },
+          });
+          if (signUpError) throw signUpError;
+          if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            throw Object.assign(new Error('This email already has an account. Sign in instead.'), { code: 'email_exists' });
+          }
+          if (data.session && data.user) {
+            const { error: profileError } = await supabase.from('profiles').upsert(
+              { id: data.user.id, display_name: metadata.display_name },
+              { onConflict: 'id' }
+            );
+            if (profileError) throw profileError;
+            setMessage(t.created);
+            onAuthenticated?.();
+          } else {
+            setMessage(t.confirm);
+          }
         }
       }
     } catch (err) {
@@ -190,6 +262,10 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
         setError(lang === 'bs'
           ? 'Email ili lozinka nisu ispravni. Ako ste zaboravili lozinku, koristite „Zaboravljena lozinka?”.'
           : 'Email or password is incorrect. If you forgot your password, use “Forgot password?”.');
+      } else if (code === 'identity_already_exists' || code === 'email_address_not_authorized' || code === 'email_exists' || /already registered|already been registered|already exists/i.test(rawMessage)) {
+        setError(lang === 'bs'
+          ? 'Ovaj email već je povezan s računom. Izaberite „Prijava”.'
+          : 'This email is already linked to an account. Choose “Sign in”.');
       } else if (code === 'email_not_confirmed') {
         setError(lang === 'bs'
           ? 'Email adresa još nije potvrđena. Provjerite pristiglu poštu i neželjenu poštu.'
@@ -244,7 +320,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
     }
   };
 
-  const isPermanentAccount = !!session?.user && !session.user.is_anonymous && !!session.user.email;
+  const isPermanentAccount = !!session?.user && !session.user.is_anonymous && !!session.user.email && !pendingPasswordSetup;
 
   return (
     <section className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
@@ -269,16 +345,46 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
             </div>
           ) : (
             <>
-              <div className="mt-3 inline-flex rounded-xl bg-slate-100 p-1">
-                <button type="button" onClick={() => { setMode('signup'); setMessage(''); setError(''); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${mode === 'signup' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500'}`}>
-                  {t.create}
-                </button>
-                <button type="button" onClick={() => { setMode('signin'); setMessage(''); setError(''); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${mode === 'signin' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500'}`}>
-                  {t.signIn}
-                </button>
-              </div>
+              {authStage === 'credentials' && (
+                <div className="mt-3 inline-flex rounded-xl bg-slate-100 p-1">
+                  <button type="button" onClick={() => { setMode('signup'); setAuthStage('credentials'); setMessage(''); setError(''); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${mode === 'signup' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500'}`}>
+                    {t.create}
+                  </button>
+                  <button type="button" onClick={() => { setMode('signin'); setAuthStage('credentials'); setMessage(''); setError(''); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${mode === 'signin' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500'}`}>
+                    {t.signIn}
+                  </button>
+                </div>
+              )}
+              {authStage === 'verify-email' ? (
+                <div className="mt-3 space-y-2">
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    {lang === 'bs' ? 'Nakon potvrde emaila vratite se ovdje. Aplikacija će zatim omogućiti postavljanje lozinke.' : 'After confirming your email, return here. The app will then let you set your password.'}
+                  </p>
+                  <button type="button" onClick={async () => {
+                    setBusy(true);
+                    setError('');
+                    try {
+                      const { data, error: refreshError } = await supabase.auth.refreshSession();
+                      if (refreshError) throw refreshError;
+                      if (data.session) setSession(data.session);
+                      if (data.session?.user?.email && !data.session.user.is_anonymous) {
+                        setAuthStage('set-password');
+                        setMessage(lang === 'bs' ? 'Email je potvrđen. Sada postavite lozinku.' : 'Email verified. Set your password now.');
+                      } else {
+                        setMessage(lang === 'bs' ? 'Potvrda još nije registrovana. Otvorite link iz emaila pa pokušajte ponovo.' : 'Confirmation is not detected yet. Open the email link, then try again.');
+                      }
+                    } catch (e) {
+                      setError(e instanceof Error ? e.message : t.generic);
+                    } finally {
+                      setBusy(false);
+                    }
+                  }} disabled={busy} className="rounded-xl bg-gradient-to-r from-blue-700 to-blue-800 px-4 py-2 text-xs font-black text-white disabled:opacity-50">
+                    {lang === 'bs' ? 'Potvrdio sam email' : 'I confirmed my email'}
+                  </button>
+                </div>
+              ) : authStage === 'set-password' || authStage === 'credentials' ? (
               <form onSubmit={handleSubmit} className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                {mode === 'signup' && (
+                {mode === 'signup' && authStage === 'credentials' && (
                   <label className="grid gap-1 text-[11px] font-bold text-slate-600 sm:col-span-2">
                     {t.name}
                     <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="nickname" maxLength={40} className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
@@ -303,6 +409,7 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
                   )}
                 </div>
               </form>
+              ) : null}
             </>
           )}
           {message && <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">{message}</p>}
