@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { neon } from '@neondatabase/serverless';
+import { createNeonClient } from '../../lib/neonDb';
 
 type Request = { method?: string; headers: Record<string, string | string[] | undefined> };
 type Response = { setHeader(name: string, value: string): void; status(code: number): Response; json(value: unknown): void };
@@ -17,11 +17,9 @@ export default async function handler(req: Request, res: Response) {
 
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const databaseUrl = process.env.DATABASE_URL;
   const missing = [
     !supabaseUrl ? 'SUPABASE_URL or VITE_SUPABASE_URL' : null,
     !supabaseKey ? 'SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY' : null,
-    !databaseUrl ? 'DATABASE_URL' : null,
   ].filter(Boolean);
   if (missing.length) {
     console.error('[api/player/progress] Missing configuration:', missing);
@@ -38,7 +36,7 @@ export default async function handler(req: Request, res: Response) {
     const user = authData.user;
     const displayName = typeof user.user_metadata?.display_name === 'string'
       ? user.user_metadata.display_name.slice(0, 80) : 'Tuzla Explorer';
-    const sql = neon(databaseUrl);
+    const sql = createNeonClient();
     const playerRows = await sql`
       insert into public.players (auth_provider, auth_subject, email, display_name)
       values ('supabase', ${user.id}::uuid, ${user.email ?? null}, ${displayName})
