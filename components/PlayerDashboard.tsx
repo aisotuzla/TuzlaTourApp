@@ -442,7 +442,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
     return nextId ? QUEST_TARGETS.find((target) => target.id === nextId) : undefined;
   }, [questPhases, unlockedRewards]);
 
-  // Load Dashboard Data from Supabase RPC
+  // Load player progress from the Neon-backed API.
   const loadDashboard = useCallback(async () => {
     setLoading(true);
     setDashboardError('');
@@ -450,29 +450,49 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
       const playerSession = await ensurePlayerSession(lang === 'bs' ? 'Gost istraživač' : 'Guest explorer');
       setGuestId(playerSession.user.id);
 
-      const { data: dashboardData, error: dashboardErr } = await (supabase as any).rpc('get_my_tuzla_dashboard');
-      if (dashboardErr) {
-        console.warn('Dashboard RPC notice:', dashboardErr.message);
-      }
-      if (dashboardData) {
-        setData(dashboardData as DashboardData);
-        if (Array.isArray(dashboardData.completed_quests) && dashboardData.completed_quests.length > 0) {
-          const completedIds = dashboardData.completed_quests.map((q: any) =>
-            (q.quest_id === 'bagi' || q.quest_id === 'palačinkara') ? 'palacinkara' : q.quest_id
-          );
-          setUnlockedRewards((prev) => {
-            const merged = Array.from(new Set([...prev, ...completedIds]));
-            return merged.length !== prev.length ? merged : prev;
-          });
-        }
-      }
+      const response = await fetch('/api/player/progress', {
+        headers: { Authorization: `Bearer ${playerSession.access_token}` },
+        cache: 'no-store',
+      });
+      const dashboardData = await response.json();
+      if (!response.ok) throw new Error(dashboardData?.error || 'Unable to load player progress.');
+
+      const xpTotal = Number(dashboardData.xp_total || 0);
+      const level = Number(dashboardData.level || 1);
+      const xpForLevel = 500;
+      const xpIntoLevel = xpTotal % xpForLevel;
+      const completed = Array.isArray(dashboardData.completed_quests) ? dashboardData.completed_quests : [];
+      const normalized = completed.map((q: any) => ({
+        ...q,
+        quest_id: q.quest_id === 'bagi' || q.quest_id === 'palačinkara' ? 'palacinkara' : q.quest_id,
+      }));
+      setData({
+        profile: { display_name: dashboardData.player?.display_name },
+        xp_total: xpTotal,
+        level,
+        level_title: level >= 10 ? 'Pannonian Master' : level >= 5 ? 'Knight of Tuzla' : 'Explorer',
+        next_level_xp: (level * xpForLevel) - xpTotal,
+        xp_into_level: xpIntoLevel,
+        xp_for_level: xpForLevel,
+        quests_completed: Number(dashboardData.quests_completed || normalized.length),
+        completed_quests: normalized,
+        achievements: dashboardData.rewards || [],
+        recent_xp: [],
+      });
+
+      const completedIds = normalized.map((q: any) => q.quest_id);
+      setUnlockedRewards((prev) => Array.from(new Set([...prev, ...completedIds])));
+      setLedger(normalized.map((q: any) => ({
+        id: q.quest_id,
+        timestamp: q.completed_at,
+      })));
     } catch (err) {
-      console.error('Error loading dashboard:', err);
+      console.error('Error loading Neon player dashboard:', err);
       setDashboardError(err instanceof Error ? err.message : 'Unable to load profile.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [lang, setUnlockedRewards]);
 
   // Load Ledger from Preferences
   useEffect(() => {
