@@ -9,7 +9,10 @@ type Response = {
 
 export default async function handler(req: Request, res: Response) {
   res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
-  if (process.env.APP_ORIGIN) {\n    res.setHeader('Access-Control-Allow-Origin', process.env.APP_ORIGIN);\n    res.setHeader('Vary', 'Origin');\n  }
+  if (process.env.APP_ORIGIN) {
+    res.setHeader('Access-Control-Allow-Origin', process.env.APP_ORIGIN);
+    res.setHeader('Vary', 'Origin');
+  }
 
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
