@@ -204,7 +204,7 @@ begin
   if not found then return jsonb_build_object('ok',false,'code','qr_not_recognized'); end if;
 
   v_distance := 6371000 * 2 * asin(sqrt(
-    power(sin(radians(p_lat-v_location.latitude)/2),2) +
+    power(sin(radians(p_lat-v_quest.target_latitude)/2),2) +
     cos(radians(v_quest.target_latitude))*cos(radians(p_lat))*
     power(sin(radians(p_lon-v_quest.target_longitude)/2),2)
   ));
