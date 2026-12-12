@@ -2,9 +2,7 @@
 
 ## Scope decision
 
-This branch starts the new application data layer from zero. The only legacy domain data carried forward is the tourist location catalogue and QR-to-location structure.
-
-**Not migrated:** Supabase Auth/users, profiles, quest completions, XP, achievements, leaderboards, rewards, admin roles, verification history, or legacy RPC functions. Those product features will be designed as new modules.
+This branch rebuilds the game data layer in Neon while retaining Supabase Auth as the identity provider during transition. The tourist location catalogue and original QR-to-location associations are preserved. Player profiles, quest phases, completions, XP, rewards and admin roles are new Neon modules.
 
 ## Architecture
 
@@ -33,8 +31,7 @@ This branch starts the new application data layer from zero. The only legacy dom
 - `GET /api/locations` — public active location list.
 - `GET /api/locations?id=...` — one location.
 - `GET /api/locations?category=culture` — category filter.
-- `POST /api/qr/verify` — body: `{ "payload": "...", "latitude": 44.5, "longitude": 18.6 }`. Resolves only a registered QR hash. GPS coordinates are required only when that QR record has `gps_required = true`, and are checked against its configured radius.
-
+- `POST /api/qr/verify` — body includes the raw QR payload and device coordinates. Resolves only a registered QR hash and applies the QR record's configured GPS radius.
 - `POST /api/qr/verify` — standalone registered QR lookup and GPS check.
 - `GET /api/quests` — returns the 12 active quests grouped into four phases with location coordinates and media metadata.
 - `POST /api/quests/complete` — requires `Authorization: Bearer <Supabase access token>` and a quest ID, raw scanned QR text and device coordinates. The server validates the Supabase session, registered QR hash, quest/location association, phase order and 20m geofence before atomically recording completion and XP.
@@ -44,4 +41,4 @@ Supabase remains the identity provider during this transition only. Player recor
 
 ## Deployment safety
 
-The existing account UI still uses Supabase Auth for guest sessions and email accounts. Quest completion has been switched from the legacy Supabase RPC to the authenticated Neon API. The existing dashboard still contains legacy Supabase reads and must be migrated to `/api/player/progress` before Supabase can be retired.
+The existing account UI still uses Supabase Auth for guest sessions and email accounts. Quest completion has been switched from the legacy Supabase RPC to the authenticated Neon API. The player dashboard now reads progress from `/api/player/progress`; Supabase remains only for session creation, email account management and sign-out. Supabase can be retired after an alternative identity provider is installed and the remaining account UI is migrated.
