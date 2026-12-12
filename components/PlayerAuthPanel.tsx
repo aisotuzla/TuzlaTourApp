@@ -1,0 +1,312 @@
+import React, { useEffect, useState } from 'react';
+import { LockKeyhole, LogOut, Mail, ShieldCheck, UserRound } from 'lucide-react';
+import { supabase } from '../lib/supabaseClient';
+import type { Session } from '@supabase/supabase-js';
+import type { Language } from '../types';
+
+type Props = {
+  lang: Language;
+  onAuthenticated?: () => void;
+};
+
+const copy = {
+  en: {
+    title: 'Player account',
+    guest: 'You are playing as a guest. Create an account to keep your quest progress when changing phones.',
+    signedIn: 'Your quest progress is linked to this account.',
+    signIn: 'Sign in',
+    create: 'Create account',
+    createAction: 'Create account',
+    signInAction: 'Sign in',
+    switchToSignIn: 'Already have an account? Sign in',
+    switchToCreate: 'New here? Create an account',
+    email: 'Email address',
+    password: 'Password (at least 8 characters)',
+    name: 'Explorer name (optional)',
+    signOut: 'Sign out',
+    working: 'Please wait…',
+    confirm: 'Account created. Check your email and confirm the address, then sign in here.',
+    created: 'Account created and quest progress linked.',
+    signed: 'You are signed in.',
+    reset: 'Forgot password?',
+    resetSent: 'Password reset email sent if this address is registered.',
+    generic: 'Authentication failed. Please check your details and try again.',
+    guestLabel: 'Guest session',
+    accountLabel: 'Account',
+  },
+  bs: {
+    title: 'Korisnički račun',
+    guest: 'Igrate kao gost. Kreirajte račun kako biste sačuvali napredak i kada promijenite telefon.',
+    signedIn: 'Vaš napredak u potrazi povezan je s ovim računom.',
+    signIn: 'Prijava',
+    create: 'Kreiraj račun',
+    createAction: 'Kreiraj račun',
+    signInAction: 'Prijavi se',
+    switchToSignIn: 'Već imate račun? Prijavite se',
+    switchToCreate: 'Nemate račun? Kreirajte ga',
+    email: 'Email adresa',
+    password: 'Lozinka (najmanje 8 znakova)',
+    name: 'Ime istraživača (opcionalno)',
+    signOut: 'Odjava',
+    working: 'Sačekajte…',
+    confirm: 'Račun je kreiran. Provjerite email i potvrdite adresu, zatim se prijavite.',
+    created: 'Račun je kreiran i napredak je povezan.',
+    signed: 'Uspješno ste prijavljeni.',
+    reset: 'Zaboravljena lozinka?',
+    resetSent: 'Ako je adresa registrovana, poslan je email za reset lozinke.',
+    generic: 'Prijava nije uspjela. Provjerite podatke i pokušajte ponovo.',
+    guestLabel: 'Gostujuća sesija',
+    accountLabel: 'Račun',
+  },
+  de: {
+    title: 'Spielerkonto',
+    guest: 'Sie spielen als Gast. Erstellen Sie ein Konto, damit Ihr Fortschritt beim Gerätewechsel erhalten bleibt.',
+    signedIn: 'Ihr Quest-Fortschritt ist mit diesem Konto verknüpft.',
+    signIn: 'Anmelden',
+    create: 'Konto erstellen',
+    createAction: 'Konto erstellen',
+    signInAction: 'Anmelden',
+    switchToSignIn: 'Schon ein Konto? Anmelden',
+    switchToCreate: 'Neu hier? Konto erstellen',
+    email: 'E-Mail-Adresse',
+    password: 'Passwort (mindestens 8 Zeichen)',
+    name: 'Entdeckername (optional)',
+    signOut: 'Abmelden',
+    working: 'Bitte warten…',
+    confirm: 'Konto erstellt. Bitte E-Mail bestätigen und anschließend hier anmelden.',
+    created: 'Konto erstellt und Quest-Fortschritt verknüpft.',
+    signed: 'Sie sind angemeldet.',
+    reset: 'Passwort vergessen?',
+    resetSent: 'Falls registriert, wurde eine E-Mail zum Zurücksetzen gesendet.',
+    generic: 'Authentifizierung fehlgeschlagen. Bitte Daten prüfen.',
+    guestLabel: 'Gast-Sitzung',
+    accountLabel: 'Konto',
+  },
+  tr: {
+    title: 'Oyuncu hesabı',
+    guest: 'Misafir olarak oynuyorsunuz. Telefon değiştirseniz bile ilerlemenizi korumak için hesap oluşturun.',
+    signedIn: 'Görev ilerlemeniz bu hesaba bağlı.',
+    signIn: 'Giriş yap',
+    create: 'Hesap oluştur',
+    createAction: 'Hesap oluştur',
+    signInAction: 'Giriş yap',
+    switchToSignIn: 'Zaten hesabınız var mı? Giriş yapın',
+    switchToCreate: 'Yeni misiniz? Hesap oluşturun',
+    email: 'E-posta adresi',
+    password: 'Şifre (en az 8 karakter)',
+    name: 'Kaşif adı (isteğe bağlı)',
+    signOut: 'Çıkış yap',
+    working: 'Lütfen bekleyin…',
+    confirm: 'Hesap oluşturuldu. E-postanızı doğrulayın ve buradan giriş yapın.',
+    created: 'Hesap oluşturuldu ve görev ilerlemesi bağlandı.',
+    signed: 'Giriş yaptınız.',
+    reset: 'Şifremi unuttum?',
+    resetSent: 'Kayıtlıysa şifre sıfırlama e-postası gönderildi.',
+    generic: 'Kimlik doğrulama başarısız. Bilgilerinizi kontrol edin.',
+    guestLabel: 'Misafir oturumu',
+    accountLabel: 'Hesap',
+  },
+};
+
+const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
+  const t = copy[lang] || copy.en;
+  const [session, setSession] = useState<Session | null>(null);
+  const [mode, setMode] = useState<'signin' | 'signup'>('signup');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let mounted = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (mounted) setSession(data.session);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+    });
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      const cleanEmail = email.trim().toLowerCase();
+      if (!cleanEmail || password.length < 8) {
+        throw new Error(lang === 'bs' ? 'Unesite ispravan email i lozinku od najmanje 8 znakova.' : 'Enter a valid email and a password with at least 8 characters.');
+      }
+
+      if (mode === 'signin') {
+        const { error: signInError } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
+        if (signInError) throw signInError;
+        setMessage(t.signed);
+        onAuthenticated?.();
+      } else {
+        const { data: current } = await supabase.auth.getSession();
+        const metadata = { display_name: displayName.trim() || 'Tuzla Explorer' };
+
+        if (current.session?.user?.is_anonymous) {
+          // Upgrade the current guest identity so previously earned progress stays with the player.
+          const { data, error: updateError } = await supabase.auth.updateUser({
+            email: cleanEmail,
+            password,
+            data: metadata,
+          });
+          if (updateError) throw updateError;
+
+          if (data.user) {
+            const { error: profileError } = await supabase.from('profiles').upsert(
+              { id: data.user.id, display_name: metadata.display_name },
+              { onConflict: 'id' }
+            );
+            if (profileError) throw profileError;
+          }
+          setMessage(t.confirm);
+          onAuthenticated?.();
+        } else {
+          const { data, error: signUpError } = await supabase.auth.signUp({
+            email: cleanEmail,
+            password,
+            options: {
+              data: metadata,
+              emailRedirectTo: window.location.origin,
+            },
+          });
+          if (signUpError) throw signUpError;
+          if (data.session && data.user) {
+            const { error: profileError } = await supabase.from('profiles').upsert(
+              { id: data.user.id, display_name: metadata.display_name },
+              { onConflict: 'id' }
+            );
+            if (profileError) throw profileError;
+            setMessage(t.created);
+            onAuthenticated?.();
+          } else {
+            setMessage(t.confirm);
+          }
+        }
+      }
+    } catch (err) {
+      console.error('[Player auth]', err);
+      setError(err instanceof Error ? err.message : t.generic);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleResetPassword = async () => {
+    setError('');
+    setMessage('');
+    if (!email.trim()) {
+      setError(lang === 'bs' ? 'Prvo unesite email adresu.' : 'Enter your email address first.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+        redirectTo: window.location.origin,
+      });
+      if (resetError) throw resetError;
+      setMessage(t.resetSent);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.generic);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) throw signOutError;
+      setSession(null);
+      setMessage('');
+      setMode('signin');
+      onAuthenticated?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.generic);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const isPermanentAccount = !!session?.user && !session.user.is_anonymous && !!session.user.email;
+
+  return (
+    <section className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+      <div className="flex items-start gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          {isPermanentAccount ? <ShieldCheck className="h-5 w-5" /> : <UserRound className="h-5 w-5" />}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-sm font-black text-slate-900">{t.title}</h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            {isPermanentAccount ? t.signedIn : t.guest}
+          </p>
+          {isPermanentAccount ? (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="flex min-w-0 items-center gap-2 text-xs font-semibold text-slate-700">
+                <Mail className="h-4 w-4 shrink-0 text-blue-600" />
+                <span className="truncate">{session?.user.email}</span>
+              </span>
+              <button type="button" onClick={handleSignOut} disabled={busy} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+                <LogOut className="h-3.5 w-3.5" /> {t.signOut}
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="mt-3 inline-flex rounded-xl bg-slate-100 p-1">
+                <button type="button" onClick={() => { setMode('signup'); setMessage(''); setError(''); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${mode === 'signup' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500'}`}>
+                  {t.create}
+                </button>
+                <button type="button" onClick={() => { setMode('signin'); setMessage(''); setError(''); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${mode === 'signin' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500'}`}>
+                  {t.signIn}
+                </button>
+              </div>
+              <form onSubmit={handleSubmit} className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {mode === 'signup' && (
+                  <label className="grid gap-1 text-[11px] font-bold text-slate-600 sm:col-span-2">
+                    {t.name}
+                    <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="nickname" maxLength={40} className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                  </label>
+                )}
+                <label className="grid gap-1 text-[11px] font-bold text-slate-600">
+                  {t.email}
+                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <label className="grid gap-1 text-[11px] font-bold text-slate-600">
+                  {t.password}
+                  <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} minLength={8} required className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+                  <button type="submit" disabled={busy} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-800 px-4 py-2 text-xs font-black text-white shadow-md hover:from-blue-600 hover:to-blue-700 disabled:opacity-50">
+                    <LockKeyhole className="h-3.5 w-3.5" /> {busy ? t.working : mode === 'signup' ? t.createAction : t.signInAction}
+                  </button>
+                  {mode === 'signin' && (
+                    <button type="button" onClick={handleResetPassword} disabled={busy} className="text-xs font-bold text-blue-700 underline underline-offset-2 disabled:opacity-50">
+                      {t.reset}
+                    </button>
+                  )}
+                </div>
+              </form>
+            </>
+          )}
+          {message && <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">{message}</p>}
+          {error && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">{error}</p>}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PlayerAuthPanel;
