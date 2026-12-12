@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { neon } from '@neondatabase/serverless';
+import { createNeonClient } from '../lib/neonDb';
 
 type Request = { method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown };
 type Response = { setHeader(name: string, value: string): void; status(code: number): Response; json(value: unknown): void };
@@ -28,11 +28,9 @@ export default async function handler(req: Request, res: Response) {
 
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const databaseUrl = process.env.DATABASE_URL;
   const missing = [
     !supabaseUrl ? 'SUPABASE_URL or VITE_SUPABASE_URL' : null,
     !supabaseKey ? 'SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY' : null,
-    !databaseUrl ? 'DATABASE_URL' : null,
   ].filter(Boolean);
   if (missing.length) {
     console.error('[api/quests/complete] Missing configuration:', missing);
@@ -46,7 +44,7 @@ export default async function handler(req: Request, res: Response) {
     const { data, error } = await auth.auth.getUser(token);
     if (error || !data.user) return res.status(401).json({ ok: false, code: 'invalid_session' });
 
-    const sql = neon(databaseUrl);
+    const sql = createNeonClient();
     const rows = await sql`
       select public.complete_tuzla_quest(
         ${data.user.id}::uuid, ${questId}, ${qrPayload}, ${latitude}, ${longitude}
@@ -58,6 +56,7 @@ export default async function handler(req: Request, res: Response) {
       ? String((error as { code?: unknown }).code).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
       : undefined;
     console.error('[api/quests/complete] Database/auth operation failed:', databaseCode || 'unknown');
-    return res.status(500).json({ ok: false, code: 'database_error', database_code: databaseCode });
+    const diagnostic = error instanceof Error ? error.message.slice(0, 220) : 'Unknown server error';
+    return res.status(500).json({ ok: false, code: 'database_error', database_code: databaseCode, diagnostic });
   }
 }
