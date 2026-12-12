@@ -8,7 +8,7 @@ import {
   PhaseStepsMap,
   QuestPhaseNumber,
 } from '../hooks/useQuestStepCounter.ts';
-import { STEPS_PER_XP_MILESTONE, XP_PER_10K_MILESTONE } from '../utils/stepCounterEngine.ts';
+import { STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine.ts';
 
 interface QuestStepCounterModalProps {
   isOpen: boolean;
@@ -78,9 +78,9 @@ const COPY: Record<
     confirmReset: 'Potvrdi reset?',
     cancel: 'Otkaži',
     close: 'Zatvori',
-    xpMilestoneTitle: '10.000 koraka po fazi = +100 XP',
-    xpMilestoneDesc: 'Svaka faza sa 10.000 koraka dodaje +100 XP na vaš Player Dashboard.',
-    xpEarned: 'Osvojeno',
+    xpMilestoneTitle: 'Cilj: 10.000 koraka po fazi',
+    xpMilestoneDesc: 'Pratite svoj napredak u hodanju za svaku fazu. Evidencija nagrada dolazi kasnije.',
+    xpEarned: 'Napredak',
     biometrics: 'Biometrija (korak i MET)',
     weightLabel: 'Težina (kg)',
     heightLabel: 'Visina (cm)',
@@ -109,9 +109,9 @@ const COPY: Record<
     confirmReset: 'Confirm reset?',
     cancel: 'Cancel',
     close: 'Close',
-    xpMilestoneTitle: '10,000 Steps / Phase = +100 XP',
-    xpMilestoneDesc: 'Each quest phase reaching 10,000 steps awards +100 XP to Player Dashboard.',
-    xpEarned: 'Earned',
+    xpMilestoneTitle: 'Goal: 10,000 steps per phase',
+    xpMilestoneDesc: 'Track your walking progress in each phase. Rewards will be added later.',
+    xpEarned: 'Progress',
     biometrics: 'Biometrics (Stride & MET)',
     weightLabel: 'Weight (kg)',
     heightLabel: 'Height (cm)',
@@ -140,7 +140,7 @@ const COPY: Record<
     confirmReset: 'Zurücksetzen bestätigen?',
     cancel: 'Abbrechen',
     close: 'Schließen',
-    xpMilestoneTitle: '10.000 Schritte / Phase = +100 XP',
+    xpMilestoneTitle: 'Ziel: 10.000 Schritte pro Phase',
     xpMilestoneDesc: 'Jede Quest-Phase mit 10.000 Schritten gibt +100 XP im Player Dashboard.',
     xpEarned: 'Verdient',
     biometrics: 'Biometrie (Schritt & MET)',
@@ -171,8 +171,8 @@ const COPY: Record<
     confirmReset: 'Sıfırlamayı onayla?',
     cancel: 'İptal',
     close: 'Kapat',
-    xpMilestoneTitle: 'Aşama Başına 10.000 Adım = +100 XP',
-    xpMilestoneDesc: '10.000 adıma ulaşan her aşama Oyuncu Paneline +100 XP ekler.',
+    xpMilestoneTitle: 'Hedef: Her aşamada 10.000 adım',
+    xpMilestoneDesc: 'Her aşamadaki yürüyüş ilerlemeni takip et. Ödüller daha sonra eklenecek.',
     xpEarned: 'Kazanılan',
     biometrics: 'Biyometri (Adım & MET)',
     weightLabel: 'Kilo (kg)',
@@ -426,29 +426,19 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
               </div>
             </div>
 
-            {/* 10,000 Steps -> +10 XP Milestone Follow-up */}
+            {/* Walking target progress only; rewards are intentionally deferred. */}
             <div className="mt-3 rounded-2xl border border-amber-400/25 bg-amber-500/10 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-black text-amber-300">
-                  <Zap size={14} className="shrink-0" />
-                  <span>{t.xpMilestoneTitle}</span>
-                </div>
-                <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-black text-amber-200">
-                  {t.xpEarned}: +{stepBonusXp} XP
-                </span>
+              <div className="flex items-center gap-1.5 text-xs font-black text-amber-300">
+                <Footprints size={14} className="shrink-0" />
+                <span>{t.xpMilestoneTitle}</span>
               </div>
               <p className="mt-1 text-[10px] text-amber-100/80 leading-snug">{t.xpMilestoneDesc}</p>
               <div className="mt-2 flex items-center justify-between text-[10px] font-bold text-amber-200/90 tabular-nums">
-                <span>
-                  {stepsIntoCurrentMilestone.toLocaleString()} / {STEPS_PER_XP_MILESTONE.toLocaleString()}
-                </span>
-                <span>+{XP_PER_10K_MILESTONE} XP</span>
+                <span>{stepsIntoCurrentMilestone.toLocaleString()} / {STEPS_PER_XP_MILESTONE.toLocaleString()}</span>
+                <span>{milestonePct}%</span>
               </div>
               <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-900/80">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300"
-                  style={{ width: `${milestonePct}%` }}
-                />
+                <div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300" style={{ width: `${milestonePct}%` }} />
               </div>
             </div>
 
