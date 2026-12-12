@@ -42,3 +42,10 @@ Supabase remains the identity provider during this transition only. Player recor
 ## Deployment safety
 
 The existing account UI still uses Supabase Auth for guest sessions and email accounts. Quest completion has been switched from the legacy Supabase RPC to the authenticated Neon API. The player dashboard now reads progress from `/api/player/progress`; Supabase remains only for session creation, email account management and sign-out. Supabase can be retired after an alternative identity provider is installed and the remaining account UI is migrated.
+
+
+## Walking to Health step-counter persistence
+
+Apply `database/neon/003_player_step_stats.sql` in the Neon SQL Editor after migrations 001 and 002. This creates `public.player_step_stats`, keyed to the Neon player record.
+
+The existing step counter continues to calculate steps, distance and estimated calories separately for each of the four Quest phases. Device/PWA storage remains the offline cache; authenticated sessions restore saved values from `GET /api/player/steps` and write updates to `PUT /api/player/steps`. The API validates the Supabase identity and writes only to Neon. No step XP, milestone reward or discount redemption is granted by this migration; rewards are deliberately deferred.
