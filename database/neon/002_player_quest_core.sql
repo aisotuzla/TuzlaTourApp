@@ -44,6 +44,11 @@ create table if not exists public.quests (
 );
 create index if not exists quests_phase_order_idx on public.quests(phase_id, sort_order) where is_active;
 
+-- Normalize any pre-existing QR/Quest rows to the one authoritative radius.
+alter table public.qr_codes alter column radius_meters set default 20;
+update public.qr_codes set radius_meters = 20 where radius_meters <> 20;
+update public.quests set geofence_radius_meters = 20 where geofence_radius_meters <> 20;
+
 create table if not exists public.quest_completions (
   id uuid primary key default gen_random_uuid(),
   player_id uuid not null references public.players(id) on delete cascade,
