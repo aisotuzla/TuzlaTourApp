@@ -30,6 +30,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Preferences } from '@capacitor/preferences';
 
 import { supabase } from '../lib/supabaseClient';
+import PlayerAuthPanel from './PlayerAuthPanel';
 import { ensurePlayerSession } from '../lib/playerSession';
 import { parsePhaseNumberMap, STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine';
 import { getSocialShareLinks, shareQuestNativeOrCopy } from '../utils/shareQuestResults';
@@ -763,6 +764,8 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
             </div>
           </div>
         </section>
+
+        <PlayerAuthPanel lang={lang} onAuthenticated={() => { void loadDashboard(); }} />
 
         {dashboardError && (
           <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
