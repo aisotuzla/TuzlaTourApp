@@ -164,15 +164,14 @@ const AppContent: React.FC = () => {
       const playerSession = await ensurePlayerSession(lang === 'bs' ? 'Gost istraživač' : 'Guest explorer');
       if (!playerSession.user) return { ok: false, code: 'auth_required' };
 
-      // The database quest key uses the legacy spelling "palačinkara";
-      // the app's public POI identifier remains "palacinkara".
-      const canonicalId = questId === 'palacinkara' ? 'palačinkara' : questId;
+      // Keep the public POI id separate from the database quest id.
+      // Supabase stores the Bagi quest as "bagi"; the map/QR target remains "palacinkara".
+      const canonicalId = questId === 'palacinkara' ? 'bagi' : questId;
 
-      // The server validates that sha256(p_qr_payload) matches the quest's qr_code_id.
-      // Send the canonical quest id so all matched QR variants (geo:, URLs, paths) succeed.
-      const payloadToSend = qrPayload && qrPayload.trim().toLowerCase() === canonicalId
-        ? qrPayload.trim()
-        : canonicalId;
+      // The QR matcher resolves the scanned marker to its POI, but Supabase must
+      // receive the exact decoded payload so its hash/coordinate validation can verify it.
+      const payloadToSend = qrPayload.trim();
+      if (!payloadToSend) return { ok: false, code: 'invalid_qr' };
 
       const { data, error } = await (supabase as any).rpc('complete_tuzla_quest', {
         p_quest_id: canonicalId,
