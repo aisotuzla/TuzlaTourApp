@@ -281,11 +281,8 @@ const PlayerAuthPanel: React.FC<Props> = ({ lang, onAuthenticated }) => {
             throw Object.assign(new Error('This email already has an account. Sign in instead.'), { code: 'email_exists' });
           }
           if (data.session && data.user) {
-            const { error: profileError } = await supabase.from('profiles').upsert(
-              { id: data.user.id, display_name: metadata.display_name },
-              { onConflict: 'id' }
-            );
-            if (profileError) throw profileError;
+            // Neon creates/updates the player record when the authenticated
+            // player first loads progress or completes a quest.
             setMessage(t.created);
             onAuthenticated?.();
           } else {
