@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
-import { supabase } from '../lib/supabaseClient.ts';
 import { ensurePlayerSession } from '../lib/playerSession.ts';
 import {
   CadenceGate,
@@ -362,35 +361,70 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     caloriesByPhase[3] +
     caloriesByPhase[4];
 
-  // Sync step stats to Supabase (quest_step_stats) when online
+  // Restore the player's saved step history from Neon once the local store is ready.
+  const remoteLoadedRef = useRef(false);
   useEffect(() => {
-    if (!isHydrated || totalSteps === 0) return;
+    if (!isHydrated || remoteLoadedRef.current || typeof navigator !== 'undefined' && !navigator.onLine) return;
+    remoteLoadedRef.current = true;
+    let cancelled = false;
+    (async () => {
+      try {
+        const session = await ensurePlayerSession();
+        const response = await fetch('/api/player/steps', {
+          method: 'GET',
+          headers: { Authorization: `Bearer ${session.access_token}` },
+        });
+        if (!response.ok) return;
+        const payload = await response.json();
+        const stats = payload?.stats;
+        if (!stats || cancelled) return;
+        const remoteSteps = parsePhaseNumberMap(JSON.stringify(stats.steps_by_phase), true);
+        const remoteDistance = parsePhaseNumberMap(JSON.stringify(stats.distance_meters_by_phase), false);
+        const remoteCalories = parsePhaseNumberMap(JSON.stringify(stats.calories_by_phase), false);
+        setStepsByPhase((local) => Object.fromEntries([1, 2, 3, 4].map((phase) => [
+          phase, Math.max(local[phase as QuestPhaseNumber], remoteSteps[phase as QuestPhaseNumber]),
+        ])) as PhaseStepsMap);
+        setDistanceMetersByPhase((local) => Object.fromEntries([1, 2, 3, 4].map((phase) => [
+          phase, Math.max(local[phase as QuestPhaseNumber], remoteDistance[phase as QuestPhaseNumber]),
+        ])) as PhaseDistanceMap);
+        setCaloriesByPhase((local) => Object.fromEntries([1, 2, 3, 4].map((phase) => [
+          phase, Math.max(local[phase as QuestPhaseNumber], remoteCalories[phase as QuestPhaseNumber]),
+        ])) as PhaseCaloriesMap);
+        if (stats.weight_kg) setWeightKgState(parseWeightKg(String(stats.weight_kg)));
+        if (stats.height_cm) setHeightCmState(parseHeightCm(String(stats.height_cm)));
+      } catch {
+        // Local device storage remains available if the network is unavailable.
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [isHydrated]);
+
+  // Persist Walking to Health statistics in Neon; no rewards or XP are issued here.
+  useEffect(() => {
+    if (!isHydrated || !remoteLoadedRef.current || totalSteps === 0) return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) return;
 
     const timer = setTimeout(async () => {
       try {
         const session = await ensurePlayerSession();
-        if (!session?.user?.id) return;
-        await (supabase as any).from('quest_step_stats').upsert(
-          {
-            user_id: session.user.id,
+        await fetch('/api/player/steps', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({
             steps_by_phase: stepsByPhase,
             distance_meters_by_phase: distanceMetersByPhase,
             calories_by_phase: caloriesByPhase,
-            total_steps: totalSteps,
-            total_distance_meters: totalDistanceMeters,
-            total_calories: totalCalories,
-            bonus_xp: getStepBonusXp(claimed10kMilestones),
             weight_kg: weightKg,
             height_cm: heightCm,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id' }
-        );
+          }),
+        });
       } catch {
-        // Offline or table not yet provisioned; local storage remains source of truth
+        // Local storage remains the offline fallback; a later change retries the sync.
       }
-    }, 3000);
+    }, 2500);
 
     return () => clearTimeout(timer);
   }, [
@@ -399,9 +433,6 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     distanceMetersByPhase,
     caloriesByPhase,
     totalSteps,
-    totalDistanceMeters,
-    totalCalories,
-    claimed10kMilestones,
     weightKg,
     heightCm,
   ]);
