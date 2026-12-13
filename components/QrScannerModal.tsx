@@ -266,7 +266,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
         const gpsFix = await getGpsFix();
 
-        // Supabase is the source of truth for the 20m geofence. Do not reject
+        // Neon is the source of truth for the 20m geofence. Do not reject
         // locally using a second radius: the server returns the measured distance
         // and configured radius and is the only authority that awards XP.
 
@@ -419,7 +419,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         fps: scannerFps,
         qrbox: (viewfinderWidth: number, viewfinderHeight: number) => {
           const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
-          const size = Math.max(180, Math.floor(minEdge * 0.72));
+          const size = Math.max(220, Math.floor(minEdge * 0.85));
           return { width: size, height: size };
         },
         aspectRatio: 1,
@@ -508,7 +508,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                 </>
               )}
 
-              <div className="relative w-80 h-80 sm:w-96 sm:h-96 max-w-[88vw] max-h-[46vh] aspect-square">
+              <div className="relative w-[min(92vw,62vh)] h-[min(92vw,62vh)] sm:w-[min(80vw,64vh)] sm:h-[min(80vw,64vh)] aspect-square">
                 {/* Real Camera Feed */}
                 <div
                   id={scannerContainerId}
