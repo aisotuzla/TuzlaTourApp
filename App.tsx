@@ -18,6 +18,7 @@ import OfflineIndicator from './components/OfflineIndicator';
 import MapQuestView from "./components/MapQuestView";
 import { AppTab } from './types';
 import { ensurePlayerSession } from './lib/playerSession';
+import { QUEST_TARGETS } from './constants/questData';
 import { ImageProvider } from './hooks/ImageContext';
 import { GlobalAppProvider, useGlobalApp } from './contexts/GlobalAppContext';
 import { AudioGuideProvider, useAudioGuide } from './contexts/AudioGuideContext';
