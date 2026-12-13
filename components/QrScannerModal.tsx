@@ -238,9 +238,6 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
           return;
         }
 
-        if (scanInProgressRef.current) return;
-        scanInProgressRef.current = true;
-
         const getGpsFix = async (): Promise<{ lat: number; lon: number } | null> => {
           const cachedMapCoords = (window as any).currentUserLngLat;
           const fallbackCached =
