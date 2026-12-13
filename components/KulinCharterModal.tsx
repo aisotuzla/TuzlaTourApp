@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, BookOpen, Globe, MapPin, Download, Check } from 'lucide-react';
+import { X, BookOpen, Globe, MapPin, Download, Check, Image as ImageIcon } from 'lucide-react';
 import { Language } from '../types';
 
 interface KulinCharterModalProps {
@@ -16,6 +16,7 @@ export const KulinCharterModal: React.FC<KulinCharterModalProps> = ({
 }) => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const [showScriptImage, setShowScriptImage] = useState(false);
 
   const handleDownload = async () => {
     setIsDownloading(true);
@@ -96,16 +97,26 @@ export const KulinCharterModal: React.FC<KulinCharterModalProps> = ({
               </button>
             </div>
 
-            {/* 3D Interactive Iframe */}
-            <div className="flex-1 relative bg-[#2a2118]">
-              <iframe
-                src="/assets/Povelja%20Kulina%20bana%20%E2%80%93%20kameni%20spomenik.html"
-                title={lang === 'bs' ? '3D Povelja Kulina bana' : '3D Charter of Kulin Ban'}
-                className="w-full h-full border-0"
-                style={{ minHeight: '380px' }}
-                allow="accelerometer; autoplay; gyroscope"
-                sandbox="allow-scripts allow-same-origin"
-              />
+            {/* 3D Interactive Iframe or Original Script & Translation Image */}
+            <div className="flex-1 relative bg-[#2a2118] overflow-hidden flex items-center justify-center">
+              {showScriptImage ? (
+                <div className="w-full h-full overflow-auto flex items-center justify-center p-2 sm:p-4 bg-stone-950">
+                  <img
+                    src="/BanKulin.webp"
+                    alt={lang === 'bs' ? 'Originalni tekst i prijevod Povelje Kulina bana' : 'Original text and translation of the Charter of Kulin Ban'}
+                    className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+                  />
+                </div>
+              ) : (
+                <iframe
+                  src="/assets/Povelja%20Kulina%20bana%20%E2%80%93%20kameni%20spomenik.html"
+                  title={lang === 'bs' ? '3D Povelja Kulina bana' : '3D Charter of Kulin Ban'}
+                  className="w-full h-full border-0"
+                  style={{ minHeight: '380px' }}
+                  allow="accelerometer; autoplay; gyroscope"
+                  sandbox="allow-scripts allow-same-origin"
+                />
+              )}
             </div>
 
             {/* Footer */}
@@ -115,7 +126,19 @@ export const KulinCharterModal: React.FC<KulinCharterModalProps> = ({
                   ? 'Rotirajte i istražite 3D Povelju Kulina bana'
                   : 'Rotate and explore the 3D Charter of Kulin Ban'}
               </span>
-              <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+              <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => setShowScriptImage((prev) => !prev)}
+                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span>
+                    {showScriptImage
+                      ? (lang === 'bs' ? '3D Model' : '3D Model')
+                      : (lang === 'bs' ? 'Tekst i prijevod' : 'Script & Translation')}
+                  </span>
+                </button>
                 <button
                   onClick={handleDownload}
                   disabled={isDownloading}
