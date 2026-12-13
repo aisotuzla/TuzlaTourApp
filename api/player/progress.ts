@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { createNeonClient } from '../../lib/neonDb';
+import { createNeonClient } from '../../lib/neonDb.js';
 
 type Request = { method?: string; headers: Record<string, string | string[] | undefined> };
 type Response = { setHeader(name: string, value: string): void; status(code: number): Response; json(value: unknown): void };
@@ -79,7 +79,7 @@ export default async function handler(req: Request, res: Response) {
       ? errorRecord.code.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
       : undefined;
     const diagnostic = typeof errorRecord.message === 'string'
-      ? errorRecord.message.replace(/postgres(?:ql)?:\/\/[^\s]+/gi, '[database connection]').replace(/password\s*[:=]\s*[^\s,;]+/gi, 'password=[redacted]').slice(0, 180)
+      ? errorRecord.message.replace(/postgres(?:ql)?:\\/\\/[^\\s]+/gi, '[database connection]').replace(/password\\s*[:=]\\s*[^\\s,;]+/gi, 'password=[redacted]').slice(0, 180)
       : typeof errorRecord.name === 'string' ? errorRecord.name.slice(0, 80) : 'Unknown server error';
     console.error('[api/player/progress] Database/auth operation failed:', { code: databaseCode || 'unknown', diagnostic });
     return res.status(500).json({
