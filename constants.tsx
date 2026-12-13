@@ -224,7 +224,7 @@ const LOCATIONS_RAW: Location[] = [
       de: 'Wunderschöne Salz-Wasserfälle im Pannonischen Seenkomplex, die therapeutische Aerosolinhalationen bieten.',
       tr: 'Pannonian Gölleri kompleksindeki terapötik aerosol inhalasyonu sunan güzel tuz şelaleleri.',
     },
-    image: '/assets/Gallery/QuestQRLocations/tzslapovi.webp',
+    image: '/maps/slapoviO.webp',
     coordinates: [44.5404243, 18.6819408],
     category: 'nature',
     qrCode: 'QRslapovi',

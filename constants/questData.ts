@@ -145,7 +145,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     },
     category: 'nature',
     Html5Qrcode: '/assets/Gallery/QuestQRLocations/QuestQR/QRslapovi.png',
-    Image: '/assets/Gallery/QuestQRLocations/tzslapovi.webp',
+    Image: '/maps/slapoviO.webp',
     audio: '/audio/pois/bs/08_slapovi.mp3'
   },
   {

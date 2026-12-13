@@ -64,7 +64,7 @@ export const POI_GEOJSON_DATA = {
         image: "Slana_Banja.webp",
         icon: "banjaO",
         "icon-image": "banjaO",
-        "marker-image": "/assets/Gallery/QuestQRLocations/QuestQR/banjaO.webp",
+        "marker-image": "/maps/banjaO.webp",
         "marker-symbol": "banjaO"
       }
     },
