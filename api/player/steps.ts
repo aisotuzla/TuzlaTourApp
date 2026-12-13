@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { createNeonClient } from '../../lib/neonDb';
+import { createNeonClient } from '../../lib/neonDb.js';
 
 type Request = {
   method?: string;
@@ -12,7 +12,6 @@ type Response = {
   json(value: unknown): void;
 };
 
-const emptyMap = { 1: 0, 2: 0, 3: 0, 4: 0 };
 const safeMap = (value: any, decimals = false) => {
   const result: Record<string, number> = {};
   for (const phase of [1, 2, 3, 4]) {
