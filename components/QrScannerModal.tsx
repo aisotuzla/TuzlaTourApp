@@ -172,6 +172,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         // Debounce rapid duplicate scans (ignore if within 500 ms)
         if (now - lastScanTimeRef.current < 500) return;
         lastScanTimeRef.current = now;
+        scanInProgressRef.current = true;
         const trimmedText = decodedText?.trim() ?? '';
         const target = findQuestTargetFromQr(trimmedText);
 
@@ -183,6 +184,10 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                 : 'Wrong QR code. Scan the QR code for the correct location.',
             type: 'error',
           });
+          setTimeout(() => {
+            setScannerFeedback(null);
+            scanInProgressRef.current = false;
+          }, 2000);
           return;
         }
 

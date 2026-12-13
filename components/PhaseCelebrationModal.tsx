@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Check, Sparkles, Crown, Compass, Shield, ArrowRight, Share2 } from 'lucide-react';
+import { X, Download, Check, Crown, Compass, Shield, ArrowRight, Share2 } from 'lucide-react';
 import { Language } from '../types';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 import { shareQuestNativeOrCopy } from '../utils/shareQuestResults';
@@ -99,13 +99,7 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
         .then(({ default: confetti }) => {
           if (cancelled) return;
           if (phase === 1) {
-            // Phase 1: Subtle winner confetti for Old Town completion
-            confetti({
-              particleCount: 55,
-              spread: 60,
-              origin: { y: 0.6 },
-              colors: ['#38bdf8', '#f59e0b', '#94a3b8', '#ffffff', '#cbd5e1'],
-            });
+            // No sparkle/confetti for Phase 1 (Meša Selimović) reward video
           } else if (phase === 2) {
             // Phase 2: Medieval Bosnian Kingdom royal emerald, gold & deep amber
             confetti({
@@ -315,7 +309,7 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.92, opacity: 0, y: 20 }}
           transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-          className={`w-full h-full max-w-3xl max-h-[92vh] bg-slate-950 border-2 rounded-[2rem] overflow-hidden flex flex-col ${config.theme.border}`}
+          className={`w-full h-full ${phase === 1 ? 'max-w-5xl max-h-[96vh]' : 'max-w-3xl max-h-[92vh]'} bg-slate-950 border-2 rounded-[2rem] overflow-hidden flex flex-col ${config.theme.border}`}
         >
           {/* Header */}
           <div className={`p-4 sm:p-5 border-b border-white/10 ${config.theme.headerBg} shrink-0`}>
@@ -328,7 +322,7 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
                     ? 'bg-amber-400 text-stone-950 border border-yellow-300'
                     : 'bg-sky-400 text-slate-950 border border-cyan-300'
                 }`}>
-                  {phase === 1 && <Sparkles className="w-6 h-6" />}
+                  {phase === 1 && <Crown className="w-6 h-6" />}
                   {phase === 2 && <Crown className="w-6 h-6 fill-stone-950" />}
                   {phase === 3 && <Compass className="w-6 h-6" />}
                 </div>
@@ -347,9 +341,11 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
                   <h3 className={`text-base sm:text-lg font-black tracking-tight uppercase ${config.theme.titleColor}`}>
                     {config.title[lang] || config.title.en}
                   </h3>
-                  <p className="text-xs text-slate-300/90 leading-relaxed mt-0.5 max-w-xl">
-                    {config.subtitle[lang] || config.subtitle.en}
-                  </p>
+                  {phase !== 1 && (
+                    <p className="text-xs text-slate-300/90 leading-relaxed mt-0.5 max-w-xl">
+                      {config.subtitle[lang] || config.subtitle.en}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -366,13 +362,13 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
           {/* Interactive Content Area */}
           <div className="flex-1 relative bg-black overflow-hidden flex items-center justify-center">
             {phase === 1 && (
-              <div className="w-full h-full flex items-center justify-center bg-black p-2 sm:p-4">
+              <div className="w-full h-full flex items-center justify-center bg-black">
                 <OnlineVideoPlayer
                   src={config.assetUrl}
                   lang={lang}
                   autoPlay
                   controls
-                  className="w-full h-full max-h-[56vh] rounded-xl overflow-hidden"
+                  className="w-full h-full"
                 />
               </div>
             )}
