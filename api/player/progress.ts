@@ -1,5 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
 import { createNeonClient } from '../../lib/neonDb';
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type Request = { method?: string; headers: Record<string, string | string[] | undefined> };
 type Response = { setHeader(name: string, value: string): void; status(code: number): Response; json(value: unknown): void };
@@ -13,35 +14,20 @@ export default async function handler(req: Request, res: Response) {
   const authorization = req.headers.authorization;
   const token = typeof authorization === 'string' && authorization.startsWith('Bearer ')
     ? authorization.slice(7).trim() : '';
-  if (!token) return res.status(401).json({ error: 'Authentication required' });
-
-  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const missing = [
-    !supabaseUrl ? 'SUPABASE_URL or VITE_SUPABASE_URL' : null,
-    !supabaseKey ? 'SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY' : null,
-  ].filter(Boolean);
-  if (missing.length) {
-    console.error('[api/player/progress] Missing configuration:', missing);
-    return res.status(503).json({ error: 'Player service is not configured', code: 'service_not_configured', missing });
+  if (!token || !UUID_REGEX.test(token)) {
+    return res.status(401).json({ error: 'Authentication required' });
   }
 
   try {
-    const auth = createClient(supabaseUrl, supabaseKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    });
-    const { data: authData, error: authError } = await auth.auth.getUser(token);
-    if (authError || !authData.user) return res.status(401).json({ error: 'Invalid session' });
-
-    const user = authData.user;
-    const displayName = typeof user.user_metadata?.display_name === 'string'
-      ? user.user_metadata.display_name.slice(0, 80) : 'Tuzla Explorer';
+    const displayNameHeader = req.headers['x-player-name'];
+    const displayName = typeof displayNameHeader === 'string' && displayNameHeader.trim()
+      ? displayNameHeader.trim().slice(0, 80) : 'Tuzla Explorer';
     const sql = createNeonClient();
     const playerRows = await sql`
       insert into public.players (auth_provider, auth_subject, email, display_name)
-      values ('supabase', ${user.id}::uuid, ${user.email ?? null}, ${displayName})
+      values ('neon', ${token}::uuid, null, ${displayName})
       on conflict (auth_provider, auth_subject) do update
-        set email = excluded.email, updated_at = now()
+        set updated_at = now()
       returning id, display_name, email, created_at
     `;
     const player = playerRows[0];

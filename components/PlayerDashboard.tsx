@@ -28,7 +28,6 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { Preferences } from '@capacitor/preferences';
 
-import { supabase } from '../lib/supabaseClient';
 import { ensurePlayerSession } from '../lib/playerSession';
 import { parsePhaseNumberMap, STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
@@ -527,17 +526,10 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   const handleClearLedger = async () => {
     setDashboardError('');
     try {
-      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError) throw sessionError;
-
-      if (session && !session.user.is_anonymous) {
-        setDashboardError('Quest progress for this signed-in account is stored online and cannot be reset from this device.');
-        return;
-      }
-
-      if (session) {
-        const { error: signOutError } = await supabase.auth.signOut({ scope: 'local' });
-        if (signOutError) throw signOutError;
+      try {
+        localStorage.removeItem('tuzla_player_id');
+      } catch {
+        // ignore storage errors
       }
 
       await resetQuestProgress();

@@ -1,5 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
-import { createNeonClient } from '../lib/neonDb';
+import { createNeonClient } from '../../lib/neonDb';
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type Request = { method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown };
 type Response = { setHeader(name: string, value: string): void; status(code: number): Response; json(value: unknown): void };
@@ -13,7 +14,9 @@ export default async function handler(req: Request, res: Response) {
   const authorization = req.headers.authorization;
   const token = typeof authorization === 'string' && authorization.startsWith('Bearer ')
     ? authorization.slice(7).trim() : '';
-  if (!token) return res.status(401).json({ ok: false, code: 'auth_required' });
+  if (!token || !UUID_REGEX.test(token)) {
+    return res.status(401).json({ ok: false, code: 'auth_required' });
+  }
 
   const body = req.body as { quest_id?: unknown; qr_payload?: unknown; latitude?: unknown; longitude?: unknown } | null;
   const questId = typeof body?.quest_id === 'string' ? body.quest_id.trim() : '';
@@ -26,28 +29,11 @@ export default async function handler(req: Request, res: Response) {
     return res.status(400).json({ ok: false, code: 'invalid_request' });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const missing = [
-    !supabaseUrl ? 'SUPABASE_URL or VITE_SUPABASE_URL' : null,
-    !supabaseKey ? 'SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY' : null,
-  ].filter(Boolean);
-  if (missing.length) {
-    console.error('[api/quests/complete] Missing configuration:', missing);
-    return res.status(503).json({ ok: false, code: 'service_not_configured', missing });
-  }
-
   try {
-    const auth = createClient(supabaseUrl, supabaseKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    });
-    const { data, error } = await auth.auth.getUser(token);
-    if (error || !data.user) return res.status(401).json({ ok: false, code: 'invalid_session' });
-
     const sql = createNeonClient();
     const rows = await sql`
       select public.complete_tuzla_quest(
-        ${data.user.id}::uuid, ${questId}, ${qrPayload}, ${latitude}, ${longitude}
+        ${token}::uuid, ${questId}, ${qrPayload}, ${latitude}, ${longitude}
       ) as result
     `;
     return res.status(200).json(rows[0]?.result ?? { ok: false, code: 'empty_response' });
