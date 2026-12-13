@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { createNeonClient } from '../lib/neonDb';
+import { createNeonClient } from '../../lib/neonDb.js';
 
 type Request = { method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown };
 type Response = { setHeader(name: string, value: string): void; status(code: number): Response; json(value: unknown): void };
