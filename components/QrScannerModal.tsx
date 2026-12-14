@@ -106,6 +106,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
     setCameraError(null);
     setIsStartingCamera(true);
+    scanInProgressRef.current = false;
 
     // Android runtime permission via Capacitor; Web permission pre-flight
     if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
@@ -421,7 +422,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         fps: scannerFps,
         qrbox: (viewfinderWidth: number, viewfinderHeight: number) => {
           const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
-          const size = Math.max(220, Math.floor(minEdge * 0.85));
+          const size = Math.min(minEdge, Math.max(220, Math.floor(minEdge * 0.85)));
           return { width: size, height: size };
         },
         aspectRatio: 1,
@@ -472,6 +473,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
   };
 
   const stopScanner = async () => {
+    scanInProgressRef.current = false;
     if (html5QrCodeRef.current) {
       try {
         if (html5QrCodeRef.current.isScanning) {
