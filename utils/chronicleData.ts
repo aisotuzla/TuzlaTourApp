@@ -38,7 +38,7 @@ const PHASE_CONFIG = [
       de: 'Entdecken Sie 2.500 Jahre Salzgeschichte und mittelalterliche Geheimnisse.',
       tr: '2.500 yıllık tuz tarihini ve orta çağ sırlarını keşfedin.',
     },
-    mapImage: '/assets/QuestMap_Phase1.webp', // Replace with your actual map slice/image
+    mapImage: '/assets/QuestMap_Chronicle.webp',
     rewardImage: '/assets/Gallery/QuestQRLocations/TuzlaBanKulinStone.webp',
   },
   {
@@ -56,7 +56,7 @@ const PHASE_CONFIG = [
       de: 'Tauchen Sie ein in die einzigartige städtische Salzwasseroase.',
       tr: 'Eşsiz kentsel tuzlu su vahasına ve edebi mirasa dalın.',
     },
-    mapImage: '/assets/QuestMap_Phase2.webp',
+    mapImage: '/assets/QuestMap_Chronicle.webp',
     rewardImage: '/assets/DISCOUNT_PANNONIAN_SAILOR.webp',
   },
   {
@@ -74,7 +74,7 @@ const PHASE_CONFIG = [
       de: 'Beenden Sie die Quest im modernen Herzen der Stadt.',
       tr: 'Şehrin modern kalbinde görevi tamamlayın ve ödülünüzü alın.',
     },
-    mapImage: '/assets/QuestMap_Phase3.webp',
+    mapImage: '/assets/QuestMap_Chronicle.webp',
     rewardImage: '/assets/Gallery/BCCelebration.webp',
   },
 ];

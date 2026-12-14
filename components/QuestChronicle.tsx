@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, MapPin, StickyNote, Sparkles, RotateCcw, Box } from 'lucide-react';
+import { BookOpen, MapPin, StickyNote, Compass, RotateCcw, Box } from 'lucide-react';
 import { Language } from '../types';
 // Import your existing modals
 import { TvrtkoScratchCardModal } from './TvrtkoScratchCardModal';
@@ -108,7 +108,7 @@ de: {
             {!phase.isCompleted ? (
               // ── LOCKED STATE (Lightweight CSS only, no heavy assets) ──
               <div className="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-slate-700 rounded-3xl bg-slate-900/30 p-8 text-center">
-                <Sparkles className="w-12 h-12 text-slate-600 mb-4 animate-pulse" />
+                <Compass className="w-12 h-12 text-slate-600 mb-4 animate-pulse" />
                 <p className="text-slate-500 font-bold">{t.locked}</p>
               </div>
             ) : (
