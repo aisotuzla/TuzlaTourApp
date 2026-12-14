@@ -404,7 +404,6 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
           return;
         }
 
-        scanInProgressRef.current = false;
         setScannerFeedback({
           text:
             lang === 'bs'

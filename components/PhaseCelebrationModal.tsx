@@ -101,20 +101,20 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
           if (phase === 1) {
             // No sparkle/confetti for Phase 1 (Meša Selimović) reward video
           } else if (phase === 2) {
-            // Phase 2: Medieval Bosnian Kingdom royal emerald, gold & deep amber
-            confetti({
-              particleCount: 110,
-              spread: 85,
-              origin: { y: 0.55 },
-              colors: ['#16a34a', '#eab308', '#ca8a04', '#15803d', '#fef08a', '#78350f'],
-            });
-          } else if (phase === 3) {
             // Phase 3: Pannonian Sailor azure ocean, cyan, gold & sapphire
             confetti({
               particleCount: 120,
               spread: 90,
               origin: { y: 0.55 },
               colors: ['#0284c7', '#38bdf8', '#06b6d4', '#fbbf24', '#ffffff', '#0369a1'],
+            });
+          } else if (phase === 3) {
+            // Phase 3: Bingo City Centar Tuzla green & white celebration
+            confetti({
+              particleCount: 120,
+              spread: 90,
+              origin: { y: 0.55 },
+              colors: ['#16a34a', '#22c55e', '#4ade80', '#ffffff', '#dcfce7', '#15803d'],
             });
           }
         })
@@ -215,31 +215,31 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
       },
     },
     3: {
-      assetUrl: '/assets/digital_voucher_pannonian_sailor.webp',
-      filename: 'Digital_Voucher_Pannonian_Sailor.webp',
+      assetUrl: '/assets/Gallery/BCCelebration.webp',
+      filename: 'BCCelebration.webp',
       badge: {
-        bs: 'PANONSKI MORNAR · FAZA 3',
-        en: 'PANNONIAN SAILOR · PHASE 3',
-        de: 'PANNONISCHER SEEMANN · PHASE 3',
-        tr: 'PANNONIAN DENİZCİ · AŞAMA 3',
+        bs: 'BINGO CITY CENTAR · FAZA 3',
+        en: 'BINGO CITY CENTAR · PHASE 3',
+        de: 'BINGO CITY CENTAR · PHASE 3',
+        tr: 'BINGO CITY CENTAR · AŞAMA 3',
       },
       title: {
-        bs: 'Čestitamo! Završen Panonski mornar',
-        en: 'Congratulations! Finished "Pannonian Sailor"',
-        de: 'Glückwunsch! Pannonischer Seemann abgeschlossen',
-        tr: 'Tebrikler! "Pannonian Denizci" tamamlandı',
+        bs: 'VISIT BINGO CITY CENTAR TUZLA TO COLLECT REWARD',
+        en: 'VISIT BINGO CITY CENTAR TUZLA TO COLLECT REWARD',
+        de: 'VISIT BINGO CITY CENTAR TUZLA TO COLLECT REWARD',
+        tr: 'VISIT BINGO CITY CENTAR TUZLA TO COLLECT REWARD',
       },
       subtitle: {
-        bs: 'Osvojili ste ekskluzivni digitalni vaučer Panonskog mornara! Sačuvajte ga na telefonu i nastavite igru prema Grand Finalu.',
-        en: 'You received the exclusive Pannonian Sailor digital voucher! Save it on your phone and continue playing towards the Grand Finale.',
-        de: 'Sie haben den exklusiven digitalen Gutschein für den Pannonischen Seemann erhalten! Auf dem Telefon speichern und weiterspielen.',
-        tr: 'Özel Pannonian Denizci dijital kuponunu kazandınız! Telefonunuza kaydedin ve Büyük Finale doğru oynamaya devam edin.',
+        bs: 'Čestitamo! Završili ste 3. fazu. Posjetite Bingo City Centar Tuzla i preuzmite svoju nagradu!',
+        en: 'Congratulations! You completed Phase 3. Visit Bingo City Centar Tuzla to collect your reward!',
+        de: 'Glückwunsch! Phase 3 abgeschlossen. Besuchen Sie das Bingo City Centar Tuzla, um Ihre Belohnung abzuholen!',
+        tr: 'Tebrikler! 3. Aşamayı tamamladınız. Ödülünüzü almak için Bingo City Centar Tuzla\'yı ziyaret edin!',
       },
       downloadLabel: {
-        bs: 'Preuzmi digitalni vaučer',
-        en: 'Download Digital Voucher',
-        de: 'Digitalen Gutschein herunterladen',
-        tr: 'Dijital Kuponu İndir',
+        bs: 'Preuzmi Bingo nagradu',
+        en: 'Download Bingo Reward',
+        de: 'Bingo-Belohnung herunterladen',
+        tr: 'Bingo Ödülünü İndir',
       },
       continueLabel: {
         bs: 'Nastavi igru prema finalu',
@@ -248,12 +248,12 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
         tr: 'Oyuna Devam Et',
       },
       theme: {
-        border: 'border-sky-400/80 shadow-[0_20px_70px_rgba(56,189,248,0.35)]',
-        headerBg: 'bg-gradient-to-r from-sky-950 via-slate-950 to-sky-950',
-        badgeBg: 'bg-sky-500/20 text-sky-300 border-sky-400/50',
-        titleColor: 'text-sky-200',
-        btnPrimary: 'bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400 text-slate-950 hover:brightness-110 shadow-lg shadow-sky-500/30',
-        btnSecondary: 'bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/40',
+        border: 'border-green-400/80 shadow-[0_20px_70px_rgba(34,197,94,0.35)]',
+        headerBg: 'bg-gradient-to-r from-green-950 via-emerald-950 to-green-950',
+        badgeBg: 'bg-white/15 text-white border-green-300/60',
+        titleColor: 'text-white',
+        btnPrimary: 'bg-gradient-to-r from-green-500 via-emerald-400 to-green-500 text-white hover:brightness-110 shadow-lg shadow-green-500/30',
+        btnSecondary: 'bg-green-950 hover:bg-green-900 text-white border border-green-400/50',
       },
     },
   }[phase];
@@ -309,40 +309,40 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.92, opacity: 0, y: 20 }}
           transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-          className={`w-full h-full ${phase === 1 ? 'max-w-5xl max-h-[96vh]' : 'max-w-3xl max-h-[92vh]'} bg-slate-950 border-2 rounded-[2rem] overflow-hidden flex flex-col ${config.theme.border}`}
+          className={`w-full h-full ${phase === 1 ? 'max-w-5xl max-h-[96vh]' : 'max-w-4xl max-h-[96vh]'} bg-slate-950 border-2 rounded-[2rem] overflow-hidden flex flex-col ${config.theme.border}`}
         >
           {/* Header */}
-          <div className={`p-4 sm:p-5 border-b border-white/10 ${config.theme.headerBg} shrink-0`}>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-md ${
+          <div className={`px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-white/10 ${config.theme.headerBg} shrink-0`}>
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-md ${
                   phase === 1
                     ? 'bg-slate-200 text-slate-900'
                     : phase === 2
                     ? 'bg-amber-400 text-stone-950 border border-yellow-300'
-                    : 'bg-sky-400 text-slate-950 border border-cyan-300'
+                    : 'bg-white text-green-700 border border-green-300'
                 }`}>
-                  {phase === 1 && <Crown className="w-6 h-6" />}
-                  {phase === 2 && <Crown className="w-6 h-6 fill-stone-950" />}
-                  {phase === 3 && <Compass className="w-6 h-6" />}
+                  {phase === 1 && <Crown className="w-4 h-4" />}
+                  {phase === 2 && <Crown className="w-4 h-4 fill-stone-950" />}
+                  {phase === 3 && <Compass className="w-4 h-4" />}
                 </div>
 
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${config.theme.badgeBg}`}>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${config.theme.badgeBg}`}>
                       {config.badge[lang] || config.badge.en}
                     </span>
                     {phase === 2 && (
-                      <span className="text-[10px] font-bold text-amber-400 flex items-center gap-1">
+                      <span className="text-[9px] font-bold text-amber-400 flex items-center gap-1">
                         <Shield className="w-3 h-3" /> 1189.
                       </span>
                     )}
                   </div>
-                  <h3 className={`text-base sm:text-lg font-black tracking-tight uppercase ${config.theme.titleColor}`}>
+                  <h3 className={`text-sm sm:text-base font-black tracking-tight uppercase leading-tight ${config.theme.titleColor}`}>
                     {config.title[lang] || config.title.en}
                   </h3>
                   {phase !== 1 && (
-                    <p className="text-xs text-slate-300/90 leading-relaxed mt-0.5 max-w-xl">
+                    <p className="text-[11px] text-slate-300/90 leading-snug mt-0.5 line-clamp-2 max-w-xl">
                       {config.subtitle[lang] || config.subtitle.en}
                     </p>
                   )}
@@ -374,39 +374,39 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
             )}
 
             {phase === 2 && (
-              <div className="w-full h-full p-4 sm:p-6 flex flex-col items-center justify-center bg-radial from-sky-950 via-slate-950 to-black overflow-y-auto">
-                <div className="relative group max-w-md w-full">
+              <div className="w-full h-full p-2 sm:p-4 flex flex-col items-center justify-center bg-radial from-sky-950 via-slate-950 to-black overflow-y-auto">
+                <div className="relative group max-w-2xl w-full">
                   <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-300 opacity-60 blur-md group-hover:opacity-90 transition-opacity duration-500" />
                   <div className="relative rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-2xl bg-slate-900">
                     <img
                       src={stampedVoucherUrl || config.assetUrl}
                       alt="Pannonian Sailor 30% Discount Voucher"
-                      className="w-full h-auto object-contain max-h-[50vh] sm:max-h-[55vh] mx-auto block"
+                      className="w-full h-auto object-contain max-h-[62vh] sm:max-h-[68vh] mx-auto block"
                       loading="eager"
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-amber-300 font-bold mt-3 text-center">
+                <p className="text-[11px] text-amber-300 font-bold mt-2 text-center">
                   {lang === 'bs' ? 'Vaučer sa vremenom izdavanja i važenjem 24 sata' : 'Voucher stamped with issue time & 24-hour validity'}
                 </p>
               </div>
             )}
 
             {phase === 3 && (
-              <div className="w-full h-full p-4 sm:p-6 flex flex-col items-center justify-center bg-radial from-sky-950 via-slate-950 to-black overflow-y-auto">
-                <div className="relative group max-w-md w-full">
-                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-300 opacity-60 blur-md group-hover:opacity-90 transition-opacity duration-500" />
-                  <div className="relative rounded-2xl overflow-hidden border-2 border-sky-300/60 shadow-2xl bg-slate-900">
+              <div className="w-full h-full p-2 sm:p-4 flex flex-col items-center justify-center bg-radial from-green-950 via-emerald-950 to-black overflow-y-auto">
+                <div className="relative group max-w-2xl w-full">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-green-400 via-white to-emerald-400 opacity-70 blur-md group-hover:opacity-95 transition-opacity duration-500" />
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-green-400/70 shadow-2xl bg-white">
                     <img
                       src={config.assetUrl}
-                      alt="Digital Voucher - Pannonian Sailor"
-                      className="w-full h-auto object-contain max-h-[50vh] sm:max-h-[55vh] mx-auto block"
+                      alt="Bingo City Centar Tuzla Celebration Reward"
+                      className="w-full h-auto object-contain max-h-[62vh] sm:max-h-[68vh] mx-auto block"
                       loading="eager"
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-sky-300 font-bold mt-3 text-center">
-                  {lang === 'bs' ? 'Digitalni vaučer za završenu 3. fazu potrage' : 'Digital voucher for completing Phase 3 of the quest'}
+                <p className="text-[11px] text-green-300 font-bold mt-2 text-center uppercase tracking-wide">
+                  VISIT BINGO CITY CENTAR TUZLA TO COLLECT REWARD
                 </p>
               </div>
             )}
