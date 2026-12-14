@@ -6,28 +6,19 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "browser"
-  ],
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#1e3a8a",
-  "categories": [
-    "travel",
-    "navigation",
-    "entertainment",
-    "lifestyle",
-    "education"
-  ],
+  "categories": ["travel", "navigation", "entertainment", "lifestyle", "education"],
   "lang": "en",
   "dir": "ltr",
   "icons": [
     {
       "src": "/resources/TuzlaTourAppLogo96x96.webp",
       "sizes": "96x96",
-      "type": "image/webp"
+      "type": "image/webp",
+      "purpose": "any"
     },
     {
       "src": "/resources/TuzlaTourGuideIcon192x192.webp",
@@ -40,6 +31,11 @@
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
     }
   ],
   "shortcuts": [
@@ -99,5 +95,21 @@
         }
       ]
     }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/screenshot-wide.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/assets/screenshot-mobile.webp",
+      "sizes": "720x1280",
+      "type": "image/webp",
+      "form_factor": "narrow"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
 }

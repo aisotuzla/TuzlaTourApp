@@ -1138,6 +1138,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                 {([
                   {
                     name: 'Elle Travel',
+                    logo: '/assets/icons/elle.webp',
                     category: lang === 'bs' ? 'Incoming DMC • prilagođene ture' : lang === 'de' ? 'Incoming-DMC • maßgeschneiderte Touren' : lang === 'tr' ? 'Incoming DMC • özel turlar' : 'Incoming DMC • tailor-made tours',
                     detail: lang === 'bs' ? 'Organizacija dolaznih putovanja, prilagođeni programi i turističke usluge u BiH.' : lang === 'de' ? 'Incoming-Reisen, individuelle Programme und touristische Dienstleistungen in Bosnien und Herzegowina.' : lang === 'tr' ? 'Bosna-Hersek genelinde incoming seyahatler, özel programlar ve turizm hizmetleri.' : 'Incoming travel, tailored itineraries, and destination services across Bosnia and Herzegovina.',
                     website: 'https://elletravel.ba/bosnia-dmc/',
@@ -1147,6 +1148,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   },
                   {
                     name: 'ROAD',
+                    logo: '/assets/icons/road.webp',
                     category: lang === 'bs' ? 'Izleti • autobuski i minibus prevoz' : lang === 'de' ? 'Ausflüge • Bus- und Minibusverkehr' : lang === 'tr' ? 'Geziler • otobüs ve minibüs ulaşımı' : 'Excursions • bus & minibus transport',
                     detail: lang === 'bs' ? 'Organizacija jednodnevnih i višednevnih izleta te turistički autobuski i minibus prevoz.' : lang === 'de' ? 'Organisation von Tages- und Mehrtagesausflügen sowie touristischer Bus- und Minibusverkehr.' : lang === 'tr' ? 'Günübirlik ve çok günlük geziler ile turistik otobüs ve minibüs taşımacılığı.' : 'One-day and multi-day excursions, plus tourist bus and minibus transport.',
                     website: 'https://road.ba/',
@@ -1156,6 +1158,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   },
                   {
                     name: 'Unitravel',
+                    logo: '/assets/icons/unitr.webp',
                     category: lang === 'bs' ? 'Incoming turizam • ekskurzije' : lang === 'de' ? 'Incoming-Tourismus • Ausflüge' : lang === 'tr' ? 'Incoming turizm • geziler' : 'Incoming tourism • excursions',
                     detail: lang === 'bs' ? 'Dolazni turizam u BiH, izleti i domaći i međunarodni turistički aranžmani.' : lang === 'de' ? 'Incoming-Tourismus in Bosnien und Herzegowina, Ausflüge sowie nationale und internationale Reisen.' : lang === 'tr' ? 'Bosna-Hersek incoming turizmi, geziler ve yurt içi/yurt dışı seyahat paketleri.' : 'Incoming tourism in Bosnia and Herzegovina, excursions, and domestic and international travel.',
                     website: 'https://unitravel.ba/',
@@ -1165,6 +1168,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   },
                   {
                     name: 'TransTurist',
+                    logo: '/assets/icons/tt.webp',
                     category: lang === 'bs' ? 'Prevoz • turističke usluge' : lang === 'de' ? 'Transport • Reisedienstleistungen' : lang === 'tr' ? 'Ulaşım • turizm hizmetleri' : 'Transport • travel services',
                     detail: lang === 'bs' ? 'Lokalni prevoznik i turistička agencija; kontaktirajte ih za raspoložive izlete i prevoz.' : lang === 'de' ? 'Lokaler Verkehrs- und Reiseanbieter; fragen Sie direkt nach verfügbaren Ausflügen und Transport.' : lang === 'tr' ? 'Yerel ulaşım ve seyahat acentesi; mevcut geziler ve ulaşım seçenekleri için iletişime geçin.' : 'Local transport and travel operator; contact them directly about available excursions and transport.',
                     website: 'https://www.transturist.ba/',
@@ -1183,6 +1187,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   },
                   {
                     name: lang === 'bs' ? 'Turistička zajednica grada Tuzle' : lang === 'de' ? 'Tourismusverband der Stadt Tuzla' : lang === 'tr' ? 'Tuzla Şehri Turizm Kurulu' : 'Tourist Board of the City of Tuzla',
+                    logo: '/assets/icons/tztz.webp',
                     category: lang === 'bs' ? 'Zvanična turistička zajednica grada' : lang === 'de' ? 'Offizielle Tourismusorganisation der Stadt' : lang === 'tr' ? 'Şehrin resmî turizm kuruluşu' : 'Official city tourism organization',
                     detail: lang === 'bs' ? 'Zvanični portal za posjetioce Tuzle s informacijama o Panonskim jezerima, Trgu slobode, Arheološkom parku, Muzeju soli i gradskim događajima.' : lang === 'de' ? 'Offizielles Besucherportal für Tuzla mit Informationen zu den Panonschen Seen, dem Freiheitsplatz, dem archäologischen Park, dem Salzmuseum und lokalen Veranstaltungen.' : lang === 'tr' ? 'Tuzla’nın Panonska Gölleri, Özgürlük Meydanı, Arkeoloji Parkı, Tuz Müzesi ve şehir etkinlikleri hakkında bilgi sunan resmî ziyaretçi portalı.' : 'Official visitor portal for Tuzla, featuring the Panonian Lakes, Freedom Square, the archaeological park, the Salt Museum, and city events.',
                     website: 'https://tztz.ba',
@@ -1191,6 +1196,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   },
                   {
                     name: lang === 'bs' ? 'Turistička zajednica Tuzlanskog kantona' : lang === 'de' ? 'Tourismusverband des Kantons Tuzla' : lang === 'tr' ? 'Tuzla Kantonu Turizm Kurulu' : 'Tourist Board of Tuzla Canton',
+                    logo: '/assets/icons/tztk.webp',
                     category: lang === 'bs' ? 'Zvanična turistička zajednica kantona' : lang === 'de' ? 'Offizielle Tourismusorganisation des Kantons' : lang === 'tr' ? 'Kantonun resmî turizm kuruluşu' : 'Official cantonal tourism organization',
                     detail: lang === 'bs' ? 'Zvanični turistički portal kantona s atrakcijama iz cijele regije, uključujući zaštićeni pejzaž Konjuh, Panonska jezera, Stari grad Srebrenik i jezero Modrac.' : lang === 'de' ? 'Offizielles Tourismusportal des Kantons mit Ausflugszielen aus der Region, darunter der Naturpark Konjuh, die Panonischen Seen, die Altstadt Srebrenik und der Modrac-See.' : lang === 'tr' ? 'Konjuh Koruma Alanı, Panonska Gölleri, Srebrenik Eski Şehri ve Modrac Gölü dâhil bölgedeki gezilecek yerleri tanıtan resmî kanton turizm portalı.' : 'Official visitor portal for Tuzla Canton, featuring regional attractions such as Konjuh Protected Landscape, the Panonian Lakes, Srebrenik Old Town, and Modrac Lake.',
                     website: 'https://tourism-tk.ba',
@@ -1198,6 +1204,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   },
                 ] as Array<{
                   name: string;
+                  logo?: string;
                   category: string;
                   detail: string;
                   website: string;
@@ -1207,8 +1214,17 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                 }>).map((agency) => (
                   <article key={agency.name} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-100 bg-indigo-50 text-indigo-700">
-                        <Building className="h-5 w-5" />
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-100 bg-white p-1 text-indigo-700 shadow-xs">
+                        {agency.logo ? (
+                          <img
+                            src={agency.logo}
+                            alt={agency.name}
+                            className="h-full w-full object-contain"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <Building className="h-5 w-5" />
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <h4 className="text-lg font-black text-slate-900">{agency.name}</h4>

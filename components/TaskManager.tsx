@@ -23,6 +23,9 @@ import { EventCalendarView } from './EventCalendarView';
 import { MediaAudioGuideTab } from './MediaAudioGuideTab';
 import { WalkingToHealthView } from './WalkingToHealthView';
 import { StickyNotesBoard } from './StickyNotesBoard';
+import { QuestChronicle } from './QuestChronicle';
+import { generateChronicleData } from '../utils/chronicleData';
+import { useGlobalApp } from '../contexts/GlobalAppContext';
 
 type Mode = 'notebook' | 'calendar' | 'threeDayPlan' | 'media';
 type NotebookSubTab = 'all' | 'itinerary' | 'expenses' | 'notes';
@@ -153,6 +156,12 @@ const readState = async (): Promise<{ expenses: ExpenseItem[]; itinerary: Itiner
 };
 
 const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) => {
+  const { unlockedRewards } = useGlobalApp();
+  const [isChronicleOpen, setIsChronicleOpen] = useState(false);
+  const chroniclePhases = useMemo(
+    () => generateChronicleData(lang, unlockedRewards),
+    [lang, unlockedRewards]
+  );
   const t = copy[lang] ?? copy.en;
   const [view, setView] = useState<Mode>('notebook');
   const [notebookSubTab, setNotebookSubTab] = useState<NotebookSubTab>('all');
@@ -630,6 +639,13 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
               <Headphones className="h-3.5 w-3.5" />
               Media
             </button>
+            <button
+              onClick={() => setIsChronicleOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-black transition-all bg-amber-400/20 text-amber-200 border border-amber-400/40 backdrop-blur-md hover:bg-amber-400/30"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              {lang === 'bs' ? 'Dnevnik' : lang === 'de' ? 'Chronik' : lang === 'tr' ? 'Günlük' : 'Chronicle'}
+            </button>
           </div>
         </div>
 
@@ -807,6 +823,14 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
 
       {/* Spacer for bottom navigation safety */}
       <div className="h-20" />
+
+      {isChronicleOpen && (
+        <QuestChronicle
+          lang={lang}
+          onClose={() => setIsChronicleOpen(false)}
+          phases={chroniclePhases}
+        />
+      )}
     </div>
   );
 };
