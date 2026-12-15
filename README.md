@@ -209,3 +209,8 @@ Komanda `sync:android` prvo izvršava produkcijsku Vite izgradnju, a zatim sinhr
 Projekat: **AISO Tuzla**  
 Lokacija: Tuzla, Bosna i Hercegovina  
 E-mail: [aisotuzla@proton.me](mailto:aisotuzla@proton.me)
+
+## Recent Updates
+- **Explorer's Chronicle**: Integrated `QuestChronicle.tsx` and `utils/chronicleData.ts` as a **Chronicle** tab in `TaskManager.tsx` with phase maps, 3D model viewers (`povelja_kulina_bana_3d.html`, `stara_cesma_3d.html`), and local memory notes.
+- **Neon Calendar API**: Added `api/calendar.ts` (edge-cached `GET /api/calendar`) backed by `database/neon/calendar.sql` and wired `EventCalendarView.tsx` to load and merge Neon events.
+- **Phase 3 Bingo Theme & QR Scanner**: Updated `PhaseCelebrationModal.tsx` with the Bingo City Centar Tuzla green-white theme and fixed `QrScannerModal.tsx` single-fire scan locking.

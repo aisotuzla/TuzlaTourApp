@@ -191,3 +191,8 @@ The **My Progress** tab ([PlayerDashboard.tsx](file:///f:/TuzlaTourApp/component
 - **Phase Badges**: Visual badges unlock as each phase is conquered.
 - **Local Fallback Sync**: In-memory and Preferences state seamlessly reconcile with Supabase records upon dashboard load.
 - **Quest completion and reset**: After all 12 locations are verified, the compass panel is replaced by the Bosnia and Herzegovina completion image and scanning is disabled. To restart as a guest, clear the scan history from the dashboard; this clears local quest progress and starts a fresh anonymous session. Previous guest records remain on the server and are not deleted.
+
+## Latest Updates
+- **Explorer's Chronicle (Planner -> Chronicle Tab)**: Track Phase 1, 2, and 3 progress, view locked/unlocked phase maps, open interactive 3D models (**Povelja Kulina Bana 3D**, **Stara Česma 3D**), view the **Panonski mornar** reward, and save personal memory notes.
+- **Phase 3 Bingo Celebration**: Completing Phase 3 unlocks the green-and-white Bingo City Centar Tuzla celebration reward (`VISIT BINGO CITY CENTAR TUZLA TO COLLECT REWARD`).
+- **Live Events Calendar**: Syncs events from the Neon `"Calendar"` database table via `/api/calendar` with offline fallback.

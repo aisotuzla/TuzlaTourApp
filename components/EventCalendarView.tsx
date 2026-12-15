@@ -163,11 +163,45 @@ export const EventCalendarView: React.FC<CalendarViewProps> = ({ lang }) => {
     }
   };
 
-  const loadEvents = () => {
+  const loadEvents = async () => {
     setLoading(true);
     const localEvents = getLocalStoredEvents();
     setEvents(localEvents);
-    setLoading(false);
+
+    try {
+      const res = await fetch('/api/calendar');
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data?.events) && data.events.length > 0) {
+          const neonEvents: VerifiedEvent[] = data.events.map((row: any) => ({
+            id: `neon-cal-${row.id}`,
+            title: String(row.title || ''),
+            category: 'Music',
+            start_date: String(row.event_date || ''),
+            start_time: row.event_time ? String(row.event_time) : '20:00',
+            venue_name: String(row.place || 'Tuzla'),
+            description_bs: String(row.title || ''),
+            description_en: String(row.title || ''),
+            is_free: true,
+          }));
+
+          const existingKeys = new Set(
+            localEvents.map((e) => `${e.start_date}::${e.title.toLowerCase()}`)
+          );
+          const merged = [
+            ...localEvents,
+            ...neonEvents.filter(
+              (e) => !existingKeys.has(`${e.start_date}::${e.title.toLowerCase()}`)
+            ),
+          ];
+          setEvents(merged);
+        }
+      }
+    } catch {
+      // Fallback to localEvents if offline or API unavailable
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {

@@ -169,6 +169,34 @@ de: {
                     <p className="text-slate-200 font-black text-sm uppercase tracking-wider">{t.locked}</p>
                   </div>
                 </div>
+
+                {phase.id === 3 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button
+                      disabled
+                      className="relative flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-amber-500/10 border border-amber-400/20 text-amber-200/50 text-xs font-black uppercase tracking-wider cursor-not-allowed"
+                    >
+                      <Box className="w-4 h-4 text-amber-400/50 shrink-0" />
+                      <span>Povelja Kulina Bana 3D</span>
+                      <Lock className="w-3.5 h-3.5 text-amber-400 ml-1 shrink-0" />
+                    </button>
+                    <button
+                      onClick={() => setActiveModal('cesma3d')}
+                      className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-black uppercase tracking-wider transition-all active:scale-95"
+                    >
+                      <Box className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>Stara Česma 3D</span>
+                    </button>
+                    <button
+                      disabled
+                      className="relative flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-sky-500/10 border border-sky-400/20 text-sky-200/50 text-xs font-black uppercase tracking-wider cursor-not-allowed"
+                    >
+                      <Ticket className="w-4 h-4 text-sky-400/50 shrink-0" />
+                      <span>Panonski mornar</span>
+                      <Lock className="w-3.5 h-3.5 text-sky-400 ml-1 shrink-0" />
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               // ── COMPLETED STATE (The "Spread") ──
