@@ -31,6 +31,7 @@ import { Preferences } from '@capacitor/preferences';
 import { ensurePlayerSession } from '../lib/playerSession';
 import { parsePhaseNumberMap, STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
+import QuestLandmarkCamera from './QuestLandmarkCamera';
 import { Language } from '../types';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
 import { useNetwork } from '../hooks/useNetwork';
@@ -765,6 +766,9 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
             </button>
           </div>
         </section>
+
+        {/* ── 3. TUZLA LANDMARK CAMERA ── */}
+        <QuestLandmarkCamera lang={lang} />
 
         {/* ── 3. TASKS (TODOS) ── */}
         <section className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs">
