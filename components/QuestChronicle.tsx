@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, MapPin, StickyNote, Compass, RotateCcw, Box } from 'lucide-react';
+import { BookOpen, MapPin, StickyNote, Lock, RotateCcw, Box, Plus, Ticket } from 'lucide-react';
 import { Language } from '../types';
+import { saveMemory, getMemories } from '../utils/chronicleData';
 // Import your existing modals
 import { TvrtkoScratchCardModal } from './TvrtkoScratchCardModal';
 import { KulinCharterModal } from './KulinCharterModal';
@@ -32,7 +33,53 @@ interface QuestChronicleProps {
 
 export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, phases }) => {
   // Track which heavy modal is currently open (ensures only ONE heavy component mounts at a time)
-  const [activeModal, setActiveModal] = useState<'scratch' | '3d' | null>(null);
+  const [activeModal, setActiveModal] = useState<'scratch' | '3d' | 'cesma3d' | 'povelja3d' | 'sailor' | null>(null);
+  const [memoryVersion, setMemoryVersion] = useState(0);
+  const [addMemoryTarget, setAddMemoryTarget] = useState<{ targetId: string; locationName: string } | null>(null);
+  const [memoryText, setMemoryText] = useState('');
+  const [memoryEmoji, setMemoryEmoji] = useState('📸');
+
+  const phaseTargetMap: Record<number, string> = {
+    1: 'trg_slobode',
+    2: 'stara_cesma',
+    3: 'kapija',
+    4: 'mesa_selimovic',
+  };
+
+  const hydratedPhases = useMemo(() => {
+    const allMemories = getMemories();
+    const phaseTargets: Record<number, string[]> = {
+      1: ['trg_slobode', 'stara_cesma', 'kapija', 'mesa_selimovic'],
+      2: ['tvrtko_park', 'bagi', 'salt_square'],
+      3: ['panonika', 'slapovi', 'slana_banja', 'atelje_ismet', 'bingo_city_centar'],
+    };
+    return phases.map((phase) => {
+      const targets = phaseTargets[phase.id] || [];
+      const freshMemories = allMemories
+        .filter((m) => targets.includes(m.targetId))
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      return {
+        ...phase,
+        memories: freshMemories.length > 0 ? freshMemories : phase.memories,
+      };
+    });
+  }, [phases, memoryVersion]);
+
+  const handleSaveMemory = () => {
+    if (!addMemoryTarget || !memoryText.trim()) return;
+    const success = saveMemory({
+      targetId: addMemoryTarget.targetId,
+      locationName: addMemoryTarget.locationName,
+      text: memoryText.trim(),
+      emoji: memoryEmoji,
+    });
+    if (success) {
+      setMemoryText('');
+      setMemoryEmoji('📸');
+      setAddMemoryTarget(null);
+      setMemoryVersion((v) => v + 1);
+    }
+  };
 
   const copy = {
     bs: {
@@ -85,7 +132,7 @@ de: {
 
       {/* 2. Vertical Scroll-Snap Container */}
       <main className="flex-1 overflow-y-scroll snap-y snap-mandatory scroll-smooth">
-        {phases.map((phase) => (
+        {hydratedPhases.map((phase) => (
           <motion.section
             key={phase.id}
             className="h-full w-full snap-start relative flex flex-col p-4 overflow-y-auto"
@@ -106,23 +153,67 @@ de: {
             </div>
 
             {!phase.isCompleted ? (
-              // ── LOCKED STATE (Lightweight CSS only, no heavy assets) ──
-              <div className="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-slate-700 rounded-3xl bg-slate-900/30 p-8 text-center">
-                <Compass className="w-12 h-12 text-slate-600 mb-4 animate-pulse" />
-                <p className="text-slate-500 font-bold">{t.locked}</p>
+              // ── LOCKED STATE (Map visible at 20% opacity with lock overlay) ──
+              <div className="space-y-4">
+                <div className="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-lg">
+                  <img
+                    src={phase.mapImage}
+                    alt="Locked route map"
+                    className="w-full h-auto max-h-[55vh] object-contain opacity-20 mx-auto block"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-950/30">
+                    <div className="w-14 h-14 rounded-2xl bg-slate-900/90 border border-slate-600/60 flex items-center justify-center mb-3 shadow-xl">
+                      <Lock className="w-7 h-7 text-amber-400" />
+                    </div>
+                    <p className="text-slate-200 font-black text-sm uppercase tracking-wider">{t.locked}</p>
+                  </div>
+                </div>
               </div>
             ) : (
               // ── COMPLETED STATE (The "Spread") ──
               <div className="space-y-6 pb-8">
                 
-                {/* A. The Trail Map (Static, lightweight) */}
-                <div className="relative rounded-2xl overflow-hidden border border-amber-400/30 shadow-lg">
-                  <img src={phase.mapImage} alt="Route map" className="w-full h-48 object-cover opacity-80" loading="lazy" />
+                {/* A. The Trail Map (Full image visible when phase is completed) */}
+                <div className="relative rounded-2xl overflow-hidden border border-amber-400/30 shadow-lg bg-slate-900">
+                  <img
+                    src={phase.mapImage}
+                    alt="Route map"
+                    className="w-full h-auto max-h-[60vh] object-contain mx-auto block"
+                    loading="lazy"
+                  />
                   <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-lg">
                     <MapPin className="w-3.5 h-3.5 text-amber-400" />
                     <span className="text-[10px] font-bold uppercase tracking-wider">Trail Completed</span>
                   </div>
                 </div>
+
+                {/* Phase 3 Extra Buttons: 3D Models & Panonski Mornar */}
+                {phase.id === 3 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button
+                      onClick={() => setActiveModal('povelja3d')}
+                      className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-black uppercase tracking-wider transition-all active:scale-95"
+                    >
+                      <Box className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>Povelja Kulina Bana 3D</span>
+                    </button>
+                    <button
+                      onClick={() => setActiveModal('cesma3d')}
+                      className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-black uppercase tracking-wider transition-all active:scale-95"
+                    >
+                      <Box className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>Stara Česma 3D</span>
+                    </button>
+                    <button
+                      onClick={() => setActiveModal('sailor')}
+                      className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-black uppercase tracking-wider transition-all active:scale-95"
+                    >
+                      <Ticket className="w-4 h-4 text-sky-400 shrink-0" />
+                      <span>Panonski mornar</span>
+                    </button>
+                  </div>
+                )}
 
                 {/* B. The Trophies (Lazy-Loaded Interactivity) */}
                 <div className="grid grid-cols-2 gap-3">
@@ -149,13 +240,39 @@ de: {
                       <span className="text-[10px] font-black uppercase text-white">{t.view3D}</span>
                     </div>
                   </button>
+
+                  {/* Stara Česma 3D Model Thumbnail */}
+                  <button 
+                    onClick={() => setActiveModal('cesma3d')}
+                    className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform col-span-2 sm:col-span-1"
+                  >
+                    <img src="/assets/Gallery/QuestQRLocations/stara_cesma.webp" alt="Stara Česma 3D Model" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
+                      <Box className="w-4 h-4 text-amber-400 mb-1" />
+                      <span className="text-[10px] font-black uppercase text-white">Stara Česma 3D</span>
+                    </div>
+                  </button>
                 </div>
 
                 {/* C. Memories / Sticky Notes */}
                 <div>
-                  <h4 className="text-sm font-black text-amber-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <StickyNote className="w-4 h-4" /> {t.memories}
-                  </h4>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-black text-amber-300 uppercase tracking-wider flex items-center gap-2">
+                      <StickyNote className="w-4 h-4" /> {t.memories}
+                    </h4>
+                    <button
+                      onClick={() =>
+                        setAddMemoryTarget({
+                          targetId: phaseTargetMap[phase.id] || 'tvrtko_park',
+                          locationName: phase.title[lang],
+                        })
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-wider transition-colors"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      {lang === 'bs' ? 'Dodaj' : 'Add'}
+                    </button>
+                  </div>
                   
                   {phase.memories.length === 0 ? (
                     <p className="text-xs text-slate-500 italic">{t.noMemories}</p>
@@ -197,6 +314,118 @@ de: {
             onClose={() => setActiveModal(null)} 
             lang={lang} 
           />
+        )}
+        {activeModal === 'cesma3d' && (
+          <div className="fixed inset-0 z-[9500] bg-slate-950/95 backdrop-blur-md flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-slate-900/80">
+              <div className="flex items-center gap-2">
+                <Box className="w-5 h-5 text-amber-400" />
+                <span className="text-sm font-black uppercase tracking-wider text-white">Stara Česma 3D</span>
+              </div>
+              <button
+                onClick={() => setActiveModal(null)}
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+            <iframe
+              src="/assets/stara_cesma_3d.html"
+              title="Stara Česma 3D Model"
+              className="w-full flex-1 border-0"
+              allow="fullscreen"
+            />
+          </div>
+        )}
+        {activeModal === 'povelja3d' && (
+          <div className="fixed inset-0 z-[9500] bg-slate-950/95 backdrop-blur-md flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-slate-900/80">
+              <div className="flex items-center gap-2">
+                <Box className="w-5 h-5 text-amber-400" />
+                <span className="text-sm font-black uppercase tracking-wider text-white">Povelja Kulina Bana 3D</span>
+              </div>
+              <button
+                onClick={() => setActiveModal(null)}
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+            <iframe
+              src="/assets/povelja_kulina_bana_3d.html"
+              title="Povelja Kulina Bana 3D Model"
+              className="w-full flex-1 border-0"
+              allow="fullscreen"
+            />
+          </div>
+        )}
+        {activeModal === 'sailor' && (
+          <div className="fixed inset-0 z-[9500] bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-4">
+            <div className="w-full max-w-2xl flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <Ticket className="w-5 h-5 text-sky-400" />
+                <span className="text-sm font-black uppercase tracking-wider text-white">Panonski mornar</span>
+              </div>
+              <button
+                onClick={() => setActiveModal(null)}
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+            <img
+              src="/assets/DISCOUNT_PANNONIAN_SAILOR.webp"
+              alt="Panonski mornar"
+              className="w-full max-w-2xl max-h-[80vh] object-contain rounded-2xl border border-sky-400/40 shadow-2xl"
+            />
+          </div>
+        )}
+        {addMemoryTarget && (
+          <div className="fixed inset-0 z-[9500] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+            <div className="bg-slate-900 border border-amber-400/30 rounded-2xl w-full max-w-sm p-5 shadow-2xl">
+              <h3 className="text-lg font-black text-amber-400 mb-1">
+                {lang === 'bs' ? 'Dodaj uspomenu' : 'Add a Memory'}
+              </h3>
+              <p className="text-xs text-slate-400 mb-4">{addMemoryTarget.locationName}</p>
+
+              <div className="flex gap-2 mb-4">
+                {['📸', '😍', '🧂', '☕', '🚶', '🏰'].map((e) => (
+                  <button
+                    key={e}
+                    onClick={() => setMemoryEmoji(e)}
+                    className={`text-2xl p-2 rounded-lg transition-all ${
+                      memoryEmoji === e ? 'bg-amber-400/20 scale-110' : 'bg-slate-800 hover:bg-slate-700'
+                    }`}
+                  >
+                    {e}
+                  </button>
+                ))}
+              </div>
+
+              <textarea
+                value={memoryText}
+                onChange={(e) => setMemoryText(e.target.value)}
+                placeholder={lang === 'bs' ? 'Šta vam se najviše svidjelo ovdje?' : 'What did you like most here?'}
+                className="w-full h-24 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 resize-none mb-4"
+              />
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setAddMemoryTarget(null)}
+                  className="flex-1 py-3 rounded-xl bg-slate-800 text-white font-bold text-sm"
+                >
+                  {lang === 'bs' ? 'Preskoči' : 'Skip'}
+                </button>
+                <button
+                  onClick={handleSaveMemory}
+                  disabled={!memoryText.trim()}
+                  className="flex-1 py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {lang === 'bs' ? 'Sačuvaj' : 'Save'}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
     </div>

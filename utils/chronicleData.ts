@@ -25,7 +25,7 @@ export interface PhaseData {
 const PHASE_CONFIG = [
   {
     id: 1,
-    targets: ['tvrtko_park', 'salt_square', 'trg_slobode', 'stara_cesma'],
+    targets: ['kapija', 'mesa_selimovic', 'trg_slobode', 'stara_cesma'],
     title: {
       bs: 'Stara Čaršija i Srce Grada',
       en: 'Old Town & Heart of the City',
@@ -38,12 +38,12 @@ const PHASE_CONFIG = [
       de: 'Entdecken Sie 2.500 Jahre Salzgeschichte und mittelalterliche Geheimnisse.',
       tr: '2.500 yıllık tuz tarihini ve orta çağ sırlarını keşfedin.',
     },
-    mapImage: '/assets/QuestMap_Chronicle.webp',
+    mapImage: '/assets/Gallery/phase1.webp',
     rewardImage: '/assets/Gallery/QuestQRLocations/TuzlaBanKulinStone.webp',
   },
   {
     id: 2,
-    targets: ['slana_banja', 'panonika', 'slapovi', 'mesa_selimovic'],
+    targets: [ 'bagi', 'tvrtko_park', 'soni_trg'],
     title: {
       bs: 'Panonski Mornar i Slapovi',
       en: 'Pannonian Sailor & Waterfalls',
@@ -51,17 +51,17 @@ const PHASE_CONFIG = [
       tr: 'Pannonian Denizci ve Şelaleler',
     },
     subtitle: {
-      bs: 'Zaronite u jedinstveni urbanu oazu slane vode i književnu baštinu.',
-      en: 'Dive into the unique urban saltwater oasis and literary heritage.',
+      bs: 'Zaronite u jedinstveni urbanu oazu slane vode.',
+      en: 'Dive into the unique urban saltwater oasis.',
       de: 'Tauchen Sie ein in die einzigartige städtische Salzwasseroase.',
-      tr: 'Eşsiz kentsel tuzlu su vahasına ve edebi mirasa dalın.',
+      tr: 'Eşsiz kentsel tuzlu su vahasına dalın.',
     },
-    mapImage: '/assets/QuestMap_Chronicle.webp',
+    mapImage: '/assets/Gallery/tuzlaquest2.webp',
     rewardImage: '/assets/DISCOUNT_PANNONIAN_SAILOR.webp',
   },
   {
     id: 3,
-    targets: ['bingo_city_centar', 'kapija', 'atelje_ismet', 'palacinkara'],
+    targets: ['slana_banja', 'panonika', 'slapovi','atelje_ismet','bingo_city_centar'],
     title: {
       bs: 'Moderna Tuzla i Trg Slobode',
       en: 'Modern Tuzla & Freedom Square',
@@ -74,7 +74,7 @@ const PHASE_CONFIG = [
       de: 'Beenden Sie die Quest im modernen Herzen der Stadt.',
       tr: 'Şehrin modern kalbinde görevi tamamlayın ve ödülünüzü alın.',
     },
-    mapImage: '/assets/QuestMap_Chronicle.webp',
+    mapImage: '/assets/Phase3.webp',
     rewardImage: '/assets/Gallery/BCCelebration.webp',
   },
 ];
