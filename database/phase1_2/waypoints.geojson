@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "waypoints",
+"features": [
+{ "type": "Feature", "properties": { "ele": 234.25619039677815, "name": "Trg Slobode", "sym": "Building" }, "geometry": { "type": "Point", "coordinates": [ 18.6747274, 44.5392442 ] } },
+{ "type": "Feature", "properties": { "ele": 234.89115319305347, "name": "Soni Trg" }, "geometry": { "type": "Point", "coordinates": [ 18.675811, 44.538166 ] } },
+{ "type": "Feature", "properties": { "ele": 232.5, "name": "Kralj Tvrtko" }, "geometry": { "type": "Point", "coordinates": [ 18.67839, 44.538099 ] } }
+]
+}
