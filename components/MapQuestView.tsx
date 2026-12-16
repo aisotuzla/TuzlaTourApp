@@ -347,7 +347,12 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
   const applyGeoapifyPaintOverrides = (mapInstance: maplibregl.Map) => {
     const safeSet = (layerId: string, prop: string, value: any) => {
-      try { if (mapInstance.getLayer(layerId)) mapInstance.setPaintProperty(layerId, prop, value); } catch (_) { }
+      try {
+        if (!mapInstance.getLayer(layerId)) return;
+        const currentValue = mapInstance.getPaintProperty(layerId, prop as any);
+        if (JSON.stringify(currentValue) === JSON.stringify(value)) return;
+        mapInstance.setPaintProperty(layerId, prop as any, value);
+      } catch (_) { /* A style may be replaced while overrides are being applied. */ }
     };
     safeSet('background', 'background-color', '#ebf0d2');
     safeSet('landuse-residential', 'fill-color', '#d5c2a7');
