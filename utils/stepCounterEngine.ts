@@ -5,9 +5,9 @@ export type PhaseNumberMap = Record<QuestPhaseNumber, number>;
 
 export const DEFAULT_METERS_PER_STEP = 0.762;
 export const DEFAULT_WEIGHT_KG = 70;
-export const MAX_GPS_ACCURACY_METERS = 30;
+export const MAX_GPS_ACCURACY_METERS = 40;
 export const MAX_WALKING_SPEED_MPS = 3.2; // ~11.5 km/h
-export const MAX_SAMPLE_GAP_MS = 45_000;
+export const MAX_SAMPLE_GAP_MS = 90_000;
 
 export const CADENCE_MIN_SPM = 65;
 export const CADENCE_MAX_SPM = 150;
@@ -81,8 +81,8 @@ export function parsePhaseNumberMap(raw: string | null, integerOnly = false): Ph
 }
 
 export function computeNoiseThresholdMeters(prevAccuracy: number, currAccuracy: number): number {
-  const raw = (prevAccuracy + currAccuracy) * 0.22;
-  return Math.max(2.5, Math.min(6.5, raw));
+  const raw = (prevAccuracy + currAccuracy) * 0.16;
+  return Math.max(2.5, Math.min(5, raw));
 }
 
 export function computeStrideMeters(heightCm?: number | null, gradeRatio = 0): number {
