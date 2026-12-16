@@ -27,9 +27,9 @@ Kamera se koristi kada otvorite QR skener. Klijentska aplikacija dekodira QR kod
 
 ### Gostujuća sesija i Quest napredak
 
-Za Quest aplikacija koristi Supabase anonimnu autentifikaciju. Ne traži se unos e-maila, lozinke, imena ni broja telefona, ali se kreira pseudonimni identifikator gosta. Pseudonimni identifikator nije isto što i potpuno anonimni podatak.
+Za Quest aplikacija koristi neon anonimnu autentifikaciju. Ne traži se unos e-maila, lozinke, imena ni broja telefona, ali se kreira pseudonimni identifikator gosta. Pseudonimni identifikator nije isto što i potpuno anonimni podatak.
 
-Klijent šalje podatke potrebne za serversku provjeru Quest zadatka, uključujući ID zadatka, QR vrijednost i dostupne koordinate. Supabase shema projekta sadrži podatke o profilima i završecima zadataka. Tačan opseg zapisa, serversko logovanje i rok čuvanja moraju se potvrditi prema aktivnoj produkcijskoj bazi i RPC implementaciji.
+Klijent šalje podatke potrebne za serversku provjeru Quest zadatka, uključujući ID zadatka, QR vrijednost i dostupne koordinate. neon shema projekta sadrži podatke o profilima i završecima zadataka. Tačan opseg zapisa, serversko logovanje i rok čuvanja moraju se potvrditi prema aktivnoj produkcijskoj bazi i RPC implementaciji.
 
 ### Lokalni podaci
 
@@ -53,7 +53,7 @@ Dozvola operativnog sistema za kameru ili lokaciju tehnički kontroliše pristup
 
 Prema tehnologijama i pozivima vidljivim u projektu, mogu se koristiti:
 
-- **Supabase** za anonimnu autentifikaciju, bazu i Quest RPC;
+- **neon** za anonimnu autentifikaciju, bazu i Quest RPC;
 - **Vercel** za hosting i opcionalnu analitiku;
 - **Geoapify** i drugi mapni/route pružaoci za odabrane mapne funkcije;
 - vanjski pružaoci sadržaja, CDN-a, fontova ili događaja, zavisno od funkcije.

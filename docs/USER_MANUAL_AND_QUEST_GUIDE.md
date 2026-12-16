@@ -44,7 +44,7 @@ Za lokalni reset otvorite tab „Napredak & QR“, pronađite historiju skeniran
 
 ## 4. Privatnost i dozvole
 
-- Aplikacija ne traži e-mail, ime ili broj telefona za anonimno igranje Questa, ali koristi pseudonimni Supabase gostujući identifikator.
+- Aplikacija ne traži e-mail, ime ili broj telefona za anonimno igranje Questa, ali koristi pseudonimni neon gostujući identifikator.
 - QR provjera može uključiti QR vrijednost, ID zadatka i dostupne koordinate.
 - Kamera služi skeniranju; klijentski zahtjev za provjeru ne šalje video stream kamere.
 - Lokacija i kamera mogu se odbiti ili opozvati u postavkama uređaja, uz gubitak funkcija koje ih koriste.

@@ -665,12 +665,12 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               : 'Where are my notes, itinerary, and personal data stored?',
       answer:
         lang === 'bs'
-          ? 'Postavke, planer i bilješke mogu se čuvati lokalno na uređaju. Quest koristi pseudonimni Supabase gostujući identifikator, a provjera skeniranja može poslati ID zadatka, QR vrijednost i dostupne koordinate. Reset lokalne historije ne mora obrisati serverske zapise.'
+          ? 'Postavke, planer i bilješke mogu se čuvati lokalno na uređaju. Quest koristi pseudonimni neon gostujući identifikator, a provjera skeniranja može poslati ID zadatka, QR vrijednost i dostupne koordinate. Reset lokalne historije ne mora obrisati serverske zapise.'
           : lang === 'de'
-            ? 'Einstellungen, Reiseplan und Notizen können lokal gespeichert werden. Quest verwendet eine pseudonyme Supabase-Gastkennung; bei der Scan-Prüfung können Aufgaben-ID, QR-Wert und verfügbare Koordinaten gesendet werden. Das Zurücksetzen des lokalen Verlaufs löscht nicht unbedingt Serverdaten.'
+            ? 'Einstellungen, Reiseplan und Notizen können lokal gespeichert werden. Quest verwendet eine pseudonyme neon-Gastkennung; bei der Scan-Prüfung können Aufgaben-ID, QR-Wert und verfügbare Koordinaten gesendet werden. Das Zurücksetzen des lokalen Verlaufs löscht nicht unbedingt Serverdaten.'
             : lang === 'tr'
-              ? 'Ayarlar, seyahat planı ve notlar cihazda yerel olarak saklanabilir. Quest, takma adlı bir Supabase misafir kimliği kullanır; tarama doğrulaması görev kimliğini, QR değerini ve mevcut koordinatları gönderebilir. Yerel geçmişi sıfırlamak sunucu kayıtlarını mutlaka silmez.'
-              : 'Settings, itineraries, and notes may be stored locally. Quest uses a pseudonymous Supabase guest identifier; scan verification may submit the task ID, QR value, and available coordinates. Resetting local history does not necessarily delete server records.',
+              ? 'Ayarlar, seyahat planı ve notlar cihazda yerel olarak saklanabilir. Quest, takma adlı bir neon misafir kimliği kullanır; tarama doğrulaması görev kimliğini, QR değerini ve mevcut koordinatları gönderebilir. Yerel geçmişi sıfırlamak sunucu kayıtlarını mutlaka silmez.'
+              : 'Settings, itineraries, and notes may be stored locally. Quest uses a pseudonymous neon guest identifier; scan verification may submit the task ID, QR value, and available coordinates. Resetting local history does not necessarily delete server records.',
     },
   ];
 

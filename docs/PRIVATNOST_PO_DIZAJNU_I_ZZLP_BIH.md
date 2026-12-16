@@ -23,9 +23,9 @@ Do te potvrde dokumente ne treba predstavljati kao da je AISO Tuzla već registr
 | Funkcija | Podaci koje klijent koristi/šalje | Svrha | Status čuvanja i otvorena provjera |
 |---|---|---|---|
 | Turistička mapa i navigacija | Lokacija uređaja kada je funkcija aktivna; tehnički podaci zahtjeva prema mapnim/routing servisima | Prikaz pozicije, udaljenosti i/ili rute | Klijent koristi browser Geolocation API. Provjeriti koji servis prima zahtjeve i kakva je njegova log-retencija. |
-| Tuzla Quest — gost | Supabase anonimna sesija i UUID gosta; profil može dobiti generički naziv poput „Gost istraživač“ | Povezivanje napretka i sprečavanje duplih završetaka | `ensurePlayerSession` poziva anonimnu prijavu i upisuje profil. UUID je pseudonimni identifikator, a ne dokaz da podaci nisu lični. |
+| Tuzla Quest — gost | neon anonimna sesija i UUID gosta; profil može dobiti generički naziv poput „Gost istraživač“ | Povezivanje napretka i sprečavanje duplih završetaka | `ensurePlayerSession` poziva anonimnu prijavu i upisuje profil. UUID je pseudonimni identifikator, a ne dokaz da podaci nisu lični. |
 | Tuzla Quest — skeniranje | ID zadatka, QR vrijednost/payload i opcionalne koordinate geografske širine i dužine | Serverska provjera skeniranja i završetka zadatka | Klijent šalje vrijednosti RPC funkciji `complete_tuzla_quest`. Potrebno pregledati serversku funkciju, logove, RLS i rokove čuvanja; klijentski repozitorij ne potvrđuje koliko dugo se koordinate zadržavaju. |
-| Quest napredak | Identifikator igrača, ID lokacije, XP i vrijeme završetka prema tipu podataka | Napredak i prikaz rezultata | Supabase shema tipova sadrži `profiles`, `quests` i `quest_completions`. Potvrditi stvarnu produkcijsku shemu i brisanje. |
+| Quest napredak | Identifikator igrača, ID lokacije, XP i vrijeme završetka prema tipu podataka | Napredak i prikaz rezultata | neon shema tipova sadrži `profiles`, `quests` i `quest_completions`. Potvrditi stvarnu produkcijsku shemu i brisanje. |
 | Kamera i QR kod | Privremeni video stream i dekodirani QR sadržaj | Skeniranje fizičkog QR koda | `html5-qrcode` koristi kameru u klijentu. Pregledani klijentski tok šalje QR vrijednost za provjeru, ne video/fotografiju. Potvrditi Android/WebView dozvole na testnim uređajima. |
 | Lokalni napredak i historija | Otključane lokacije, proslavljene faze i lokalna historija skeniranja | Prikaz stanja i reset na uređaju | Capacitor Preferences koristi ključeve `tuzla_unlocked`, `tuzla_celebrated_phases` i `tuzla_scan_ledger`. |
 | Plan putovanja i bilješke | Stavke itinerera, troškovi i korisničke bilješke | Lokalno planiranje putovanja | Uskladiti popis sa svim komponentama i pohranom na web/Android platformama; ne pretpostavljati da se podaci sinhronizuju. |
@@ -41,7 +41,7 @@ Klijentski kod poziva `complete_tuzla_quest` i predaje `p_quest_id`, `p_qr_paylo
 Na osnovu pregledanog klijentskog koda može se reći:
 
 - Za gostujući Quest nije potreban unos korisničkog e-maila, telefona ili lozinke.
-- Kreira se Supabase anonimna sesija i profil s generičkim prikaznim imenom.
+- Kreira se neon anonimna sesija i profil s generičkim prikaznim imenom.
 - QR skeniranje radi kroz kameru uređaja i šalje podatke potrebne za provjeru; video stream se ne šalje u RPC pozivu.
 - Kada je Quest skeniranje povezano s dostupnom lokacijom, klijent predaje koordinate serverskoj funkciji.
 - Lokalni reset odjavljuje trenutnu anonimnu sesiju i briše određeno lokalno stanje; to nije isto što i brisanje starih serverskih Quest zapisa.

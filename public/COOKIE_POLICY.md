@@ -6,7 +6,7 @@ Ova politika objašnjava upotrebu kolačića, browser pohrane i sličnih tehnolo
 
 ## 1. Kolačići i lokalna pohrana
 
-Aplikacija koristi browser `localStorage` ili Capacitor Preferences, zavisno od platforme, za pamćenje odabranih postavki i funkcionalnog stanja. U pregledanom kodu odluka o pristanku čuva se pod ključem `tuzla_cookie_consent`. Ostale vrijednosti mogu uključivati jezik, Quest napredak i evidenciju skeniranja. Supabase SDK može lokalno čuvati podatke anonimne sesije.
+Aplikacija koristi browser `localStorage` ili Capacitor Preferences, zavisno od platforme, za pamćenje odabranih postavki i funkcionalnog stanja. U pregledanom kodu odluka o pristanku čuva se pod ključem `tuzla_cookie_consent`. Ostale vrijednosti mogu uključivati jezik, Quest napredak i evidenciju skeniranja. neon SDK može lokalno čuvati podatke anonimne sesije.
 
 Lokalna pohrana nije isto što i serverska pohrana. Brisanje lokalnih postavki ili historije ne potvrđuje brisanje prethodnih serverskih Quest zapisa.
 

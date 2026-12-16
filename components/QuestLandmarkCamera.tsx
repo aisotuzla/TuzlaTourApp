@@ -1,35 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Camera, MapPin, LocateFixed, X, Volume2, ImagePlus, Compass, Info } from 'lucide-react';
-import { QUEST_TARGETS } from '../constants/questData';
+import { QUEST_TARGETS, QUEST_TARGET_COORDS } from '../constants/questData';
+import { getDistance } from '../utils/geoUtils';
 import { Language } from '../types';
 
 interface QuestLandmarkCameraProps {
   lang: Language;
 }
-
-const LANDMARK_COORDS: Record<string, { lat: number; lon: number }> = {
-  trg_slobode: { lat: 44.5395175, lon: 18.6749037 },
-  stara_cesma: { lat: 44.538982, lon: 18.67558 },
-  salt_square: { lat: 44.5382182, lon: 18.6759398 },
-  palacinkara: { lat: 44.5383762, lon: 18.6775339 },
-  slana_banja: { lat: 44.536961, lon: 18.687983 },
-  panonika: { lat: 44.539076, lon: 18.679488 },
-  slapovi: { lat: 44.5404243, lon: 18.6819408 },
-  kapija: { lat: 44.53863, lon: 18.676805 },
-  atelje_ismet: { lat: 44.5371465, lon: 18.6810454 },
-  bingo_city_centar: { lat: 44.532177, lon: 18.651743 },
-  mesa_selimovic: { lat: 44.5370993, lon: 18.6781216 },
-  tvrtko_park: { lat: 44.5380826, lon: 18.6783327 },
-};
-
-const distanceMeters = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
-  const radians = Math.PI / 180;
-  const dLat = (b.lat - a.lat) * radians;
-  const dLon = (b.lon - a.lon) * radians;
-  const h = Math.sin(dLat / 2) ** 2 +
-    Math.cos(a.lat * radians) * Math.cos(b.lat * radians) * Math.sin(dLon / 2) ** 2;
-  return 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-};
 
 const getText = (value: { en: string; bs: string; de?: string; tr?: string }, lang: Language) =>
   value[lang] || value.en || value.bs;
@@ -37,6 +14,7 @@ const getText = (value: { en: string; bs: string; de?: string; tr?: string }, la
 export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }) => {
   const isBosnian = lang === 'bs';
   const inputRef = useRef<HTMLInputElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState('');
   const [gpsDistance, setGpsDistance] = useState<number | null>(null);
@@ -50,6 +28,10 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
 
   useEffect(() => () => {
     if (photoUrl) URL.revokeObjectURL(photoUrl);
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
   }, [photoUrl]);
 
   const locateNearbyLandmark = () => {
@@ -63,10 +45,15 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
       (position) => {
         const here = { lat: position.coords.latitude, lon: position.coords.longitude };
         const nearest = QUEST_TARGETS
-          .filter((target) => LANDMARK_COORDS[target.id])
+          .filter((target) => QUEST_TARGET_COORDS[target.id])
           .map((target) => ({
             target,
-            distance: distanceMeters(here, LANDMARK_COORDS[target.id]),
+            distance: getDistance(
+              here.lat,
+              here.lon,
+              QUEST_TARGET_COORDS[target.id].lat,
+              QUEST_TARGET_COORDS[target.id].lon,
+            ),
           }))
           .sort((a, b) => a.distance - b.distance)[0];
 
@@ -95,12 +82,13 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
             : (isBosnian ? 'Nije moguće odrediti lokaciju. Pokušajte ponovo ili izaberite ručno.' : 'Could not determine your location. Retry or choose manually.'),
         );
       },
-      { enableHighAccuracy: false, maximumAge: 30000, timeout: 10000 },
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 10000 },
     );
   };
 
   const handlePhoto = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       setGpsMessage(isBosnian ? 'Odabrana datoteka nije fotografija.' : 'The selected file is not an image.');
@@ -117,7 +105,12 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
     if (!selected) return;
     const src = selected.audioByLang?.[lang as 'bs' | 'en' | 'de'] || selected.audio;
     if (!src) return;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
     const audio = new Audio(src);
+    audioRef.current = audio;
     void audio.play().catch(() => setGpsMessage(isBosnian ? 'Audio nije moguće pokrenuti.' : 'Audio could not be played.'));
   };
 

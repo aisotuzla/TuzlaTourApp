@@ -22,19 +22,19 @@ Podržani jezici su bosanski, engleski, njemački i turski.
 
 ### Tuzla Quest – igra istraživanja grada
 
-Tuzla Quest vodi igrača kroz četiri faze i gradske lokacije. QR kodovi služe za potvrdu posjete, a napredak i nagrade povezani su sa Supabase backendom.
+Tuzla Quest vodi igrača kroz četiri faze i gradske lokacije. QR kodovi služe za potvrdu posjete, a napredak i nagrade povezani su sa neon backendom.
 
 - Četiri faze potrage i sistem nagrada.
 - QR skener zasnovan na `html5-qrcode`.
 - GPS provjera lokacije kao dio procesa potvrde.
-- Anonimna gostujuća sesija putem Supabase Autha; nije potreban klasični korisnički račun s e-mailom i lozinkom.
-- Server-side potvrda završetka zadatka putem Supabase RPC funkcije.
+- Anonimna gostujuća sesija putem neon Autha; nije potreban klasični korisnički račun s e-mailom i lozinkom.
+- Server-side potvrda završetka zadatka putem neon RPC funkcije.
 - Igrački profil, XP bodovi i pregled napretka.
 - Dodatni sadržaji za otključane lokacije, uključujući 3D prikaze i digitalne vaučere.
-- Jednostavan brojač koraka koji procjenjuje hodanje na osnovu GPS kretanja. Rezultati se čuvaju lokalno na uređaju, a ne u Supabase bazi.
+- Jednostavan brojač koraka koji procjenjuje hodanje na osnovu GPS kretanja. Rezultati se čuvaju lokalno na uređaju, a ne u neon bazi.
 - Lokalni podsjetnik za blizinu nezavršene lokacije, ako su potrebne dozvole dostupne.
 
-**Napomena:** QR skeniranje može se otvoriti na uređaju, ali potvrda nagrade, prijava gostujuće sesije i sinhronizacija napretka zahtijevaju internet i dostupnost Supabase servisa.
+**Napomena:** QR skeniranje može se otvoriti na uređaju, ali potvrda nagrade, prijava gostujuće sesije i sinhronizacija napretka zahtijevaju internet i dostupnost neon servisa.
 
 ### Proslave i dodatni sadržaji
 
@@ -73,7 +73,7 @@ Aplikacija ima offline mehanizam, ali **nije svaki sadržaj automatski dostupan 
 **Pokrivenost POI audio naracijama:** u `public/audio/pois` trenutno postoji 9 bosanskih, 7 engleskih i 7 njemačkih MP3 datoteka; turske POI MP3 datoteke nisu prisutne. Nedostaju lokalne naracije za Stara Česma i Bagi na bosanskom, a u engleskom i njemačkom nedostaju i Slapovi i Bingo City Centar. Ovo ne sprečava aplikaciju da prikaže tekstualni sadržaj POI lokacija.
 
 | 3D sadržaji | HTML 3D prikazi i vanjska Three.js biblioteka nisu dio pouzdanog unaprijed keširanog offline paketa. |
-| QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju Supabase vezu. |
+| QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju neon vezu. |
 | Pješačko rutiranje i online 3D stil | Zahtijevaju internet i vanjske servise. |
 
 Android aplikacija sadrži lokalne web resurse u instalacijskom paketu, ali funkcije koje zavise od vanjskih servisa i dalje zahtijevaju internet.
@@ -102,7 +102,7 @@ Mape, Quest ekran, QR skener i sekundarni ekrani učitavaju se kao odvojeni Java
 | Ikone i efekti | Lucide React, canvas-confetti |
 | Mape | MapLibre GL, PMTiles, GeoJSON |
 | Rutiranje i kartografski servisi | Geoapify |
-| Backend i autentifikacija | Supabase Auth, PostgreSQL i RPC |
+| Backend i autentifikacija | neon Auth, PostgreSQL i RPC |
 | Mobilna aplikacija | Capacitor 8, Android |
 | QR skener | html5-qrcode |
 | Offline/PWA | vite-plugin-pwa i Workbox |
@@ -122,7 +122,7 @@ TuzlaTourApp/
 ├── components/                # Ekrani, mape, modali i UI komponente
 ├── contexts/                  # Globalni i audio konteksti
 ├── hooks/                     # GPS, kompas, offline i runtime logika
-├── lib/                       # Supabase klijent, sesije i tipovi baze
+├── lib/                       # neon klijent, sesije i tipovi baze
 ├── utils/                     # Geo, QR, PMTiles i offline pomoćne funkcije
 ├── public/
 │   ├── assets/                # Fotografije, ilustracije i 3D HTML sadržaji
@@ -155,14 +155,6 @@ cd TuzlaTourApp
 npm ci
 ```
 
-### Varijable okruženja
-
-Kreirati lokalnu datoteku `.env.local` i postaviti najmanje:
-
-```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-```
 
 Za Geoapify servise mogu se postaviti odgovarajući ključevi:
 

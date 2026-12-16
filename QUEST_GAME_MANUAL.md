@@ -3,7 +3,7 @@
 **Project:** Tuzla Tour Guide  
 **Location:** Tuzla, Bosnia and Herzegovina  
 **Architecture:** Snappy Native UI (65% 3D Tactical Map + 35% Tactical Compass HUD) + Illustrated Artistic Map  
-**Backend:** Authoritative Supabase PostGIS & Cryptographic QR Verification  
+**Backend:** Authoritative  PostGIS & Cryptographic QR Verification  
 **Total Points of Interest:** 12 Historic Monuments across 4 Gated Phases  
 
 ---
@@ -123,16 +123,16 @@ flowchart LR
 
 ## 4. End-to-End Verification Architecture
 
-Verification is entirely cloud-authoritative using Supabase PostGIS. Client-side state changes are never applied until the database confirms successful validation.
+Verification is entirely cloud-authoritative using neon PostGIS. Client-side state changes are never applied until the database confirms successful validation.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Player as Player (Device)
     participant Client as App (QrScannerModal)
-    participant Auth as Supabase Auth
+    participant Auth as neon Auth
     participant RPC as complete_tuzla_quest (PostgreSQL)
-    participant DB as Supabase PostGIS DB
+    participant DB as neon PostGIS DB
 
     Player->>Client: Point camera at physical QR
     Client->>Client: Match QR payload (findQuestTargetFromQr)
@@ -189,7 +189,7 @@ The **My Progress** tab ([PlayerDashboard.tsx](file:///f:/TuzlaTourApp/component
 - **Total XP & Level**: Level titles advance from *Explorer* (Level 1) to *Knight of Tuzla* and *Pannonian Master*.
 - **Completed Quest Ledger**: Full timestamped ledger of verified scans.
 - **Phase Badges**: Visual badges unlock as each phase is conquered.
-- **Local Fallback Sync**: In-memory and Preferences state seamlessly reconcile with Supabase records upon dashboard load.
+- **Local Fallback Sync**: In-memory and Preferences state seamlessly reconcile with neon records upon dashboard load.
 - **Quest completion and reset**: After all 12 locations are verified, the compass panel is replaced by the Bosnia and Herzegovina completion image and scanning is disabled. To restart as a guest, clear the scan history from the dashboard; this clears local quest progress and starts a fresh anonymous session. Previous guest records remain on the server and are not deleted.
 
 ## Latest Updates

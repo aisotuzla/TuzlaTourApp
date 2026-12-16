@@ -1,4 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import '../src/i18n';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, MapPin, StickyNote, Lock, RotateCcw, Box, Plus, Ticket } from 'lucide-react';
 import { Language } from '../types';
@@ -32,6 +34,13 @@ interface QuestChronicleProps {
 }
 
 export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, phases }) => {
+  const { t, i18n } = useTranslation();
+
+  useEffect(() => {
+    if (i18n.language !== lang) {
+      i18n.changeLanguage(lang);
+    }
+  }, [lang, i18n]);
   // Track which heavy modal is currently open (ensures only ONE heavy component mounts at a time)
   const [activeModal, setActiveModal] = useState<'scratch' | '3d' | 'cesma3d' | 'povelja3d' | 'sailor' | null>(null);
   const [memoryVersion, setMemoryVersion] = useState(0);
@@ -81,48 +90,13 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
     }
   };
 
-  const copy = {
-    bs: {
-  title: 'Dnevnik Istraživača',
-  locked: 'Tajna čeka otkriće',
-  memories: 'Moje Bilješke',
-  reLive: 'Ponovo doživi',
-  view3D: 'Pogledaj 3D',
-  noMemories: 'Još nema bilješki za ovu fazu.'
-},
-en: {
-  title: "Explorer's Chronicle",
-  locked: 'Secret awaits discovery',
-  memories: 'My Memories',
-  reLive: 'Re-live Moment',
-  view3D: 'View 3D Model',
-  noMemories: 'No memories for this phase yet.'
-},
-tr: {
-  title: 'Kaşifin Günlüğü',
-  locked: 'Sır keşfedilmeyi bekliyor',
-  memories: 'Anılarım',
-  reLive: 'Anı Yeniden Yaşa',
-  view3D: '3D Modeli Gör',
-  noMemories: 'Bu aşama için henüz anı yok.'
-},
-de: {
-  title: 'Entdecker-Chronik',
-  locked: 'Geheimnis wartet auf Entdeckung',
-  memories: 'Meine Erinnerungen',
-  reLive: 'Moment neu erleben',
-  view3D: '3D-Modell ansehen',
-  noMemories: 'Für diese Phase gibt es noch keine Erinnerungen.'
-}  };
-  const t = copy[lang] || copy.en;
-
   return (
     <div className="fixed inset-0 z-[9000] bg-slate-950 text-white flex flex-col">
       {/* 1. Album Header */}
       <header className="shrink-0 flex items-center justify-between px-4 py-3 bg-slate-900/80 backdrop-blur-md border-b border-amber-400/20">
         <div className="flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-amber-400" />
-          <h2 className="text-lg font-black uppercase tracking-tight">{t.title}</h2>
+          <h2 className="text-lg font-black uppercase tracking-tight">{t('chronicle.title')}</h2>
         </div>
         <button onClick={onClose} className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
           <span className="sr-only">Close</span>
@@ -130,21 +104,25 @@ de: {
         </button>
       </header>
 
-      {/* 2. Vertical Scroll-Snap Container */}
-      <main className="flex-1 overflow-y-scroll snap-y snap-mandatory scroll-smooth">
+      {/* 2. All 3 Phases Stacked Container */}
+      <main className="flex-1 overflow-y-auto p-4 space-y-6">
         {hydratedPhases.map((phase) => (
           <motion.section
             key={phase.id}
-            className="h-full w-full snap-start relative flex flex-col p-4 overflow-y-auto"
-            initial={{ opacity: 0, y: 30 }}
+            className={`w-full relative flex flex-col rounded-3xl border p-4 sm:p-5 ${
+              phase.isCompleted
+                ? 'border-amber-400/30 bg-slate-900/60'
+                : 'border-slate-800 bg-slate-950/80'
+            }`}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }} // Triggers animation when 20% visible (saves GPU)
-            transition={{ duration: 0.5 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.4 }}
           >
             {/* Phase Header */}
             <div className="mb-4">
               <span className="text-xs font-black text-amber-400 uppercase tracking-widest">
-                {lang === 'bs' ? `Faza ${phase.id}` : `Phase ${phase.id}`}
+                {t('chronicle.phaseLabel', { id: phase.id })}
               </span>
               <h3 className="text-2xl font-black text-white leading-tight mt-1">
                 {phase.title[lang]}
@@ -166,7 +144,7 @@ de: {
                     <div className="w-14 h-14 rounded-2xl bg-slate-900/90 border border-slate-600/60 flex items-center justify-center mb-3 shadow-xl">
                       <Lock className="w-7 h-7 text-amber-400" />
                     </div>
-                    <p className="text-slate-200 font-black text-sm uppercase tracking-wider">{t.locked}</p>
+                    <p className="text-slate-200 font-black text-sm uppercase tracking-wider">{t('chronicle.locked')}</p>
                   </div>
                 </div>
 
@@ -253,7 +231,7 @@ de: {
                     <img src={phase.rewardImage} alt="Revealed reward" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
                       <RotateCcw className="w-4 h-4 text-amber-400 mb-1" />
-                      <span className="text-[10px] font-black uppercase text-white">{t.reLive}</span>
+                      <span className="text-[10px] font-black uppercase text-white">{t('chronicle.reLive')}</span>
                     </div>
                   </button>
 
@@ -265,7 +243,7 @@ de: {
                     <img src="/BanKulin.webp" alt="3D Model Preview" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
                       <Box className="w-4 h-4 text-amber-400 mb-1" />
-                      <span className="text-[10px] font-black uppercase text-white">{t.view3D}</span>
+                      <span className="text-[10px] font-black uppercase text-white">{t('chronicle.view3D')}</span>
                     </div>
                   </button>
 
@@ -286,7 +264,7 @@ de: {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="text-sm font-black text-amber-300 uppercase tracking-wider flex items-center gap-2">
-                      <StickyNote className="w-4 h-4" /> {t.memories}
+                      <StickyNote className="w-4 h-4" /> {t('chronicle.memories')}
                     </h4>
                     <button
                       onClick={() =>
@@ -298,12 +276,12 @@ de: {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-wider transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      {lang === 'bs' ? 'Dodaj' : 'Add'}
+                      {t('chronicle.add')}
                     </button>
                   </div>
                   
                   {phase.memories.length === 0 ? (
-                    <p className="text-xs text-slate-500 italic">{t.noMemories}</p>
+                    <p className="text-xs text-slate-500 italic">{t('chronicle.noMemories')}</p>
                   ) : (
                     <div className="space-y-3">
                       {phase.memories.map((note) => (

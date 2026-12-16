@@ -11,6 +11,8 @@ node_modules
 dist
 dev-dist/
 .agents
+.hermes
+.vibe
 dist-ssr
 *.local
 android/.gradle/

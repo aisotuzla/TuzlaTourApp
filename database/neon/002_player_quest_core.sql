@@ -1,10 +1,10 @@
 -- Tuzla Quest player and progression foundation.
--- Apply after 001_locations_qr_schema.sql. Authentication remains with Supabase;
--- this database stores the verified Supabase subject, never passwords or access tokens.
+-- Apply after 001_locations_qr_schema.sql. Authentication remains with neon;
+-- this database stores the verified neon subject, never passwords or access tokens.
 
 create table if not exists public.players (
   id uuid primary key default gen_random_uuid(),
-  auth_provider text not null default 'supabase',
+  auth_provider text not null default 'neon',
   auth_subject uuid not null,
   email text,
   display_name text not null default 'Guest explorer',
@@ -140,7 +140,7 @@ on conflict (id) do update set title=excluded.title,description=excluded.descrip
 
 
 -- Atomic, server-authoritative Quest claim. The caller must first validate the
--- Supabase JWT and pass its subject UUID; clients cannot call this SQL directly.
+-- neon JWT and pass its subject UUID; clients cannot call this SQL directly.
 create or replace function public.complete_tuzla_quest(
   p_auth_subject uuid,
   p_quest_id text,
@@ -172,7 +172,7 @@ begin
   end if;
 
   insert into public.players(auth_provider,auth_subject)
-  values ('supabase',p_auth_subject)
+  values ('neon',p_auth_subject)
   on conflict (auth_provider,auth_subject) do update set updated_at=now()
   returning * into v_player;
   if not v_player.is_active then
