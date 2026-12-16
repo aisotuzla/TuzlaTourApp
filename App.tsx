@@ -83,7 +83,12 @@ const getPathFromTab = (tab: AppTab): string => {
 
 const KulinCharterProximityWatcher: React.FC = () => {
   const { setIsKulinCharterCubeOpen } = useGlobalApp();
-  const { position } = useGeolocationWatcher({ enabled: true, requestPermission: true });
+  const location = useLocation();
+  const isLocationTab = location.pathname === '/map' || location.pathname === '/quest';
+  const { position } = useGeolocationWatcher({
+    enabled: isLocationTab,
+    requestPermission: isLocationTab,
+  });
   const hasAutoOpenedRef = useRef(false);
 
   useEffect(() => {
