@@ -652,6 +652,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
             </div>
           </motion.div>
         </motion.div>
+        )}
 
         {showInstallPrompt && (
           <motion.div
@@ -733,7 +734,6 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
             </motion.div>
           </motion.div>
         )}
-      )}
     </AnimatePresence>
   );
 };
