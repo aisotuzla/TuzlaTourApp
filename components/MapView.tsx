@@ -14,7 +14,7 @@ import { Hotel as HotelIcon } from 'lucide-react';
 import { QUEST_TARGETS } from '../constants/questData';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapSheetDrawer, SheetSnapState, SheetTarget } from './MapSheetDrawer';
-import { getGeoapifyRoutingKey, getGeoapifyGeneralKey } from '../utils/geoapifyKeys';
+import { getGeoapifyRoutingKey, getGeoapifyGeocodingKey, getGeoapifyMapTilesKey } from '../utils/geoapifyKeys';
 import { setupPoiMarkerLayers } from '../utils/mapPoiLayers';
 import { useGeolocationWatcher } from '../hooks/useGeolocationWatcher';
 
@@ -28,12 +28,9 @@ interface MapViewProps {
 }
 
 
-const GEO_MAP_KEY = ['65090a03070e4e18', '98694f7a18ba415b'].join('');
-const ROUTE_MAP_KEY = getGeoapifyRoutingKey();
-
 const OFFLINE_STYLE = '/maps/offline-vector-style.json';
 const RASTER_STYLE = '/maps/offline-style.json';
-const ONLINE_STYLE = `https://maps.geoapify.com/v1/styles/osm-liberty/style.json?apiKey=${import.meta.env.VITE_GEOAPIFY_MAP_TILES_API || import.meta.env.VITE_GEOAPIFY_STATIC_API || GEO_MAP_KEY}`;
+const ONLINE_STYLE = `https://maps.geoapify.com/v1/styles/osm-liberty/style.json?apiKey=${getGeoapifyMapTilesKey()}`;
 
 const MAP_LAYER_OPTIONS = [
   { id: 'geoapify', name: { bs: 'Geoapify OSM (Online)', en: 'Geoapify OSM (Online)' }, url: ONLINE_STYLE },
@@ -530,7 +527,7 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
       if (isOnline) {
         try {
           let geoMatches: any[] = [];
-          const geoapifyKey = getGeoapifyGeneralKey();
+          const geoapifyKey = getGeoapifyGeocodingKey();
 
           // 1. Try Geoapify Geocoding API with Tuzla proximity
           if (geoapifyKey) {

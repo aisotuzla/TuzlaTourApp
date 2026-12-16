@@ -23,7 +23,7 @@ const QrScannerModal = React.lazy(() =>
 import QuestIllustratedMap from './QuestIllustratedMap.tsx';
 import QuestCompassPanel from './QuestCompassPanel.tsx';
 import { useAudioGuide } from '../contexts/AudioGuideContext.tsx';
-import { getGeoapifyRoutingKey, getGeoapifyGeneralKey } from '../utils/geoapifyKeys';
+import { getGeoapifyRoutingKey, getGeoapifyMapTilesKey } from '../utils/geoapifyKeys';
 import { setupPoiMarkerLayers } from '../utils/mapPoiLayers.ts';
 import { generateQuestPopupHtml } from '../utils/questPopupHtml.ts';
 import { useGlobalApp } from '../contexts/GlobalAppContext.tsx';
@@ -112,9 +112,8 @@ const getStableNotificationId = (poiId: string): number => {
   return Math.abs(hash) % 2147483647 || 1;
 };
 
-const GEOAPIFY_API_KEY = getGeoapifyGeneralKey();
 const VITE_PROTOMAPS_CARTO_API = '78417d24f3c5d515';
-export const GEOAPIFY_MAPTILER_3D = `https://maps.geoapify.com/v1/styles/maptiler-3d/style.json?apiKey=${GEOAPIFY_API_KEY}`;
+export const GEOAPIFY_MAPTILER_3D = `https://maps.geoapify.com/v1/styles/maptiler-3d/style.json?apiKey=${getGeoapifyMapTilesKey()}`;
 export const CARTO_VOYAGER_STYLE = `https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json?apiKey=${VITE_PROTOMAPS_CARTO_API}`;
 export const OFFLINE_STYLE = '/maps/offline-vector-style.json';
 
