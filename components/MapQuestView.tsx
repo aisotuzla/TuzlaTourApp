@@ -347,7 +347,12 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
   const applyGeoapifyPaintOverrides = (mapInstance: maplibregl.Map) => {
     const safeSet = (layerId: string, prop: string, value: any) => {
-      try { if (mapInstance.getLayer(layerId)) mapInstance.setPaintProperty(layerId, prop, value); } catch (_) { }
+      try {
+        if (!mapInstance.getLayer(layerId)) return;
+        const currentValue = mapInstance.getPaintProperty(layerId, prop as any);
+        if (JSON.stringify(currentValue) === JSON.stringify(value)) return;
+        mapInstance.setPaintProperty(layerId, prop as any, value);
+      } catch (_) { /* A style may be replaced while overrides are being applied. */ }
     };
     safeSet('background', 'background-color', '#ebf0d2');
     safeSet('landuse-residential', 'fill-color', '#d5c2a7');
@@ -381,13 +386,13 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         if (mapInstance.getZoom() > 16) mapInstance.setZoom(16);
       }
     });
-    mapInstance.on('styledata', () => {
-      if (map.current) {
-        const styleName = map.current.getStyle()?.name?.toLowerCase() || '';
-        const reqUrl = (map.current as any)._requestedStyleURL || '';
-        if (styleName.includes('maptiler') || reqUrl.includes('geoapify')) {
-          applyGeoapifyPaintOverrides(map.current);
-        }
+    // Paint overrides are applied once after each style load, not on every styledata event.
+    mapInstance.on('style.load', () => {
+      if (!map.current) return;
+      const styleName = map.current.getStyle()?.name?.toLowerCase() || '';
+      const reqUrl = (map.current as any)._requestedStyleURL || '';
+      if (styleName.includes('maptiler') || reqUrl.includes('geoapify')) {
+        applyGeoapifyPaintOverrides(map.current);
       }
     });
     mapInstance.on('error', async (e) => {
