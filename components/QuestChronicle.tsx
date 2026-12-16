@@ -252,7 +252,7 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
                     onClick={() => setActiveModal('cesma3d')}
                     className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform col-span-2 sm:col-span-1"
                   >
-                    <img src="/assets/Gallery/QuestQRLocations/stara_cesma.webp" alt="Stara Česma 3D Model" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
+                    <img src="/assets/stara_cesma_front.webp" alt="Stara Česma 3D Model" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
                       <Box className="w-4 h-4 text-amber-400 mb-1" />
                       <span className="text-[10px] font-black uppercase text-white">Stara Česma 3D</span>

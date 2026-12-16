@@ -13,6 +13,7 @@ dev-dist/
 .agents
 .hermes
 .vibe
+claude-marketing
 dist-ssr
 *.local
 android/.gradle/
