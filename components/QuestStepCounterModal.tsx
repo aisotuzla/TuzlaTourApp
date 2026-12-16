@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Footprints, Power, RotateCcw, X, CheckCircle2, Activity, Zap, SlidersHorizontal } from 'lucide-react';
+import { Footprints, Power, RotateCcw, X, CheckCircle2, Activity, Zap, SlidersHorizontal, Download, Smartphone, Share } from 'lucide-react';
 import { Language } from '../types.ts';
 import {
   PhaseCaloriesMap,
@@ -220,6 +220,18 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   const [showBiometrics, setShowBiometrics] = useState(false);
   const [weightDraft, setWeightDraft] = useState(String(weightKg));
   const [heightDraft, setHeightDraft] = useState(heightCm !== null ? String(heightCm) : '');
+  type InstallPromptEvent = Event & {
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+  };
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [showInstallPrompt, setShowInstallPrompt] = useState(false);
+  const [isAppInstalled, setIsAppInstalled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return Boolean(window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone);
+  });
+  const isIOSDevice = typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent);
+
 
   useEffect(() => {
     setWeightDraft(String(weightKg));
@@ -228,6 +240,53 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   useEffect(() => {
     setHeightDraft(heightCm !== null ? String(heightCm) : '');
   }, [heightCm]);
+
+  // Detect an installed PWA and capture the browser's native install prompt.
+  useEffect(() => {
+    const onBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const onInstalled = () => {
+      setIsAppInstalled(true);
+      setInstallPrompt(null);
+      setShowInstallPrompt(false);
+    };
+    const media = window.matchMedia?.('(display-mode: standalone)');
+    const onDisplayModeChange = () => setIsAppInstalled(Boolean(media?.matches) || Boolean((navigator as any).standalone));
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    media?.addEventListener?.('change', onDisplayModeChange);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+      media?.removeEventListener?.('change', onDisplayModeChange);
+    };
+  }, []);
+
+  const handleCounterToggle = () => {
+    if (isEnabled || isAppInstalled) {
+      onToggleEnabled();
+      return;
+    }
+    setShowInstallPrompt(true);
+  };
+
+  const continueInBrowser = () => {
+    setShowInstallPrompt(false);
+    onToggleEnabled();
+  };
+
+  const installApp = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    setInstallPrompt(null);
+    if (choice.outcome === 'accepted') {
+      setShowInstallPrompt(false);
+      onToggleEnabled();
+    }
+  };
 
   // Escape key dismissal
   useEffect(() => {
@@ -412,7 +471,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
 
                 <button
                   type="button"
-                  onClick={onToggleEnabled}
+                  onClick={handleCounterToggle}
                   className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-black uppercase tracking-wider border transition-all active:scale-95 shrink-0 ${
                     isEnabled
                       ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-lg shadow-emerald-500/15'
@@ -591,6 +650,87 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
             </div>
           </motion.div>
         </motion.div>
+
+        {showInstallPrompt && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[6600] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md"
+            onClick={() => setShowInstallPrompt(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="quest-install-title"
+              initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.96 }}
+              onClick={(event) => event.stopPropagation()}
+              className="w-full max-w-sm rounded-3xl border border-sky-300/30 bg-gradient-to-br from-[#102D55] via-[#123A68] to-slate-950 p-5 text-white shadow-[0_24px_80px_rgba(2,12,35,0.65)]"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-300/40 bg-sky-300/10 text-amber-300 shadow-lg shadow-sky-500/20">
+                <Download size={27} />
+              </div>
+              <h3 id="quest-install-title" className="text-center text-lg font-black text-white">
+                {lang === 'bs' ? 'Instaliraj Tuzla Tour Guide' : 'Install Tuzla Tour Guide'}
+              </h3>
+              <p className="mt-2 text-center text-xs leading-relaxed text-sky-100/85">
+                {lang === 'bs'
+                  ? 'Preporučujemo instalaciju za iskustvo poput aplikacije. Praćenje koraka možeš koristiti i odmah u pregledniku.'
+                  : 'We recommend installing for an app-like experience. You can also start step tracking right now in your browser.'}
+              </p>
+              {isIOSDevice ? (
+                <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.07] p-3">
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-amber-300">
+                    <Share size={17} />
+                    {lang === 'bs' ? 'Dodaj na početni ekran' : 'Add to Home Screen'}
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-sky-100/85">
+                    {lang === 'bs'
+                      ? 'U Safariju dodirni Dijeli, zatim „Add to Home Screen“ / „Dodaj na početni ekran“.'
+                      : 'In Safari, tap Share, then choose “Add to Home Screen”.'}
+                  </p>
+                </div>
+              ) : installPrompt ? (
+                <button
+                  type="button"
+                  onClick={() => void installApp()}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-amber-500/20 transition active:scale-[0.98]"
+                >
+                  <Download size={17} />
+                  {lang === 'bs' ? 'Instaliraj aplikaciju' : 'Install app'}
+                </button>
+              ) : (
+                <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.07] p-3">
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-amber-300">
+                    <Smartphone size={17} />
+                    {lang === 'bs' ? 'Ručno instaliranje' : 'Manual installation'}
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-sky-100/85">
+                    {lang === 'bs'
+                      ? 'U Chrome meniju (⋮) izaberi „Install app“ ili „Add to Home screen“. Ako opcija nije dostupna, nastavi koristiti preglednik.'
+                      : 'Open the Chrome menu (⋮) and choose “Install app” or “Add to Home screen”. If that option is unavailable, continue in your browser.'}
+                  </p>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={continueInBrowser}
+                className="mt-3 w-full rounded-2xl border border-sky-200/30 bg-sky-400/15 px-4 py-3 text-sm font-black text-white transition hover:bg-sky-400/25 active:scale-[0.98]"
+              >
+                {lang === 'bs' ? 'Nastavi u pregledniku' : 'Continue in browser'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowInstallPrompt(false)}
+                className="mt-2 w-full rounded-xl px-3 py-2 text-xs font-bold text-sky-100/65 transition hover:text-white"
+              >
+                {lang === 'bs' ? 'Kasnije' : 'Maybe later'}
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
       )}
     </AnimatePresence>
   );
