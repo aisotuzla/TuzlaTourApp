@@ -70,7 +70,7 @@ const COPY: Record<
     distance: 'Udaljenost',
     calories: 'Kalorije',
     phaseActivity: 'AKTIVNOST OVE FAZE',
-    trackingNote: 'GPS + senzor kadence sprečavaju lažno brojanje trešnjom telefona.',
+    trackingNote: 'GPS kretanje se provjerava prema tačnosti, udaljenosti i brzini kako bi se spriječilo lažno brojanje.',
     byPhase: 'Koraci po fazama',
     active: 'Aktivna',
     done: 'Završeno',
