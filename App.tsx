@@ -15,7 +15,6 @@ import FullScreenImageViewer from './components/FullScreenImageViewer';
 import ErrorBoundary from './components/ErrorBoundary';
 import ReloadPrompt from './components/ReloadPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
-import MapQuestView from "./components/MapQuestView";
 import { AppTab } from './types';
 import { ensurePlayerSession } from './lib/playerSession';
 import { QUEST_TARGETS } from './constants/questData';
@@ -46,13 +45,14 @@ function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: numbe
   return R * c;
 }
 
-import MapView from './components/MapView';
 import CityGuide from './components/CityGuide';
 import Transportation from './components/Transportation';
 import { PracticalTravelInfo } from './components/PracticalTravelInfo';
 import PlayerDashboard from './components/PlayerDashboard';
 import TaskManager from './components/TaskManager';
 
+const MapView = React.lazy(() => import('./components/MapView'));
+const MapQuestView = React.lazy(() => import('./components/MapQuestView'));
 const History = React.lazy(() => import('./components/History'));
 const Food = React.lazy(() => import('./components/Food'));
 const Accommodation = React.lazy(() => import('./components/Accommodation'));
