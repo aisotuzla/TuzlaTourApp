@@ -381,13 +381,13 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         if (mapInstance.getZoom() > 16) mapInstance.setZoom(16);
       }
     });
-    mapInstance.on('styledata', () => {
-      if (map.current) {
-        const styleName = map.current.getStyle()?.name?.toLowerCase() || '';
-        const reqUrl = (map.current as any)._requestedStyleURL || '';
-        if (styleName.includes('maptiler') || reqUrl.includes('geoapify')) {
-          applyGeoapifyPaintOverrides(map.current);
-        }
+    // Paint overrides are applied once after each style load, not on every styledata event.
+    mapInstance.on('style.load', () => {
+      if (!map.current) return;
+      const styleName = map.current.getStyle()?.name?.toLowerCase() || '';
+      const reqUrl = (map.current as any)._requestedStyleURL || '';
+      if (styleName.includes('maptiler') || reqUrl.includes('geoapify')) {
+        applyGeoapifyPaintOverrides(map.current);
       }
     });
     mapInstance.on('error', async (e) => {
