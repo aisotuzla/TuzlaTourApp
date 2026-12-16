@@ -19,6 +19,8 @@ import type { UserConfig, ConfigEnv } from 'vite';
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
   const env = loadEnv(mode, '.', '');
   return {
+    // Expose only the dedicated public Geoapify browser-key prefix.
+    envPrefix: ['VITE_', 'GEOAPIFY_'],
     server: {
       port: 3000,
       host: '0.0.0.0',
