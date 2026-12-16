@@ -31,20 +31,6 @@ import { PhaseCelebrationModal } from './components/PhaseCelebrationModal';
 
 const KULIN_BAN_STONE_COORDS = { lat: 44.538791, lon: 18.678778 };
 
-function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 6371e3;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-    Math.cos((lat2 * Math.PI) / 180) *
-    Math.sin(dLon / 2) *
-    Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
 import CityGuide from './components/CityGuide';
 import Transportation from './components/Transportation';
 import { PracticalTravelInfo } from './components/PracticalTravelInfo';
@@ -95,6 +81,32 @@ const getPathFromTab = (tab: AppTab): string => {
   }
 };
 
+const KulinCharterProximityWatcher: React.FC = () => {
+  const { setIsKulinCharterCubeOpen } = useGlobalApp();
+  const { position } = useGeolocationWatcher({ enabled: true, requestPermission: true });
+  const hasAutoOpenedRef = useRef(false);
+
+  useEffect(() => {
+    if (!position || hasAutoOpenedRef.current) return;
+    const earthRadius = 6371e3;
+    const dLat = ((KULIN_BAN_STONE_COORDS.lat - position.lat) * Math.PI) / 180;
+    const dLon = ((KULIN_BAN_STONE_COORDS.lon - position.lng) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos((position.lat * Math.PI) / 180) *
+      Math.cos((KULIN_BAN_STONE_COORDS.lat * Math.PI) / 180) *
+      Math.sin(dLon / 2) ** 2;
+    const distance = 2 * earthRadius * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    if (distance <= 20) {
+      hasAutoOpenedRef.current = true;
+      setIsKulinCharterCubeOpen(true);
+    }
+  }, [position, setIsKulinCharterCubeOpen]);
+
+  return null;
+};
+
 const AppContent: React.FC = () => {
   const {
     lang,
@@ -127,28 +139,6 @@ const AppContent: React.FC = () => {
   const isLocationTab = location.pathname === '/map' || location.pathname === '/quest';
   useDraggablePopups();
 
-  const { position: userGps } = useGeolocationWatcher({
-    enabled: isLocationTab,
-    requestPermission: isLocationTab,
-  });
-
-  const hasAutoOpenedCharterRef = useRef(false);
-
-  // Automatically open 3D Charter of Kulin Ban HTML when user reaches coordinates 44.538791, 18.678778
-  useEffect(() => {
-    if (!userGps) return;
-    const dist = getDistanceMeters(
-      userGps.lat,
-      userGps.lng,
-      KULIN_BAN_STONE_COORDS.lat,
-      KULIN_BAN_STONE_COORDS.lon
-    );
-
-    if (dist <= 20 && !hasAutoOpenedCharterRef.current) {
-      hasAutoOpenedCharterRef.current = true;
-      setIsKulinCharterCubeOpen(true);
-    }
-  }, [userGps, setIsKulinCharterCubeOpen]);
 
   const activeTab = getTabFromPath(location.pathname);
   const [navigationTarget, setNavigationTarget] = useState<any | null>(null);
@@ -257,6 +247,7 @@ const AppContent: React.FC = () => {
 
   return (
     <ImageProvider>
+      <KulinCharterProximityWatcher />
       <ReloadPrompt />
       <OfflineIndicator lang={lang} />
       <CookieConsentBanner lang={lang} onConsentChange={setAnalyticsConsent} />
