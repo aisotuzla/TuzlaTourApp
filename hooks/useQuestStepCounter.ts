@@ -3,7 +3,6 @@ import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
 import { ensurePlayerSession } from '../lib/playerSession.ts';
 import {
-  CadenceGate,
   DEFAULT_METERS_PER_STEP,
   DEFAULT_WEIGHT_KG,
   PhaseNumberMap,
@@ -111,14 +110,11 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
   const currentPhaseRef = useRef<QuestPhaseNumber>(currentPhase);
   const lastGeoRef = useRef<StepCounterGeoPosition | null>(null);
   const uncountedMetersRef = useRef(0);
-  const cadenceGateRef = useRef(new CadenceGate());
-  const motionEventsActiveRef = useRef(false);
 
   // Reset fractional meter carryover when switching quest phases
   useEffect(() => {
     if (currentPhaseRef.current !== currentPhase) {
       uncountedMetersRef.current = 0;
-      cadenceGateRef.current.reset();
     }
     currentPhaseRef.current = currentPhase;
   }, [currentPhase]);
@@ -219,41 +215,6 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     }
   }, [stepsByPhase, claimed10kMilestones, isHydrated, persistValue]);
 
-  // Lightweight DeviceMotion cadence gate (strictly a confirmation gate; never increments alone)
-  useEffect(() => {
-    if (!isEnabled || typeof window === 'undefined' || !('DeviceMotionEvent' in window)) {
-      motionEventsActiveRef.current = false;
-      cadenceGateRef.current.reset();
-      return;
-    }
-
-    let lastSamplePeak = 0;
-    const handleMotion = (event: DeviceMotionEvent) => {
-      const acc = event.accelerationIncludingGravity || event.acceleration;
-      if (!acc) return;
-      const x = acc.x ?? 0;
-      const y = acc.y ?? 0;
-      const z = acc.z ?? 0;
-      const mag = Math.sqrt(x * x + y * y + z * z);
-      motionEventsActiveRef.current = true;
-
-      const now = Date.now();
-      // Peak threshold (~11.4 m/s² with gravity, or ~2.2 m/s² linear)
-      const isGravityIncluded = Boolean(event.accelerationIncludingGravity);
-      const threshold = isGravityIncluded ? 11.4 : 2.2;
-      if (mag > threshold && now - lastSamplePeak >= 250) {
-        lastSamplePeak = now;
-        cadenceGateRef.current.recordPeak(now);
-      }
-    };
-
-    window.addEventListener('devicemotion', handleMotion, { passive: true });
-    return () => {
-      window.removeEventListener('devicemotion', handleMotion);
-      motionEventsActiveRef.current = false;
-    };
-  }, [isEnabled]);
-
   const setWeightKg = useCallback((kg: number) => {
     const safe = clampNonNegative(kg);
     if (safe >= 20 && safe <= 300) {
@@ -274,14 +235,9 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
 
   const processGeoDelta = useCallback(
     (nextPos: StepCounterGeoPosition | null) => {
-      const cadenceVerified = motionEventsActiveRef.current
-        ? cadenceGateRef.current.isWalkingVerified(Date.now())
-        : null;
-
       const result = evaluateGpsSegment(lastGeoRef.current, nextPos, {
         weightKg,
         heightCm,
-        cadenceVerified,
       });
 
       lastGeoRef.current = result.nextPrevious;
@@ -331,12 +287,10 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
       setIsEnabled(false);
       lastGeoRef.current = geoPosition;
       uncountedMetersRef.current = 0;
-      cadenceGateRef.current.reset();
       return;
     }
     lastGeoRef.current = geoPosition;
     uncountedMetersRef.current = 0;
-    cadenceGateRef.current.reset();
     setIsEnabled(true);
   }, [isEnabled, geoPosition]);
 
@@ -345,7 +299,6 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     setDistanceMetersByPhase(createEmptyPhaseMap());
     setCaloriesByPhase(createEmptyPhaseMap());
     uncountedMetersRef.current = 0;
-    cadenceGateRef.current.reset();
     lastGeoRef.current = geoPosition;
   }, [geoPosition]);
 
