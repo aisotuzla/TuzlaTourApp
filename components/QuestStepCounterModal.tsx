@@ -101,7 +101,7 @@ const COPY: Record<
     distance: 'Distance',
     calories: 'Calories',
     phaseActivity: 'THIS PHASE ACTIVITY',
-    trackingNote: 'GPS + cadence validation prevents shake-spoofing and drift.',
+    trackingNote: 'GPS movement is checked against accuracy, distance and walking speed to reduce false steps.',
     byPhase: 'Steps by phase',
     active: 'Active',
     done: 'Done',
@@ -132,7 +132,7 @@ const COPY: Record<
     distance: 'Distanz',
     calories: 'Kalorien',
     phaseActivity: 'AKTIVITÄT DIESER PHASE',
-    trackingNote: 'GPS + Kadenz-Prüfung verhindert Schüttel-Manipulation.',
+    trackingNote: 'GPS-Bewegung wird anhand von Genauigkeit, Distanz und Gehgeschwindigkeit geprüft.',
     byPhase: 'Schritte pro Phase',
     active: 'Aktiv',
     done: 'Fertig',
@@ -163,7 +163,7 @@ const COPY: Record<
     distance: 'Mesafe',
     calories: 'Kalori',
     phaseActivity: 'BU AŞAMANIN AKTİVİTESİ',
-    trackingNote: 'GPS + kadans doğrulaması telefon sallama hilesini engeller.',
+    trackingNote: 'GPS hareketi; doğruluk, mesafe ve yürüme hızına göre kontrol edilir.',
     byPhase: 'Aşamalara göre adımlar',
     active: 'Aktif',
     done: 'Tamam',
@@ -265,16 +265,18 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   }, []);
 
   const handleCounterToggle = () => {
-    if (isEnabled || isAppInstalled) {
+    if (isEnabled) {
       onToggleEnabled();
       return;
     }
-    setShowInstallPrompt(true);
+    // Start tracking immediately; installation is a recommendation, never a requirement.
+    onToggleEnabled();
+    if (!isAppInstalled) setShowInstallPrompt(true);
   };
 
   const continueInBrowser = () => {
+    // Tracking has already started. Closing this prompt must not toggle it off.
     setShowInstallPrompt(false);
-    onToggleEnabled();
   };
 
   const installApp = async () => {
@@ -283,8 +285,8 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
     const choice = await installPrompt.userChoice;
     setInstallPrompt(null);
     if (choice.outcome === 'accepted') {
+      // The counter is already running; accepting installation must not toggle it off.
       setShowInstallPrompt(false);
-      onToggleEnabled();
     }
   };
 
