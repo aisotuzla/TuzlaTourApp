@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [AR-DISMATAL]
   push:
-    branches: [AR-DISMATAL-neon-migration]
+    branches: [AR-DISMATAL]
 
 jobs:
   build:
@@ -16,4 +16,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
       - run: npm run build
