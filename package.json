@@ -35,7 +35,6 @@
     "@maplibre/geojson-vt": "^6.1.1",
     "@neon/config": "^1.14.18",
     "@neon/env": "^2.1.21",
-    "@neon/neon-js": "^2.118.0",
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/postcss": "^4.2.0",
     "@tailwindcss/vite": "^4.2.0",
