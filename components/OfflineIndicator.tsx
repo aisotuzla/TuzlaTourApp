@@ -1,9 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WifiOff } from 'lucide-react';
 
 const OfflineIndicator: React.FC<{ lang: string }> = ({ lang }) => {
+  const { t, i18n } = useTranslation();
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
+
+  useEffect(() => {
+    if (i18n.language !== lang) {
+      i18n.changeLanguage(lang);
+    }
+  }, [lang, i18n]);
 
   useEffect(() => {
     const handleOnline = () => setIsOffline(false);
@@ -30,7 +38,7 @@ const OfflineIndicator: React.FC<{ lang: string }> = ({ lang }) => {
           <div className="bg-amber-500/50 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-amber-400/50">
             <WifiOff size={16} className="animate-pulse" />
             <span className="text-xs font-bold tracking-wide uppercase">
-              {lang === 'bs' ? 'Trenutno ste offline' : 'You are currently offline'}
+              {t('offline.banner')}
             </span>
           </div>
         </motion.div>

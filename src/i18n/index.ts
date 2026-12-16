@@ -18,6 +18,9 @@ export const resources = {
         skip: 'Skip',
         save: 'Save',
       },
+      offline: {
+        banner: 'You are currently offline',
+      },
     },
   },
   bs: {
@@ -35,6 +38,9 @@ export const resources = {
         addMemoryPlaceholder: 'Šta vam se najviše svidjelo ovdje?',
         skip: 'Preskoči',
         save: 'Sačuvaj',
+      },
+      offline: {
+        banner: 'Trenutno ste offline',
       },
     },
   },
@@ -54,6 +60,9 @@ export const resources = {
         skip: 'Überspringen',
         save: 'Speichern',
       },
+      offline: {
+        banner: 'Sie sind derzeit offline',
+      },
     },
   },
   tr: {
@@ -71,6 +80,9 @@ export const resources = {
         addMemoryPlaceholder: 'Burada en çok neyi beğendiniz?',
         skip: 'Atla',
         save: 'Kaydet',
+      },
+      offline: {
+        banner: 'Şu anda çevrimdışısınız',
       },
     },
   },

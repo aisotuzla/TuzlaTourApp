@@ -40,8 +40,8 @@ it('rejects poor GPS accuracy (>30m) and non-finite coordinates', () => {
 });
 
 it('rejects stationary GPS jitter using adaptive deadband', () => {
-  expect(computeNoiseThresholdMeters(5).toBe(5), 2.5); // clamped min 2.5
-  expect(computeNoiseThresholdMeters(20).toBe(20), 6.5); // clamped max 6.5
+  expect(computeNoiseThresholdMeters(5, 5)).toBe(2.5); // clamped min 2.5
+  expect(computeNoiseThresholdMeters(20, 20)).toBe(6.5); // clamped max 6.5
 
   const prev = { lat: BASE_LAT, lng: BASE_LNG, accuracy: 10, timestamp: 1000 };
   // 2m jitter is below deadband (10+10)*0.22 = 4.4m
@@ -114,7 +114,7 @@ it('handles duplicate timestamps without wiping carryover and resets on >45s gap
 
 it('computes adaptive stride length and sub-step fractional accumulation', () => {
   expect(computeStrideMeters(null)).toBe(DEFAULT_METERS_PER_STEP);
-  expect(Math.abs(computeStrideMeters(180).toBeTruthy() - 0.747) < 0.001);
+  expect(Math.abs(computeStrideMeters(180) - 0.747) < 0.001).toBeTruthy();
 
   const prev = { lat: BASE_LAT, lng: BASE_LNG, accuracy: 5, timestamp: 0 };
   const next = { lat: moveNorthMeters(BASE_LAT, 10), lng: BASE_LNG, accuracy: 5, timestamp: 8000 };
@@ -133,7 +133,7 @@ it('maps walking speed to METs and calculates active calories accurately', () =>
 
   // 1 hour at 5.0 km/h (3.5 MET) for 70 kg = 245 kcal
   const kcal = computeSegmentCaloriesKcal(5.0, 3600, 70);
-  expect(Math.abs(kcal - 245).toBeTruthy() < 0.01);
+  expect(Math.abs(kcal - 245) < 0.01).toBeTruthy();
 });
 
 it('clamps corrupted storage hydration values and computes 10k-step XP milestones', () => {
@@ -144,8 +144,8 @@ it('clamps corrupted storage hydration values and computes 10k-step XP milestone
   const parsed = parsePhaseNumberMap('{"1":-10,"2":123.7,"3":"oops","4":50}', true);
   expect(parsed).toEqual({ 1: 0, 2: 123, 3: 0, 4: 50 });
 
-  expect(getPhase10kMilestonesCount({ 1: 9999).toBe(2: 5000, 3: 0, 4: 0 }), 0);
-  expect(getPhase10kMilestonesCount({ 1: 10000).toBe(2: 12500, 3: 4000, 4: 0 }), 2);
+  expect(getPhase10kMilestonesCount({ 1: 9999, 2: 5000, 3: 0, 4: 0 })).toBe(0);
+  expect(getPhase10kMilestonesCount({ 1: 10000, 2: 12500, 3: 4000, 4: 0 })).toBe(2);
   expect(getStepBonusXp(2)).toBe(200);
 });
 
