@@ -134,6 +134,30 @@ export const MediaAudioGuideTab: React.FC<{ lang: Language }> = ({ lang }) => {
           })}
         </ul>
       </div>
+
+      {/* Radio Kameleon Live */}
+      <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50">
+          <h3 className="text-sm font-black text-slate-900">Radio Kameleon Live</h3>
+          <a
+            href="https://radiokameleon.ba/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-bold text-blue-600 hover:text-blue-700 underline"
+          >
+            Listen to Radio Kameleon
+          </a>
+        </div>
+        <iframe
+          src="https://radiokameleon.ba/"
+          title="Radio Kameleon live"
+          width="100%"
+          height="600"
+          style={{ border: 0 }}
+          allow="autoplay"
+          loading="lazy"
+        />
+      </div>
     </section>
   );
 };
