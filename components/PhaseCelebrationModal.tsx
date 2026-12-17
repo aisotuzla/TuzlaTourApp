@@ -206,12 +206,12 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
         tr: 'Göreve Devam Et',
       },
       theme: {
-        border: 'border-amber-400/80 shadow-[0_20px_70px_rgba(245,158,11,0.35)]',
-        headerBg: 'bg-gradient-to-r from-amber-950 via-stone-950 to-amber-950',
-        badgeBg: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
-        titleColor: 'text-amber-200',
-        btnPrimary: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-stone-950 hover:brightness-110 shadow-lg shadow-amber-500/30',
-        btnSecondary: 'bg-stone-900 hover:bg-stone-800 text-amber-300 border border-amber-500/40',
+        border: 'border-sky-400/80 shadow-[0_20px_70px_rgba(14,165,233,0.4)]',
+        headerBg: 'bg-gradient-to-r from-sky-950 via-blue-950 to-cyan-950',
+        badgeBg: 'bg-sky-500/20 text-sky-200 border-sky-400/50',
+        titleColor: 'text-sky-100',
+        btnPrimary: 'bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-500 text-slate-950 hover:brightness-110 shadow-lg shadow-sky-500/30',
+        btnSecondary: 'bg-sky-950 hover:bg-sky-900 text-sky-200 border border-sky-400/40',
       },
     },
     3: {
@@ -319,11 +319,11 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
                   phase === 1
                     ? 'bg-slate-200 text-slate-900'
                     : phase === 2
-                    ? 'bg-amber-400 text-stone-950 border border-yellow-300'
+                    ? 'bg-sky-400 text-slate-950 border border-cyan-300'
                     : 'bg-white text-green-700 border border-green-300'
                 }`}>
                   {phase === 1 && <Crown className="w-4 h-4" />}
-                  {phase === 2 && <Crown className="w-4 h-4 fill-stone-950" />}
+                  {phase === 2 && <Compass className="w-4 h-4" />}
                   {phase === 3 && <Compass className="w-4 h-4" />}
                 </div>
 
@@ -332,11 +332,6 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
                     <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${config.theme.badgeBg}`}>
                       {config.badge[lang] || config.badge.en}
                     </span>
-                    {phase === 2 && (
-                      <span className="text-[9px] font-bold text-amber-400 flex items-center gap-1">
-                        <Shield className="w-3 h-3" /> 1189.
-                      </span>
-                    )}
                   </div>
                   <h3 className={`text-sm sm:text-base font-black tracking-tight uppercase leading-tight ${config.theme.titleColor}`}>
                     {config.title[lang] || config.title.en}
@@ -374,19 +369,19 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
             )}
 
             {phase === 2 && (
-              <div className="w-full h-full p-2 sm:p-4 flex flex-col items-center justify-center bg-radial from-sky-950 via-slate-950 to-black overflow-y-auto">
-                <div className="relative group max-w-2xl w-full">
-                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-300 opacity-60 blur-md group-hover:opacity-90 transition-opacity duration-500" />
-                  <div className="relative rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-2xl bg-slate-900">
+              <div className="w-full h-full p-2 sm:p-3 flex flex-col items-center justify-center bg-gradient-to-b from-sky-950 via-blue-950 to-slate-950 overflow-y-auto">
+                <div className="relative group max-w-4xl w-full">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-500 opacity-65 blur-md group-hover:opacity-95 transition-opacity duration-500" />
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-sky-400/70 shadow-2xl bg-slate-950">
                     <img
                       src={stampedVoucherUrl || config.assetUrl}
                       alt="Pannonian Sailor 30% Discount Voucher"
-                      className="w-full h-auto object-contain max-h-[62vh] sm:max-h-[68vh] mx-auto block"
+                      className="w-full h-auto object-contain max-h-[72vh] sm:max-h-[78vh] mx-auto block"
                       loading="eager"
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-amber-300 font-bold mt-2 text-center">
+                <p className="text-[11px] text-sky-300 font-bold mt-2 text-center">
                   {lang === 'bs' ? 'Vaučer sa vremenom izdavanja i važenjem 24 sata' : 'Voucher stamped with issue time & 24-hour validity'}
                 </p>
               </div>
