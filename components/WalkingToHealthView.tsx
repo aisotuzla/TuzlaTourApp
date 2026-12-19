@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Activity,
   Clock,
-  Download,
   Footprints,
+  MapPin,
   Mountain,
   Route as RouteIcon,
   TrendingUp,
@@ -11,11 +12,8 @@ import {
 import { Language } from '../types';
 import {
   WALKING_ROUTES,
-  WalkingRoute,
-  WalkingRouteCategory,
-  buildRouteGeoJson,
-  buildRouteGpx,
-  triggerFileDownload,
+  type WalkingRoute,
+  type WalkingRouteCategory,
 } from '../constants/walkingRoutes';
 
 interface WalkingToHealthViewProps {
@@ -29,106 +27,72 @@ const COPY: Record<
     badge: string;
     title: string;
     subtitle: string;
-    liveSteps: string;
     liveDistance: string;
-    liveCalories: string;
-    xpEarned: string;
-    xpProgressNote: string;
     openQuestMap: string;
     filterAll: string;
     filterCity: string;
     filterHiking: string;
-    estSteps: string;
     elevation: string;
     duration: string;
-    downloadGpx: string;
-    downloadGeoJson: string;
     difficulty: Record<WalkingRoute['difficulty'], string>;
   }
 > = {
   bs: {
-    badge: 'Aktivnost i rute',
-    title: 'Šetnjom do zdravlja',
-    subtitle: 'Odaberite gradsku ili planinarsku rutu, pratite korake, preuzmite GPX/GeoJSON putanju i osvajajte XP.',
-    liveSteps: 'Ukupno koraka',
+    badge: 'Gradske i planinarske rute',
+    title: 'Pješačke ture',
+    subtitle: 'Odaberite gradsku ili planinarsku turu i prikažite putanju direktno na mapi.',
     liveDistance: 'Udaljenost',
-    liveCalories: 'Kalorije',
-    xpEarned: 'Osvojeni XP',
-    xpProgressNote: 'Svaka faza sa 10.000 koraka donosi +100 XP bonusa',
     openQuestMap: 'Otvori Quest Mapu',
     filterAll: 'Sve rute',
     filterCity: 'Gradske',
     filterHiking: 'Planinarske',
-    estSteps: 'Procjena koraka',
     elevation: 'Uspon',
     duration: 'Trajanje',
-    downloadGpx: 'Preuzmi GPX',
-    downloadGeoJson: 'Preuzmi GeoJSON',
     difficulty: { easy: 'Lagano', moderate: 'Umjereno', challenging: 'Zahtjevno' },
   },
   en: {
-    badge: 'Activity & Routes',
-    title: 'Walking to Health',
-    subtitle: 'Pick a city or hiking route, inspect trail stats, download GPX/GeoJSON paths, and track your step XP.',
-    liveSteps: 'Total Steps',
+    badge: 'City & Hiking Routes',
+    title: 'Walking Tours',
+    subtitle: 'Pick a city or hiking route and display the trail path directly on the map.',
     liveDistance: 'Distance',
-    liveCalories: 'Calories',
-    xpEarned: 'XP Earned',
-    xpProgressNote: 'Each phase reaching 10,000 steps awards +100 XP bonus',
     openQuestMap: 'Open Quest Map',
     filterAll: 'All Routes',
     filterCity: 'City',
     filterHiking: 'Hiking',
-    estSteps: 'Est. Steps',
     elevation: 'Elevation',
     duration: 'Duration',
-    downloadGpx: 'Download GPX',
-    downloadGeoJson: 'Download GeoJSON',
     difficulty: { easy: 'Easy', moderate: 'Moderate', challenging: 'Challenging' },
   },
   de: {
-    badge: 'Aktivität & Routen',
-    title: 'Zu Fuß zur Gesundheit',
-    subtitle: 'Wähle eine Stadt- oder Wanderroute, lade GPX/GeoJSON-Pfade herunter und verfolge deine Schritte & XP.',
-    liveSteps: 'Schritte gesamt',
+    badge: 'Stadt- & Wanderrouten',
+    title: 'Wandertouren',
+    subtitle: 'Wähle eine Stadt- oder Wanderroute und zeige den Weg direkt auf der Karte an.',
     liveDistance: 'Distanz',
-    liveCalories: 'Kalorien',
-    xpEarned: 'Verdiente XP',
-    xpProgressNote: 'Jede Phase mit 10.000 Schritten bringt +100 XP Bonus',
     openQuestMap: 'Quest-Karte öffnen',
     filterAll: 'Alle Routen',
     filterCity: 'Stadt',
     filterHiking: 'Wandern',
-    estSteps: 'Gesch. Schritte',
     elevation: 'Höhenmeter',
     duration: 'Dauer',
-    downloadGpx: 'GPX laden',
-    downloadGeoJson: 'GeoJSON laden',
     difficulty: { easy: 'Leicht', moderate: 'Mittel', challenging: 'Anspruchsvoll' },
   },
   tr: {
-    badge: 'Aktivite ve Rotalar',
-    title: 'Sağlık İçin Yürüyüş',
-    subtitle: 'Şehir veya doğa yürüyüşü rotası seçin, GPX/GeoJSON dosyalarını indirin ve adım XP kazancınızı takip edin.',
-    liveSteps: 'Toplam Adım',
+    badge: 'Şehir ve Doğa Rotaları',
+    title: 'Yürüyüş Turları',
+    subtitle: 'Bir şehir veya doğa yürüyüşü rotası seçin ve rotayı doğrudan haritada görüntüleyin.',
     liveDistance: 'Mesafe',
-    liveCalories: 'Kalori',
-    xpEarned: 'Kazanılan XP',
-    xpProgressNote: '10.000 adıma ulaşan her aşama +100 XP bonus kazandırır',
     openQuestMap: 'Quest Haritasını Aç',
     filterAll: 'Tüm Rotalar',
     filterCity: 'Şehir',
     filterHiking: 'Doğa Yürüyüşü',
-    estSteps: 'Tahmini Adım',
     elevation: 'Yükselti',
     duration: 'Süre',
-    downloadGpx: 'GPX İndir',
-    downloadGeoJson: 'GeoJSON İndir',
     difficulty: { easy: 'Kolay', moderate: 'Orta', challenging: 'Zorlu' },
   },
 };
 
 export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, onOpenQuestMap }) => {
+  const navigate = useNavigate();
   const t = COPY[lang] || COPY.en;
   const [filter, setFilter] = useState<'all' | WalkingRouteCategory>('all');
 
@@ -253,25 +217,23 @@ export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, 
                 </div>
               </div>
 
-              {/* GPX & GeoJSON Export */}
+              {/* Show Trail on Map */}
               <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
-                  onClick={() => triggerFileDownload(`${route.id}.gpx`, buildRouteGpx(route), 'application/gpx+xml')}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-3 py-2 text-xs font-black text-white transition-colors"
+                  onClick={() => navigate('/map', { state: { trailRouteId: route.id } })}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-black text-white shadow-sm transition-colors active:scale-[0.98]"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>{t.downloadGpx}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    triggerFileDownload(`${route.id}.geojson`, buildRouteGeoJson(route), 'application/geo+json')
-                  }
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-black text-white transition-colors"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>{t.downloadGeoJson}</span>
+                  <MapPin className="h-4 w-4" />
+                  <span>
+                    {lang === 'bs'
+                      ? 'Prikaži stazu na mapi'
+                      : lang === 'de'
+                      ? 'Route auf der Karte anzeigen'
+                      : lang === 'tr'
+                      ? 'Rotayı Haritada Göster'
+                      : 'Show Trail on Map'}
+                  </span>
                 </button>
               </div>
             </div>

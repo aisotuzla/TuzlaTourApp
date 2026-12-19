@@ -30,7 +30,7 @@ This is Tuzla’s Orthodox Cathedral, built between eighteen seventy-four and ei
 
 8. Slana Banja Park
 
-Welcome to Slana Banja, a wooded park on a hillside above the lakes. It’s a place for walking and recreation, as well as a memorial site. Follow the paths to monuments honoring those who died in the Second World War and the victims of the Kapija attack. St. George’s Orthodox Church is also tucked among the trees. Comfortable shoes are useful on the park’s trails.
+Welcome to Slana Banja, a wooded park on a hillside above the lakes. It’s a place for walking and recreation, as well as a memorial site. Follow the paths to monuments honoring those who died in the Second World War and the victims of the Kapija attack. St. George’s Orthodox Church is also tucked among the trees. Comfortable shoes are useful on the park’s trails. Climb up to viewpoint for a nice view of Tuzla and the surrounding area.
 
 9. Kicelj Viewpoint
 

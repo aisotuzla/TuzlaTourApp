@@ -6,6 +6,7 @@ import { getDistance } from '../utils/geoUtils';
 import { Language } from '../types';
 import { TUZLA_CENTER } from '../constants';
 import { AppFeatures } from '../utils/platform';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, X, Loader2, Navigation, Landmark, Compass, Route, Clock, Footprints, Trophy, Lock, QrCode, Layers, Check } from 'lucide-react';
 
 import { useNetwork } from '../hooks/useNetwork';
@@ -16,6 +17,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MapSheetDrawer, SheetSnapState, SheetTarget } from './MapSheetDrawer';
 import { getGeoapifyRoutingKey, getGeoapifyGeocodingKey, getGeoapifyMapTilesKey } from '../utils/geoapifyKeys';
 import { setupPoiMarkerLayers } from '../utils/mapPoiLayers';
+import { parseTrailFile, type GeoJsonFeatureCollection } from '../utils/trailFileParser';
+import { WALKING_ROUTES, buildRouteGeoJson } from '../constants/walkingRoutes';
 import { useGeolocationWatcher } from '../hooks/useGeolocationWatcher';
 
 
@@ -138,7 +141,11 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
   const map = useRef<maplibregl.Map | null>(null);
   const userMarker = useRef<maplibregl.Marker | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeStyle, setActiveStyle] = useState<string>(navigator.onLine ? ONLINE_STYLE : OFFLINE_STYLE);
+  const [loadedTrailName, setLoadedTrailName] = useState<string | null>(null);
+  const loadedTrailGeoJsonRef = useRef<GeoJsonFeatureCollection | null>(null);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const userLocationRef = useRef<[number, number] | null>(null);
   const { position: rawGeoPosition } = useGeolocationWatcher({ requestPermission: true });
@@ -226,6 +233,9 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
       setIsLoaded(true);
       if (map.current) {
         setupPoiMarkerLayers(map.current);
+        if (loadedTrailGeoJsonRef.current) {
+          applyGreenTrailLayer(map.current, loadedTrailGeoJsonRef.current);
+        }
       }
       if (isNavigating && selectedTarget && userLocationRef.current) {
         calculateRoute(userLocationRef.current, selectedTarget);
@@ -304,6 +314,75 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
       }
     }
   };
+
+  const applyGreenTrailLayer = (mapInstance: maplibregl.Map, geojson: GeoJsonFeatureCollection) => {
+    try {
+      if (mapInstance.getLayer('custom-trail-line')) mapInstance.removeLayer('custom-trail-line');
+      if (mapInstance.getLayer('custom-trail-casing')) mapInstance.removeLayer('custom-trail-casing');
+      if (mapInstance.getSource('custom-trail-source')) mapInstance.removeSource('custom-trail-source');
+
+      mapInstance.addSource('custom-trail-source', {
+        type: 'geojson',
+        data: geojson as any,
+      });
+
+      mapInstance.addLayer({
+        id: 'custom-trail-casing',
+        type: 'line',
+        source: 'custom-trail-source',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': '#ffffff',
+          'line-width': 7,
+          'line-opacity': 0.85,
+        },
+      });
+
+      mapInstance.addLayer({
+        id: 'custom-trail-line',
+        type: 'line',
+        source: 'custom-trail-source',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': '#16a34a',
+          'line-width': 4.5,
+          'line-opacity': 0.95,
+        },
+      });
+    } catch (err) {
+      console.warn('Error rendering custom trail:', err);
+    }
+  };
+
+  const handleClearTrail = () => {
+    loadedTrailGeoJsonRef.current = null;
+    setLoadedTrailName(null);
+    if (!map.current) return;
+    try {
+      if (map.current.getLayer('custom-trail-line')) map.current.removeLayer('custom-trail-line');
+      if (map.current.getLayer('custom-trail-casing')) map.current.removeLayer('custom-trail-casing');
+      if (map.current.getSource('custom-trail-source')) map.current.removeSource('custom-trail-source');
+    } catch (_) {
+      /* ignore */
+    }
+  };
+
+  useEffect(() => {
+    const trailRouteId = (location.state as { trailRouteId?: string } | null)?.trailRouteId;
+    if (!trailRouteId || !isLoaded || !map.current) return;
+
+    const route = WALKING_ROUTES.find((r) => r.id === trailRouteId);
+    if (!route) return;
+
+    const parsed = parseTrailFile(`${route.id}.geojson`, buildRouteGeoJson(route));
+    loadedTrailGeoJsonRef.current = parsed.geojson;
+    setLoadedTrailName(route.name[lang] || route.name.en);
+    applyGreenTrailLayer(map.current, parsed.geojson);
+    if (parsed.bounds) {
+      map.current.fitBounds(parsed.bounds, { padding: 60, maxZoom: 16, duration: 900 });
+    }
+    navigate(location.pathname, { replace: true, state: {} });
+  }, [location.state, location.pathname, isLoaded, lang, navigate]);
 
   // Expose global callback for Mapbox popup navigation clicks
   useEffect(() => {
@@ -718,6 +797,19 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
   return (
     <div className="h-full w-full relative group">
       <div ref={mapContainer} className="h-full w-full bg-slate-900" />
+      {loadedTrailName && (
+        <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-950/90 px-3 py-1.5 text-xs font-bold text-emerald-200 shadow-lg backdrop-blur-md">
+          <span className="max-w-[200px] truncate">{loadedTrailName}</span>
+          <button
+            type="button"
+            onClick={handleClearTrail}
+            className="rounded-lg p-0.5 text-emerald-300 hover:bg-emerald-800/60 hover:text-white"
+            aria-label="Clear trail"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
       {/* Global style overrides: keep popups and panels above all map markers */}
       <style>{`
         .maplibregl-marker { z-index: 1 !important; }

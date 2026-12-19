@@ -626,7 +626,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
                   : 'bg-white/10 text-white/90 backdrop-blur-md hover:bg-white/20'
               }`}
             >
-              {lang === 'bs' ? 'Šetnjom do zdravlja' : lang === 'de' ? 'Zu Fuß zur Gesundheit' : lang === 'tr' ? 'Sağlık İçin Yürüyüş' : 'Walking to Health'}
+              {lang === 'bs' ? 'Pješačke ture' : lang === 'de' ? 'Wandertouren' : lang === 'tr' ? 'Yürüyüş Turları' : 'Walking Tours'}
             </button>
             <button
               onClick={() => setView('media')}
