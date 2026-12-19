@@ -44,7 +44,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     Image: '/assets/Gallery/QuestQRLocations/trgslobode.webp',
     audioByLang: {
       bs: '/audio/pois/bs/01_freedom_square.mp3',
-      en: '/audio/pois/en/01_freedom_square.mp3',
+      en: '/audio/pois/en/freedomsquare.mp3',
       de: '/audio/pois/de/01_freedom_square.mp3',
     }
   },
@@ -81,7 +81,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     Image: '/assets/Gallery/QuestQRLocations/sonitrg.webp',
     audioByLang: {
       bs: '/audio/pois/bs/03_salt_square.mp3',
-      en: '/audio/pois/en/03_salt_square.mp3',
+      en: '/audio/pois/en/korzo.mp3',
       de: '/audio/pois/de/03_salt_square.mp3',
     }
   },
@@ -112,7 +112,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     Image: '/assets/Gallery/QuestQRLocations/Slana_Banja.webp',
     audioByLang: {
       bs: '/audio/pois/bs/07_slana_banja.mp3',
-      en: '/audio/pois/en/07_slana_banja.mp3',
+      en: '/audio/pois/en/slanabanja.mp3',
       de: '/audio/pois/de/07_slana_banja.mp3',
     }
   },
@@ -130,7 +130,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     Image: '/assets/Gallery/QuestQRLocations/kapija.webp',
     audioByLang: {
       bs: '/audio/pois/bs/04_kapija.mp3',
-      en: '/audio/pois/en/04_kapija.mp3',
+      en: '/audio/pois/en/kapija.mp3',
       de: '/audio/pois/de/04_kapija.mp3',
     }
   },
@@ -210,7 +210,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     Image: '/assets/Gallery/QuestQRLocations/ParkKraljaTvrtka.webp',
     audioByLang: {
       bs: '/audio/pois/bs/06_king_tvrtko.mp3',
-      en: '/audio/pois/en/06_king_tvrtko.mp3',
+      en: '/audio/pois/en/TvrkoPark.mp3',
       de: '/audio/pois/de/06_king_tvrtko.mp3',
     }
   },
@@ -228,7 +228,7 @@ export const QUEST_TARGETS: QuestTarget[] = [
     Image: '/assets/Gallery/QuestQRLocations/panonsko_jezero.webp',
     audioByLang: {
       bs: '/audio/pois/bs/02_pannonica.mp3',
-      en: '/audio/pois/en/02_pannonica.mp3',
+      en: '/audio/pois/en/Pannonian.mp3',
       de: '/audio/pois/de/02_pannonica.mp3',
     }
   },

@@ -19,6 +19,12 @@ const audioFiles: AudioFile[] = [
   { id: 'history-en', src: '/audio/HistoryEN.mp3', label: { bs: 'Historija Tuzle (Engleski)', en: 'History of Tuzla (English)' } },
   { id: 'history-de', src: '/audio/HistoryDE.mp3', label: { bs: 'Historija Tuzle (Njemački)', en: 'History of Tuzla (German)' } },
   { id: 'history-tr', src: '/audio/HistoryTR.mp3', label: { bs: 'Historija Tuzle (Turski)', en: 'History of Tuzla (Turkish)' } },
+  { id: 'poi-pannonian-lakes', src: '/audio/pois/en/Pannonian.mp3', label: { bs: 'Panonska jezera (Engleski)', en: 'Pannonian Lakes' } },
+  { id: 'poi-freedom-square', src: '/audio/pois/en/freedomsquare.mp3', label: { bs: 'Trg slobode (Engleski)', en: 'Freedom Square' } },
+  { id: 'poi-slana-banja', src: '/audio/pois/en/slanabanja.mp3', label: { bs: 'Slana Banja (Engleski)', en: 'Slana Banja' } },
+  { id: 'poi-tvrtko-park', src: '/audio/pois/en/TvrkoPark.mp3', label: { bs: 'Park kralja Tvrtka (Engleski)', en: 'Tvrtko Park' } },
+  { id: 'poi-kapija', src: '/audio/pois/en/kapija.mp3', label: { bs: 'Kapija (Engleski)', en: 'Kapija' } },
+  { id: 'poi-salt-square', src: '/audio/pois/en/Saltsquare.mp3', label: { bs: 'Soni trg (Engleski)', en: 'Salt Square' } },
 ];
 
 /**

@@ -32,9 +32,8 @@ export function useCompassHeading(): {
       const hasWebkit = typeof webkitHeading === 'number' && !isNaN(webkitHeading);
       const isTrulyAbsolute = isAbs || e.absolute === true || hasWebkit;
 
-      // Ignore relative gyro-only events when absolute compass is expected/available
+      // Prefer geomagnetic absolute orientation once we have received one
       if (hasAbsolute && !isTrulyAbsolute) return;
-      if (!isTrulyAbsolute && 'ondeviceorientationabsolute' in window) return;
       if (isTrulyAbsolute) hasAbsolute = true;
 
       if (hasWebkit && (e as any).webkitCompassAccuracy !== undefined) {
