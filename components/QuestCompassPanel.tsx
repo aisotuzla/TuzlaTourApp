@@ -93,15 +93,27 @@ export const QuestCompassPanel: React.FC<QuestCompassPanelProps> = ({
     return calculateBearing(userLocation.lat, userLocation.lng, targetCoords.lat, targetCoords.lon);
   }, [userLocation, targetCoords]);
 
-  // Needle pointer angle relative to phone orientation
+  // Unwrap angles continuously so CSS rotation never spins 360° backwards across 0°/360°
+  const prevDialRef = React.useRef<number>(0);
+  const prevPointerRef = React.useRef<number>(0);
+
   const pointerAngle = useMemo(() => {
     const currentHeading = heading !== null ? heading : 0;
-    return (targetBearing - currentHeading + 360) % 360;
+    const raw = (targetBearing - currentHeading + 360) % 360;
+    const prevMod = ((prevPointerRef.current % 360) + 360) % 360;
+    const delta = ((raw - prevMod + 540) % 360) - 180;
+    const next = prevPointerRef.current + delta;
+    prevPointerRef.current = next;
+    return next;
   }, [targetBearing, heading]);
 
-  // Rose dial rotation so 'N' points to actual north
   const dialRotation = useMemo(() => {
-    return heading !== null ? (360 - heading) % 360 : 0;
+    const raw = heading !== null ? (360 - heading) % 360 : 0;
+    const prevMod = ((prevDialRef.current % 360) + 360) % 360;
+    const delta = ((raw - prevMod + 540) % 360) - 180;
+    const next = prevDialRef.current + delta;
+    prevDialRef.current = next;
+    return next;
   }, [heading]);
 
   // Navigation between POIs in current phase

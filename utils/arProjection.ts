@@ -102,10 +102,30 @@ export function computeTiltCompensatedHeading(
   // 2. If alpha is unavailable, orientation cannot be determined
   if (alpha === null || isNaN(alpha)) return null;
 
-  // 3. W3C DeviceOrientation on Android / modern browsers:
-  // Alpha measures device rotation counter-clockwise from true/geomagnetic North.
-  // Clockwise compass heading for a device held in hand:
-  const heading = (360 - alpha) % 360;
+  const deg2rad = Math.PI / 180;
+  const a = alpha * deg2rad;
+  const b = (beta !== null && !isNaN(beta) ? beta : 0) * deg2rad;
+  const g = (gamma !== null && !isNaN(gamma) ? gamma : 0) * deg2rad;
+
+  const ca = Math.cos(a);
+  const sa = Math.sin(a);
+  const cb = Math.cos(b);
+  const sb = Math.sin(b);
+  const cg = Math.cos(g);
+  const sg = Math.sin(g);
+
+  // Use the device top edge (+y) when held relatively flat, and back camera (-z) when held upright
+  let east: number;
+  let north: number;
+  if (Math.abs(cb) >= 0.35) {
+    east = -sa * cb;
+    north = ca * cb;
+  } else {
+    east = -ca * sg - sa * sb * cg;
+    north = -sa * sg + ca * sb * cg;
+  }
+
+  const heading = (Math.atan2(east, north) * 180) / Math.PI;
   return (heading + 360) % 360;
 }
 

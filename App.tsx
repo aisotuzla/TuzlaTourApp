@@ -4,6 +4,7 @@ import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Home } from 'lucide-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useGlobalPinchZoom } from './hooks/useGlobalPinchZoom';
 
 const queryClient = new QueryClient();
 import { Analytics } from "@vercel/analytics/react"
@@ -455,6 +456,7 @@ const AppContent: React.FC = () => {
 };
 
 const App: React.FC = () => {
+  useGlobalPinchZoom();
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalAppProvider>

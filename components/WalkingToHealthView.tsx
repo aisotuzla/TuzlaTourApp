@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Activity,
   Clock,
@@ -7,9 +7,7 @@ import {
   Mountain,
   Route as RouteIcon,
   TrendingUp,
-  Zap,
 } from 'lucide-react';
-import { Preferences } from '@capacitor/preferences';
 import { Language } from '../types';
 import {
   WALKING_ROUTES,
@@ -17,14 +15,8 @@ import {
   WalkingRouteCategory,
   buildRouteGeoJson,
   buildRouteGpx,
-  estimateRouteSteps,
   triggerFileDownload,
 } from '../constants/walkingRoutes';
-import {
-  STEPS_PER_XP_MILESTONE,
-  XP_PER_10K_MILESTONE,
-  parsePhaseNumberMap,
-} from '../utils/stepCounterEngine';
 
 interface WalkingToHealthViewProps {
   lang: Language;
@@ -139,63 +131,15 @@ const COPY: Record<
 export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, onOpenQuestMap }) => {
   const t = COPY[lang] || COPY.en;
   const [filter, setFilter] = useState<'all' | WalkingRouteCategory>('all');
-  const [stats, setStats] = useState({
-    totalSteps: 0,
-    totalDistanceMeters: 0,
-    totalCalories: 0,
-    bonusXp: 0,
-  });
-
-  useEffect(() => {
-    const loadStats = async () => {
-      try {
-        const localSteps = localStorage.getItem('tuzla_quest_steps_by_phase');
-        const localDist = localStorage.getItem('tuzla_quest_distance_meters_by_phase');
-        const localCal = localStorage.getItem('tuzla_quest_calories_by_phase');
-        const localXp = localStorage.getItem('tuzla_quest_step_bonus_xp');
-
-        const [stepsRaw, distRaw, calRaw, xpRaw] = await Promise.all([
-          localSteps !== null ? Promise.resolve({ value: localSteps }) : Preferences.get({ key: 'tuzla_quest_steps_by_phase' }),
-          localDist !== null ? Promise.resolve({ value: localDist }) : Preferences.get({ key: 'tuzla_quest_distance_meters_by_phase' }),
-          localCal !== null ? Promise.resolve({ value: localCal }) : Preferences.get({ key: 'tuzla_quest_calories_by_phase' }),
-          localXp !== null ? Promise.resolve({ value: localXp }) : Preferences.get({ key: 'tuzla_quest_step_bonus_xp' }),
-        ]);
-
-        const stepsMap = parsePhaseNumberMap(stepsRaw.value, true);
-        const distMap = parsePhaseNumberMap(distRaw.value, false);
-        const calMap = parsePhaseNumberMap(calRaw.value, false);
-
-        setStats({
-          totalSteps: stepsMap[1] + stepsMap[2] + stepsMap[3] + stepsMap[4],
-          totalDistanceMeters: distMap[1] + distMap[2] + distMap[3] + distMap[4],
-          totalCalories: calMap[1] + calMap[2] + calMap[3] + calMap[4],
-          bonusXp: Math.max(0, Number(xpRaw.value) || 0),
-        });
-      } catch {
-        // Ignore storage errors
-      }
-    };
-
-    loadStats();
-    window.addEventListener('tuzla-steps-updated', loadStats);
-    window.addEventListener('tuzla-step-xp-updated', loadStats);
-    return () => {
-      window.removeEventListener('tuzla-steps-updated', loadStats);
-      window.removeEventListener('tuzla-step-xp-updated', loadStats);
-    };
-  }, []);
 
   const filteredRoutes = useMemo(() => {
     if (filter === 'all') return WALKING_ROUTES;
     return WALKING_ROUTES.filter((r) => r.category === filter);
   }, [filter]);
 
-  const formatDist = (meters: number) =>
-    meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
-
   return (
     <div className="w-full space-y-6 pb-8">
-      {/* Hero + Live Step Counter Results */}
+      {/* Hero Banner */}
       <div className="rounded-[2rem] border border-emerald-200/60 bg-gradient-to-br from-slate-900 via-blue-950 to-emerald-950 p-6 text-white shadow-lg">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -219,30 +163,6 @@ export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, 
             </button>
           )}
         </div>
-
-        {/* Live Step Counter Metrics */}
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-md">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">{t.liveSteps}</div>
-            <div className="mt-1 text-xl sm:text-2xl font-black tabular-nums">{stats.totalSteps.toLocaleString()}</div>
-          </div>
-          <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-md">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-sky-200">{t.liveDistance}</div>
-            <div className="mt-1 text-xl sm:text-2xl font-black tabular-nums">{formatDist(stats.totalDistanceMeters)}</div>
-          </div>
-          <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-md">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-orange-200">{t.liveCalories}</div>
-            <div className="mt-1 text-xl sm:text-2xl font-black tabular-nums">{Math.round(stats.totalCalories)} kcal</div>
-          </div>
-          <div className="rounded-2xl bg-amber-400/15 border border-amber-300/35 p-3.5 backdrop-blur-md">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1">
-              <Zap className="h-3 w-3" />
-              {t.xpEarned}
-            </div>
-            <div className="mt-1 text-xl sm:text-2xl font-black tabular-nums text-amber-300">+{stats.bonusXp} XP</div>
-          </div>
-        </div>
-        <p className="mt-3 text-[11px] font-semibold text-emerald-200/80">{t.xpProgressNote}</p>
       </div>
 
       {/* Category Filter Pills */}
@@ -269,9 +189,6 @@ export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, 
       {/* Routes List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredRoutes.map((route) => {
-          const estSteps = estimateRouteSteps(route.distanceKm);
-          const potentialXp = Math.floor(estSteps / STEPS_PER_XP_MILESTONE) * XP_PER_10K_MILESTONE;
-
           return (
             <div
               key={route.id}
@@ -302,14 +219,10 @@ export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, 
                 </p>
 
                 {/* Route Stats */}
-                <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
                     <div className="text-xs font-black text-slate-900">{route.distanceKm} km</div>
                     <div className="text-[10px] font-bold text-slate-500">{t.liveDistance}</div>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
-                    <div className="text-xs font-black text-slate-900">{estSteps.toLocaleString()}</div>
-                    <div className="text-[10px] font-bold text-slate-500">{t.estSteps}</div>
                   </div>
                   <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
                     <div className="text-xs font-black text-slate-900 flex items-center justify-center gap-0.5">
@@ -337,11 +250,6 @@ export const WalkingToHealthView: React.FC<WalkingToHealthViewProps> = ({ lang, 
                       {h}
                     </span>
                   ))}
-                  {potentialXp > 0 && (
-                    <span className="rounded-lg bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-black text-amber-800">
-                      +{potentialXp} XP
-                    </span>
-                  )}
                 </div>
               </div>
 

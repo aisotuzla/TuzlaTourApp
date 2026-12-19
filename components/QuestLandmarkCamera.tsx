@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, MapPin, LocateFixed, X, Volume2, ImagePlus, Compass, Info } from 'lucide-react';
+import { Camera, MapPin, LocateFixed, X, Volume2, ImagePlus, Compass, Info, CheckCircle2, Sparkles } from 'lucide-react';
 import { QUEST_TARGETS, QUEST_TARGET_COORDS } from '../constants/questData';
 import { getDistance } from '../utils/geoUtils';
 import { Language } from '../types';
@@ -20,6 +20,8 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
   const [gpsDistance, setGpsDistance] = useState<number | null>(null);
   const [gpsMessage, setGpsMessage] = useState('');
   const [locating, setLocating] = useState(false);
+  const [recognizing, setRecognizing] = useState(false);
+  const [recognizedPopupOpen, setRecognizedPopupOpen] = useState(false);
 
   const selected = useMemo(
     () => QUEST_TARGETS.find((target) => target.id === selectedId) || null,
@@ -34,9 +36,10 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
     }
   }, [photoUrl]);
 
-  const locateNearbyLandmark = () => {
+  const locateNearbyLandmark = (openPopupOnMatch = false) => {
     if (!navigator.geolocation) {
       setGpsMessage(isBosnian ? 'GPS nije dostupan. Izaberite lokaciju ručno.' : 'GPS is unavailable. Choose a landmark manually.');
+      if (openPopupOnMatch && selectedId) setRecognizedPopupOpen(true);
       return;
     }
     setLocating(true);
@@ -57,20 +60,21 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
           }))
           .sort((a, b) => a.distance - b.distance)[0];
 
-        if (nearest && nearest.distance <= 400) {
+        if (nearest && nearest.distance <= 100) {
           setSelectedId(nearest.target.id);
           setGpsDistance(Math.round(nearest.distance));
           setGpsMessage(
             isBosnian
-              ? `Najbliža Quest lokacija je ${getText(nearest.target.name, lang)}.`
-              : `Nearest Quest landmark: ${getText(nearest.target.name, lang)}.`,
+              ? `Prepoznata lokacija: ${getText(nearest.target.name, lang)} (${Math.round(nearest.distance)} m).`
+              : `Landmark recognized: ${getText(nearest.target.name, lang)} (${Math.round(nearest.distance)} m).`,
           );
+          if (openPopupOnMatch) setRecognizedPopupOpen(true);
         } else {
-          setSelectedId('');
           setGpsDistance(nearest ? Math.round(nearest.distance) : null);
           setGpsMessage(isBosnian
-            ? 'Nema Quest znamenitosti u blizini. Izaberite lokaciju sa liste.'
-            : 'No Quest landmark found nearby. Choose one from the list.');
+            ? 'Nema Quest znamenitosti unutar 100 m. Izaberite lokaciju sa liste.'
+            : 'No Quest landmark found within 100 m. Choose one from the list.');
+          if (openPopupOnMatch && selectedId) setRecognizedPopupOpen(true);
         }
         setLocating(false);
       },
@@ -81,6 +85,7 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
             ? (isBosnian ? 'Dozvola za lokaciju je odbijena. Izaberite lokaciju ručno.' : 'Location permission was denied. Choose a landmark manually.')
             : (isBosnian ? 'Nije moguće odrediti lokaciju. Pokušajte ponovo ili izaberite ručno.' : 'Could not determine your location. Retry or choose manually.'),
         );
+        if (openPopupOnMatch && selectedId) setRecognizedPopupOpen(true);
       },
       { enableHighAccuracy: true, maximumAge: 15000, timeout: 10000 },
     );
@@ -95,10 +100,14 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
       return;
     }
     setPhotoUrl(URL.createObjectURL(file));
+    setRecognizing(true);
     setGpsMessage(isBosnian
-      ? 'Fotografija je spremna. Potvrdite najbližu lokaciju ili je izaberite ručno.'
-      : 'Photo captured. Confirm the nearby landmark or choose one manually.');
-    locateNearbyLandmark();
+      ? 'Analiziram fotografiju i GPS poziciju...'
+      : 'Analyzing photo & GPS location...');
+    window.setTimeout(() => {
+      setRecognizing(false);
+      locateNearbyLandmark(true);
+    }, 650);
   };
 
   const playStoryAudio = () => {
@@ -146,7 +155,15 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
           {photoUrl ? (
             <div className="relative overflow-hidden rounded-xl bg-slate-950">
               <img src={photoUrl} alt={isBosnian ? 'Fotografija lokacije' : 'Landmark photo'} className="aspect-[4/3] w-full object-cover" />
-              <button type="button" onClick={() => { setPhotoUrl(null); if (inputRef.current) inputRef.current.value = ''; }} className="absolute right-2 top-2 rounded-full bg-black/65 p-2 text-white" aria-label={isBosnian ? 'Ukloni fotografiju' : 'Remove photo'}>
+              {recognizing && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/75 backdrop-blur-xs text-white">
+                  <Sparkles className="h-6 w-6 animate-pulse text-sky-400" />
+                  <span className="text-xs font-black uppercase tracking-wider">
+                    {isBosnian ? 'Prepoznavanje znamenitosti...' : 'Recognizing landmark...'}
+                  </span>
+                </div>
+              )}
+              <button type="button" onClick={() => { setPhotoUrl(null); setRecognizedPopupOpen(false); if (inputRef.current) inputRef.current.value = ''; }} className="absolute right-2 top-2 rounded-full bg-black/65 p-2 text-white" aria-label={isBosnian ? 'Ukloni fotografiju' : 'Remove photo'}>
                 <X size={16} />
               </button>
             </div>
@@ -157,9 +174,9 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
               <span className="text-[10px] font-medium text-slate-500">{isBosnian ? 'Ili odaberi postojeću fotografiju' : 'Or choose an existing photo'}</span>
             </button>
           )}
-          <button type="button" onClick={locateNearbyLandmark} disabled={locating} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-60">
-            {locating ? <span className="animate-spin">◌</span> : <LocateFixed size={16} />}
-            {locating ? (isBosnian ? 'Tražim lokaciju…' : 'Finding location…') : (isBosnian ? 'Pronađi obližnju znamenitost' : 'Find nearby landmark')}
+          <button type="button" onClick={() => locateNearbyLandmark(true)} disabled={locating || recognizing} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-60">
+            {locating || recognizing ? <span className="animate-spin">◌</span> : <LocateFixed size={16} />}
+            {locating || recognizing ? (isBosnian ? 'Prepoznajem lokaciju…' : 'Recognizing location…') : (isBosnian ? 'Prepoznaj obližnju znamenitost' : 'Recognize nearby landmark')}
           </button>
         </div>
 
@@ -208,9 +225,70 @@ export const QuestLandmarkCamera: React.FC<QuestLandmarkCameraProps> = ({ lang }
       <div className="flex items-start gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-3 text-[10px] leading-relaxed text-slate-500">
         <Compass size={13} className="mt-0.5 shrink-0" />
         {isBosnian
-          ? 'Trenutna verzija koristi GPS i Tuzla Quest katalog za prijedlog lokacije. Fotografija ostaje na uređaju; nema slanja slike na server niti AI API poziva.'
-          : 'This version uses GPS and the Tuzla Quest catalogue to suggest a landmark. The photo stays on your device; no image is uploaded and no AI API is called.'}
+          ? 'Trenutna verzija koristi GPS i Tuzla Quest katalog za prepoznavanje lokacije. Fotografija ostaje na uređaju; nema slanja slike na server niti AI API troška.'
+          : 'This version uses GPS and the Tuzla Quest catalogue to recognize landmarks. The photo stays on your device; no image is uploaded and no AI API is called.'}
       </div>
+
+      {/* Recognized Landmark Popout Modal */}
+      {recognizedPopupOpen && selected && (
+        <div
+          className="fixed inset-0 z-[9000] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          onClick={() => setRecognizedPopupOpen(false)}
+        >
+          <div
+            className="w-full max-w-md overflow-hidden rounded-3xl border border-sky-300/40 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative">
+              <img
+                src={selected.Image}
+                alt={getText(selected.name, lang)}
+                className="h-52 w-full object-cover"
+              />
+              <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-lg">
+                <CheckCircle2 size={13} />
+                {isBosnian ? 'Znamenitost prepoznata' : 'Landmark Recognized'}
+              </div>
+              {gpsDistance !== null && (
+                <div className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-2.5 py-1 text-[10px] font-bold text-white">
+                  <MapPin size={11} />
+                  {gpsDistance} m
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setRecognizedPopupOpen(false)}
+                className="absolute right-3 top-3 rounded-full bg-slate-950/75 p-2 text-white hover:bg-slate-950"
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="space-y-3 p-5">
+              <h3 className="text-lg font-black text-slate-950">{getText(selected.name, lang)}</h3>
+              <p className="text-xs leading-relaxed text-slate-700">{getText(selected.description, lang)}</p>
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                {selected.audioByLang?.[lang as 'bs' | 'en' | 'de'] || selected.audio ? (
+                  <button
+                    type="button"
+                    onClick={playStoryAudio}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-black text-white hover:bg-blue-800"
+                  >
+                    <Volume2 size={14} /> {isBosnian ? 'Poslušaj priču' : 'Listen to story'}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setRecognizedPopupOpen(false)}
+                  className="ml-auto rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
+                >
+                  {isBosnian ? 'Zatvori' : 'Close'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

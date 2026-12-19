@@ -22,14 +22,11 @@ import {
   Trash2,
   X,
   Zap,
-  Footprints,
-  Activity,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Preferences } from '@capacitor/preferences';
 
 import { ensurePlayerSession } from '../lib/playerSession';
-import { parsePhaseNumberMap, STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 import QuestLandmarkCamera from './QuestLandmarkCamera';
 import { Language } from '../types';
@@ -347,79 +344,6 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   // 4. Ledger & Completed Quests State
   const [ledger, setLedger] = useState<LedgerEntry[]>([]);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const [stepBonusXp, setStepBonusXp] = useState<number>(() => {
-    try {
-      return Math.max(0, Number(localStorage.getItem('tuzla_quest_step_bonus_xp')) || 0);
-    } catch {
-      return 0;
-    }
-  });
-
-  const [stepStats, setStepStats] = useState<{
-    totalSteps: number;
-    totalDistanceMeters: number;
-    totalCalories: number;
-    isEnabled: boolean;
-  }>(() => {
-    try {
-      const stepsMap = parsePhaseNumberMap(localStorage.getItem('tuzla_quest_steps_by_phase'), true);
-      const distMap = parsePhaseNumberMap(localStorage.getItem('tuzla_quest_distance_meters_by_phase'), false);
-      const calMap = parsePhaseNumberMap(localStorage.getItem('tuzla_quest_calories_by_phase'), false);
-      return {
-        totalSteps: stepsMap[1] + stepsMap[2] + stepsMap[3] + stepsMap[4],
-        totalDistanceMeters: distMap[1] + distMap[2] + distMap[3] + distMap[4],
-        totalCalories: calMap[1] + calMap[2] + calMap[3] + calMap[4],
-        isEnabled: localStorage.getItem('tuzla_quest_steps_enabled') === 'true',
-      };
-    } catch {
-      return { totalSteps: 0, totalDistanceMeters: 0, totalCalories: 0, isEnabled: false };
-    }
-  });
-
-  useEffect(() => {
-    const syncStepXp = async () => {
-      try {
-        const localVal = Math.max(0, Number(localStorage.getItem('tuzla_quest_step_bonus_xp')) || 0);
-        if (localVal > 0) {
-          setStepBonusXp(localVal);
-        } else {
-          const { value } = await Preferences.get({ key: 'tuzla_quest_step_bonus_xp' });
-          setStepBonusXp(Math.max(0, Number(value) || 0));
-        }
-
-        const localSteps = localStorage.getItem('tuzla_quest_steps_by_phase');
-        const localDist = localStorage.getItem('tuzla_quest_distance_meters_by_phase');
-        const localCal = localStorage.getItem('tuzla_quest_calories_by_phase');
-        const localEnabled = localStorage.getItem('tuzla_quest_steps_enabled');
-
-        const [stepsRaw, distRaw, calRaw, enabledRaw] = await Promise.all([
-          localSteps !== null ? Promise.resolve({ value: localSteps }) : Preferences.get({ key: 'tuzla_quest_steps_by_phase' }),
-          localDist !== null ? Promise.resolve({ value: localDist }) : Preferences.get({ key: 'tuzla_quest_distance_meters_by_phase' }),
-          localCal !== null ? Promise.resolve({ value: localCal }) : Preferences.get({ key: 'tuzla_quest_calories_by_phase' }),
-          localEnabled !== null ? Promise.resolve({ value: localEnabled }) : Preferences.get({ key: 'tuzla_quest_steps_enabled' }),
-        ]);
-
-        const stepsMap = parsePhaseNumberMap(stepsRaw.value, true);
-        const distMap = parsePhaseNumberMap(distRaw.value, false);
-        const calMap = parsePhaseNumberMap(calRaw.value, false);
-        setStepStats({
-          totalSteps: stepsMap[1] + stepsMap[2] + stepsMap[3] + stepsMap[4],
-          totalDistanceMeters: distMap[1] + distMap[2] + distMap[3] + distMap[4],
-          totalCalories: calMap[1] + calMap[2] + calMap[3] + calMap[4],
-          isEnabled: enabledRaw.value === 'true',
-        });
-      } catch {
-        // Ignore storage errors
-      }
-    };
-    syncStepXp();
-    window.addEventListener('tuzla-step-xp-updated', syncStepXp);
-    window.addEventListener('tuzla-steps-updated', syncStepXp);
-    return () => {
-      window.removeEventListener('tuzla-step-xp-updated', syncStepXp);
-      window.removeEventListener('tuzla-steps-updated', syncStepXp);
-    };
-  }, []);
 
   const [activeRewardHtml, setActiveRewardHtml] = useState<{ url: string; title: string } | null>(null);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
@@ -903,13 +827,8 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 <span>{t.xp}</span>
               </div>
               <p className="mt-1 text-lg sm:text-2xl font-black text-blue-950 leading-tight">
-                {((data?.xp_total || 0) + stepBonusXp).toLocaleString()}
+                {(data?.xp_total || 0).toLocaleString()}
               </p>
-              {stepBonusXp > 0 && (
-                <p className="text-[10px] font-bold text-amber-600">
-                  +{stepBonusXp} XP ({lang === 'bs' ? 'koraci' : 'steps'})
-                </p>
-              )}
             </div>
 
             <div className="rounded-xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/80 p-3 text-center shadow-2xs">
@@ -934,77 +853,6 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 {data?.quests_completed || ledger.length}
                 <span className="text-xs font-normal text-slate-400">/12</span>
               </p>
-            </div>
-          </div>
-
-          {/* Connected Step Counter & Activity Summary */}
-          <div className="mt-3 rounded-xl border border-sky-200/80 bg-gradient-to-r from-sky-50/80 via-white to-blue-50/80 p-3.5 shadow-2xs">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sky-700 border border-sky-200">
-                  <Footprints size={14} />
-                </div>
-                <span className="text-xs font-black uppercase tracking-wide text-blue-950">
-                  {lang === 'bs' ? 'Šetnjom do zdravlja' : lang === 'de' ? 'Zu Fuß zur Gesundheit' : lang === 'tr' ? 'Sağlık İçin Yürüyüş' : 'Walking to Health'}
-                </span>
-                <span className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase ${
-                  stepStats.isEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
-                }`}>
-                  {stepStats.isEnabled ? (lang === 'bs' ? 'Uključen' : 'ON') : (lang === 'bs' ? 'Isključen' : 'OFF')}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate('/quest')}
-                className="text-[11px] font-black text-blue-700 hover:text-blue-900 underline underline-offset-2"
-              >
-                {lang === 'bs' ? 'Otvori' : 'Open'}
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg bg-white/90 border border-slate-100 p-2">
-                <div className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
-                  {stepStats.totalSteps.toLocaleString()}
-                </div>
-                <div className="text-[10px] font-bold text-slate-500">
-                  {lang === 'bs' ? 'Koraci' : 'Steps'}
-                </div>
-              </div>
-              <div className="rounded-lg bg-white/90 border border-slate-100 p-2">
-                <div className="text-sm sm:text-base font-black text-blue-950 tabular-nums flex items-center justify-center gap-1">
-                  <Activity size={12} className="text-sky-600" />
-                  {stepStats.totalDistanceMeters >= 1000
-                    ? `${(stepStats.totalDistanceMeters / 1000).toFixed(2)} km`
-                    : `${Math.round(stepStats.totalDistanceMeters)} m`}
-                </div>
-                <div className="text-[10px] font-bold text-slate-500">
-                  {lang === 'bs' ? 'Udaljenost' : 'Distance'}
-                </div>
-              </div>
-              <div className="rounded-lg bg-white/90 border border-slate-100 p-2">
-                <div className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
-                  {Math.round(stepStats.totalCalories)} kcal
-                </div>
-                <div className="text-[10px] font-bold text-slate-500">
-                  {lang === 'bs' ? 'Kalorije' : 'Calories'}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-2.5 flex items-center justify-between text-[10px] font-bold text-slate-500">
-              <span>
-                {STEPS_PER_XP_MILESTONE.toLocaleString()} / {lang === 'bs' ? 'faza' : 'phase'} (+100 XP)
-              </span>
-              <span className="text-amber-600 font-black">+{stepBonusXp} XP</span>
-            </div>
-            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-400 transition-all duration-300"
-                style={{
-                  width: `${Math.min(100, Math.round(((stepStats.totalSteps % STEPS_PER_XP_MILESTONE) / STEPS_PER_XP_MILESTONE) * 100))}%`,
-                }}
-              />
             </div>
           </div>
 
@@ -1226,46 +1074,46 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 );
               })}
 
-              {/* Clear History Control */}
-              <div className="pt-2 border-t border-slate-100">
-                {showClearConfirm ? (
-                  <div className="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 p-2 text-xs">
-                    <span className="font-bold text-rose-800">{t.confirmClear}</span>
-                    <div className="flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={handleClearLedger}
-                        className="rounded-lg bg-rose-600 px-2.5 py-1 text-[10px] font-black uppercase text-white active:scale-95"
-                      >
-                        {t.yesClear}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setShowClearConfirm(false)}
-                        className="rounded-lg bg-slate-200 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 active:scale-95"
-                      >
-                        {t.cancel}
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setShowClearConfirm(true)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-rose-600 transition-colors"
-                  >
-                    <Trash2 size={13} />
-                    <span>{t.clearHistory}</span>
-                  </button>
-                )}
-              </div>
-
             </div>
           ) : (
             <div className="py-4 text-center text-xs text-slate-400 font-medium">
               {t.noCompleted}
             </div>
           )}
+
+          {/* Clear History Control (always accessible for testing) */}
+          <div className="mt-3 pt-2 border-t border-slate-100">
+            {showClearConfirm ? (
+              <div className="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 p-2 text-xs">
+                <span className="font-bold text-rose-800">{t.confirmClear}</span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleClearLedger}
+                    className="rounded-lg bg-rose-600 px-2.5 py-1 text-[10px] font-black uppercase text-white active:scale-95"
+                  >
+                    {t.yesClear}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowClearConfirm(false)}
+                    className="rounded-lg bg-slate-200 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 active:scale-95"
+                  >
+                    {t.cancel}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowClearConfirm(true)}
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-rose-600 transition-colors"
+              >
+                <Trash2 size={13} />
+                <span>{t.clearHistory}</span>
+              </button>
+            )}
+          </div>
         </section>
 
         {/* ── 8. FAQ ACCORDION ── */}

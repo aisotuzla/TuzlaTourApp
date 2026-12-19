@@ -4,14 +4,13 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { globalPMTilesProtocol, ensureTuzlaOfflineMapDownloaded } from '../utils/pmtilesProtocol.ts';
 import { OFFLINE_STYLE_SPEC } from '../utils/offlineMapStyle.ts';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Navigation, Info, X, Layers, Check, Play, Map as MapIcon, Footprints, Bell } from 'lucide-react';
+import { Navigation, Info, X, Layers, Check, Play, Map as MapIcon, Bell } from 'lucide-react';
 import { AppFeatures } from '../utils/platform.ts';
 import { Language } from '../types.ts';
 import { TUZLA_CENTER, LOCATIONS } from '../constants.tsx';
 import { QUEST_POI_THUMBNAILS } from '../constants/questThumbnails';
 export { QUEST_POI_THUMBNAILS };
 import { useGeolocationWatcher } from '../hooks/useGeolocationWatcher.ts';
-import { useQuestStepCounter } from '../hooks/useQuestStepCounter.ts';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { getDistance } from '../utils/geoUtils.ts';
@@ -30,7 +29,6 @@ import { useGlobalApp } from '../contexts/GlobalAppContext.tsx';
 import { getQuestProximityNotification } from '../constants/questNotificationTemplates.ts';
 import { isWithinQuestProximity } from '../utils/questProximity.ts';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer.tsx';
-import { QuestStepCounterModal } from './QuestStepCounterModal.tsx';
 export interface MapQuestViewProps {
   lang: Language; features: AppFeatures; unlockedRewards: string[];
   onRewardFound: (id: string, qrPayload: string, position: { lat: number; lon: number } | null) => Promise<{ ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number }>;
@@ -146,7 +144,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [showRules, setShowRules] = useState(false);
   const [showIllustratedMap, setShowIllustratedMap] = useState(false);
-  const [showStepCounter, setShowStepCounter] = useState(false);
   const [proximityNotice, setProximityNotice] = useState<string | null>(null);
   const [proximityNotificationsEnabled, setProximityNotificationsEnabled] = useState(() => {
     try { return localStorage.getItem('tuzla.quest.proximity-notifications') === 'true'; } catch { return false; }
@@ -636,26 +633,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     onError: (err) => console.error("MapQuest Geolocation Error:", err),
   });
 
-  const {
-    isEnabled: isStepCounterEnabled,
-    toggleEnabled: toggleStepCounter,
-    stepsByPhase,
-    totalSteps,
-    distanceMetersByPhase,
-    totalDistanceMeters,
-    caloriesByPhase,
-    totalCalories,
-    weightKg,
-    setWeightKg,
-    heightCm,
-    setHeightCm,
-    stepBonusXp,
-    resetSteps,
-  } = useQuestStepCounter({
-    currentPhase,
-    geoPosition: rawGeoPosition,
-  });
-
   const hasFlownToUserRef = useRef<boolean>(false);
 
   // User Marker Update driven by single geolocation watcher stream
@@ -972,20 +949,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         >
           <Navigation size={16} />
         </button>
-        <button
-          onClick={() => setShowStepCounter(true)}
-          className={`relative w-9 h-9 flex items-center justify-center backdrop-blur-xl border rounded-full shadow-lg active:scale-95 transition-all ${isStepCounterEnabled
-            ? 'bg-emerald-600/90 border-emerald-400/60 text-white hover:bg-emerald-500'
-            : 'bg-slate-900/90 border-amber-400/30 text-amber-300 hover:text-white'
-            }`}
-          title={lang === 'bs' ? 'Šetnjom do zdravlja' : lang === 'de' ? 'Zu Fuß zur Gesundheit' : lang === 'tr' ? 'Sağlık İçin Yürüyüş' : 'Walking to Health'}
-          aria-label="Open Walking to Health"
-        >
-          <Footprints size={16} />
-          {isStepCounterEnabled && (
-            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-300 ring-2 ring-slate-950" />
-          )}
-        </button>
         <button onClick={() => setShowRules((prev) => !prev)} className="w-9 h-9 flex items-center justify-center bg-slate-900/90 backdrop-blur-xl border border-purple-400/30 rounded-full shadow-lg text-purple-400 hover:text-white active:scale-95 transition-all" title={lang === 'bs' ? 'Pravila Potrage' : 'Quest Rules'}><Info size={16} /></button>
         <button onClick={() => setShowLayerMenu((prev) => !prev)} className="w-9 h-9 flex items-center justify-center bg-slate-900/90 backdrop-blur-xl border border-purple-400/40 rounded-full shadow-xl text-purple-400 hover:text-white hover:border-purple-400 active:scale-95 transition-all" title={lang === 'bs' ? 'Promijeni Sloj Mape' : 'Switch Map Layer'}><Layers size={16} /></button>
       </div>
@@ -1033,28 +996,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         )}
       </AnimatePresence>
 
-
-      <QuestStepCounterModal
-        isOpen={showStepCounter}
-        onClose={() => setShowStepCounter(false)}
-        lang={lang}
-        isEnabled={isStepCounterEnabled}
-        onToggleEnabled={toggleStepCounter}
-        stepsByPhase={stepsByPhase}
-        totalSteps={totalSteps}
-        distanceMetersByPhase={distanceMetersByPhase}
-        totalDistanceMeters={totalDistanceMeters}
-        caloriesByPhase={caloriesByPhase}
-        totalCalories={totalCalories}
-        weightKg={weightKg}
-        onChangeWeightKg={setWeightKg}
-        heightCm={heightCm}
-        onChangeHeightCm={setHeightCm}
-        stepBonusXp={stepBonusXp}
-        currentPhase={currentPhase}
-        isGrandFinaleDone={isGrandFinaleDone}
-        onReset={resetSteps}
-      />
 
       {!isGrandFinaleDone && isScannerOpen && (
         <React.Suspense fallback={null}>

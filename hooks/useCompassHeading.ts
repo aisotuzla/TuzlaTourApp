@@ -28,18 +28,24 @@ export function useCompassHeading(): {
     let hasAbsolute = false;
 
     const handleOrientation = (e: DeviceOrientationEvent, isAbs: boolean) => {
-      // Prefer geomagnetic absolute orientation when available
-      if (hasAbsolute && !isAbs) return;
-      if (isAbs) hasAbsolute = true;
-
       const webkitHeading = (e as any).webkitCompassHeading;
-      if (webkitHeading !== undefined && (e as any).webkitCompassAccuracy !== undefined) {
+      const hasWebkit = typeof webkitHeading === 'number' && !isNaN(webkitHeading);
+      const isTrulyAbsolute = isAbs || e.absolute === true || hasWebkit;
+
+      // Ignore relative gyro-only events when absolute compass is expected/available
+      if (hasAbsolute && !isTrulyAbsolute) return;
+      if (!isTrulyAbsolute && 'ondeviceorientationabsolute' in window) return;
+      if (isTrulyAbsolute) hasAbsolute = true;
+
+      if (hasWebkit && (e as any).webkitCompassAccuracy !== undefined) {
         setAccuracy((e as any).webkitCompassAccuracy);
       }
 
       const rawHeading = computeTiltCompensatedHeading(e.alpha, e.beta, e.gamma, webkitHeading);
       if (rawHeading !== null) {
-        const screenAngle = window.screen?.orientation?.angle ?? (typeof window.orientation === 'number' ? window.orientation : 0);
+        const screenAngle = hasWebkit
+          ? 0
+          : (window.screen?.orientation?.angle ?? (typeof window.orientation === 'number' ? window.orientation : 0));
         const adjustedHeading = (rawHeading + screenAngle + 360) % 360;
 
         // Smooth heading across 0/360 boundary

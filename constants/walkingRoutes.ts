@@ -1,5 +1,4 @@
 import { Language } from '../types';
-import { DEFAULT_METERS_PER_STEP } from '../utils/stepCounterEngine';
 
 export type WalkingRouteCategory = 'city' | 'hiking';
 
@@ -89,26 +88,26 @@ export const WALKING_ROUTES: WalkingRoute[] = [
     id: 'hiking-ilincica-viewpoint',
     category: 'hiking',
     name: {
-      en: 'Ilincica Viewpoint (Vr�ani)',
-      bs: 'Vidikovac Ilincica (Vr�ani)',
-      de: 'Aussichtspunkt Ilincica (Vr�ani)',
-      tr: 'Ilincica Seyir Tepesi (Vr�ani)',
+      en: 'Ilincica Viewpoint (Vršani)',
+      bs: 'Vidikovac Ilincica (Vršani)',
+      de: 'Aussichtspunkt Ilincica (Vršani)',
+      tr: 'Ilincica Seyir Tepesi (Vršani)',
     },
     description: {
-      en: 'Scenic forest trail through Vr�ani to the Ilincica viewpoint overlooking Tuzla.',
-      bs: 'Slikovita �umska staza kroz Vr�ane do vidikovca Ilincica s pogledom na Tuzlu.',
-      de: 'Malerischer Waldweg durch Vr�ani zum Aussichtspunkt Ilincica mit Blick auf Tuzla.',
-      tr: 'Vr�ani �zerinden Tuzla manzarali Ilincica seyir tepesine uzanan orman parkuru.',
+      en: 'Scenic forest trail through Vršani to the Ilincica viewpoint overlooking Tuzla.',
+      bs: 'Slikovita sumska staza kroz Vrsanie do vidikovca Ilincica s pogledom na Tuzlu.',
+      de: 'Malerischer Waldweg durch Vršani zum Aussichtspunkt Ilincica mit Blick auf Tuzla.',
+      tr: 'Vršani zerinden Tuzla manzarali Ilincica seyir tepesine uzanan orman parkuru.',
     },
     distanceKm: 6.5,
     elevationGainM: 280,
     durationMin: 120,
     difficulty: 'moderate',
     highlights: {
-      en: ['Vr�ani', 'Ilincica Viewpoint', 'Forest Trail'],
-      bs: ['Vr�ani', 'Vidikovac Ilincica', '�umska staza'],
-      de: ['Vr�ani', 'Aussichtspunkt Ilincica', 'Waldweg'],
-      tr: ['Vr�ani', 'Ilincica Seyir Tepesi', 'Orman Parkuru'],
+      en: ['Vršani', 'Ilincica Viewpoint', 'Forest Trail'],
+      bs: ['Vršani', 'Vidikovac Ilincica', 'Šumska staza'],
+      de: ['Vršani', 'Aussichtspunkt Ilincica', 'Waldweg'],
+      tr: ['Vršani', 'Ilincica Seyir Tepesi', 'Orman Parkuru'],
     },
     coordinates: [
       [18.694982, 44.527253],
@@ -212,26 +211,26 @@ export const WALKING_ROUTES: WalkingRoute[] = [
     id: 'hiking-vrsani-tajno-jezero-debelo-brdo',
     category: 'hiking',
     name: {
-      en: 'Vršani - Tajno jezero - Debelo Brdo',
+      en: 'Vrsani - Tajno jezero - Debelo Brdo',
       bs: 'Vršani - Tajno jezero - Debelo Brdo',
-      de: 'Vršani - Tajno jezero - Debelo Brdo',
-      tr: 'Vršani - Tajno jezero - Debelo Brdo',
+      de: 'Vrsani - Tajno jezero - Debelo Brdo',
+      tr: 'Vrsani - Tajno jezero - Debelo Brdo',
     },
     description: {
-      en: 'Scenic forest and ridge loop from Vršani past the hidden Tajno jezero lake up to Debelo Brdo.',
+      en: 'Scenic forest and ridge loop from Vrsani past the hidden Tajno jezero lake up to Debelo Brdo.',
       bs: 'Slikovita šumska i grebenska staza od Vršana pored Tajnog jezera do Debelog Brda.',
-      de: 'Malerische Wald- und Kammrunde von Vršani vorbei am versteckten See Tajno jezero bis nach Debelo Brdo.',
-      tr: 'Vršani’den gizli Tajno jezero gölü üzerinden Debelo Brdo’ya uzanan manzaralı orman ve sırt parkuru.',
+      de: 'Malerische Wald- und Kammrunde von Vrsani vorbei am versteckten See Tajno jezero bis nach Debelo Brdo.',
+      tr: 'Vrsani’den gizli Tajno jezero gölü üzerinden Debelo Brdo’ya uzanan manzaralı orman ve sırt parkuru.',
     },
     distanceKm: 14.8,
     elevationGainM: 673,
     durationMin: 240,
     difficulty: 'challenging',
     highlights: {
-      en: ['Vršani', 'Tajno jezero', 'Debelo Brdo'],
-      bs: ['Vršani', 'Tajno jezero', 'Debelo Brdo'],
-      de: ['Vršani', 'Tajno jezero', 'Debelo Brdo'],
-      tr: ['Vršani', 'Tajno jezero', 'Debelo Brdo'],
+      en: ['Vrsani', 'Tajno jezero', 'Debelo Brdo'],
+      bs: ['Vrsani', 'Tajno jezero', 'Debelo Brdo'],
+      de: ['Vrsani', 'Tajno jezero', 'Debelo Brdo'],
+      tr: ['Vrsani', 'Tajno jezero', 'Debelo Brdo'],
     },
     coordinates: [
       [18.694405, 44.533877],
@@ -336,10 +335,6 @@ export const WALKING_ROUTES: WalkingRoute[] = [
   },
 ];
 
-export function estimateRouteSteps(distanceKm: number): number {
-  return Math.round((distanceKm * 1000) / DEFAULT_METERS_PER_STEP);
-}
-
 export function buildRouteGeoJson(route: WalkingRoute): string {
   const geojson = {
     type: 'FeatureCollection',
@@ -352,7 +347,6 @@ export function buildRouteGeoJson(route: WalkingRoute): string {
           category: route.category,
           distance_km: route.distanceKm,
           elevation_gain_m: route.elevationGainM,
-          estimated_steps: estimateRouteSteps(route.distanceKm),
         },
         geometry: {
           type: 'LineString',
