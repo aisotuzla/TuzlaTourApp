@@ -43,7 +43,7 @@ const PHASE_CONFIG = [
   },
   {
     id: 2,
-    targets: [ 'bagi', 'tvrtko_park', 'soni_trg'],
+    targets: ['tvrtko_park', 'palacinkara', 'salt_square'],
     title: {
       bs: 'Panonski Mornar i Slapovi',
       en: 'Pannonian Sailor & Waterfalls',
@@ -61,7 +61,7 @@ const PHASE_CONFIG = [
   },
   {
     id: 3,
-    targets: ['slana_banja', 'panonika', 'slapovi','atelje_ismet','bingo_city_centar'],
+    targets: ['panonika', 'slapovi', 'slana_banja', 'atelje_ismet'],
     title: {
       bs: 'Moderna Tuzla i Trg Slobode',
       en: 'Modern Tuzla & Freedom Square',

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Compass, Navigation, QrCode, Volume2, ChevronLeft, ChevronRight, CheckCircle2, Lock, MapPin } from 'lucide-react';
+import { Compass, Navigation, QrCode, Volume2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Language } from '../types';
 import {
   QUEST_TARGETS,
@@ -11,7 +11,6 @@ import {
   PHASE_META,
   POI_COLORS,
   isPoiRewardUnlocked,
-  QuestTarget,
 } from '../constants/questData';
 import { QUEST_POI_THUMBNAILS } from '../constants/questThumbnails';
 import { getDistance } from '../utils/geoUtils';
@@ -130,6 +129,29 @@ export const QuestCompassPanel: React.FC<QuestCompassPanelProps> = ({
   const targetTitle = target.name[lang] || target.name.bs || target.name.en;
   const targetThumb = QUEST_POI_THUMBNAILS[target.id] || target.Image;
   const targetColor = POI_COLORS[target.id] || phaseMeta.color;
+  const targetMarkers = useMemo(() => {
+    if (!userLocation) return [];
+
+    return currentPhasePois.flatMap((poiId, index) => {
+      const poi = QUEST_TARGETS.find((item) => item.id === poiId);
+      const coords = QUEST_TARGET_COORDS[poiId];
+      if (!poi || !coords) return [];
+
+      const bearing = calculateBearing(userLocation.lat, userLocation.lng, coords.lat, coords.lon);
+      const relativeAngle = ((bearing - (heading ?? 0)) * Math.PI) / 180;
+      const radius = 34 + index * 3;
+
+      return [{
+        id: poiId,
+        title: poi.name[lang] || poi.name.bs || poi.name.en,
+        color: POI_COLORS[poiId] || phaseMeta.color,
+        isActive: poiId === target.id,
+        isUnlocked: isPoiRewardUnlocked(poiId, unlockedRewards),
+        left: 50 + Math.sin(relativeAngle) * radius,
+        top: 50 - Math.cos(relativeAngle) * radius,
+      }];
+    });
+  }, [currentPhasePois, heading, lang, phaseMeta.color, target.id, unlockedRewards, userLocation]);
 
   const phaseUnlockedCount = currentPhasePois.filter(id => unlockedRewards.includes(id)).length;
 
@@ -277,14 +299,36 @@ export const QuestCompassPanel: React.FC<QuestCompassPanelProps> = ({
                       }`}
                   />
                 </div>
-
-                {/* Counter-Balance Skeletonized Tail */}
-                <div className="flex flex-col items-center opacity-70">
-                  <div className="w-1 h-2.5 bg-slate-500 rounded-full" />
-                  <div className="w-2.5 h-2.5 border border-slate-400/80 rounded-full mt-0.5" />
-                </div>
               </div>
             </div>
+
+            {/* Current phase POIs, positioned by their bearing from the user */}
+            {targetMarkers.map((marker, index) => (
+              <button
+                key={marker.id}
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectTarget(marker.id);
+                }}
+                aria-label={`${marker.title}${marker.isUnlocked ? ', unlocked' : ''}`}
+                title={marker.title}
+                className={`absolute z-10 w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border text-[7px] font-black leading-none shadow-md ${
+                  marker.isActive
+                    ? 'border-white text-white ring-1 ring-amber-300'
+                    : marker.isUnlocked
+                      ? 'border-emerald-300 text-emerald-950'
+                      : 'border-slate-200 text-slate-950'
+                }`}
+                style={{
+                  left: `${marker.left}%`,
+                  top: `${marker.top}%`,
+                  backgroundColor: marker.isUnlocked ? '#6ee7b7' : marker.color,
+                }}
+              >
+                {index + 1}
+              </button>
+            ))}
 
             {/* Digital Center Hub Core (Distance & Heading Readout) */}
             <div className="absolute z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-950/90 backdrop-blur-md border border-white/15 shadow-inner flex flex-col items-center justify-center text-center p-0.5">

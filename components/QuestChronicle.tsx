@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../src/i18n';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, MapPin, StickyNote, Lock, RotateCcw, Box, Plus, Ticket } from 'lucide-react';
+import { BookOpen, MapPin, StickyNote, Lock, Box, Plus, Ticket, Play } from 'lucide-react';
 import { Language } from '../types';
 import { saveMemory, getMemories } from '../utils/chronicleData';
 // Import your existing modals
@@ -42,7 +42,7 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
     }
   }, [lang, i18n]);
   // Track which heavy modal is currently open (ensures only ONE heavy component mounts at a time)
-  const [activeModal, setActiveModal] = useState<'scratch' | '3d' | 'cesma3d' | 'povelja3d' | 'sailor' | null>(null);
+  const [activeModal, setActiveModal] = useState<'scratch' | '3d' | 'mesaVideo' | 'cesma3d' | 'povelja3d' | 'sailor' | null>(null);
   const [memoryVersion, setMemoryVersion] = useState(0);
   const [addMemoryTarget, setAddMemoryTarget] = useState<{ targetId: string; locationName: string } | null>(null);
   const [memoryText, setMemoryText] = useState('');
@@ -59,8 +59,8 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
     const allMemories = getMemories();
     const phaseTargets: Record<number, string[]> = {
       1: ['trg_slobode', 'stara_cesma', 'kapija', 'mesa_selimovic'],
-      2: ['tvrtko_park', 'bagi', 'salt_square'],
-      3: ['panonika', 'slapovi', 'slana_banja', 'atelje_ismet', 'bingo_city_centar'],
+      2: ['tvrtko_park', 'palacinkara', 'salt_square'],
+      3: ['panonika', 'slapovi', 'slana_banja', 'atelje_ismet'],
     };
     return phases.map((phase) => {
       const targets = phaseTargets[phase.id] || [];
@@ -159,11 +159,12 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
                       <Lock className="w-3.5 h-3.5 text-amber-400 ml-1 shrink-0" />
                     </button>
                     <button
-                      onClick={() => setActiveModal('cesma3d')}
-                      className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-black uppercase tracking-wider transition-all active:scale-95"
+                      disabled
+                      className="relative flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-amber-500/10 border border-amber-400/20 text-amber-200/50 text-xs font-black uppercase tracking-wider cursor-not-allowed"
                     >
-                      <Box className="w-4 h-4 text-amber-400 shrink-0" />
+                      <Box className="w-4 h-4 text-amber-400/50 shrink-0" />
                       <span>Stara Česma 3D</span>
+                      <Lock className="w-3.5 h-3.5 text-amber-400 ml-1 shrink-0" />
                     </button>
                     <button
                       disabled
@@ -223,41 +224,56 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
 
                 {/* B. The Trophies (Lazy-Loaded Interactivity) */}
                 <div className="grid grid-cols-2 gap-3">
-                  {/* Scratch Card Thumbnail */}
-                  <button 
-                    onClick={() => setActiveModal('scratch')}
-                    className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform"
-                  >
-                    <img src={phase.rewardImage} alt="Revealed reward" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
-                      <RotateCcw className="w-4 h-4 text-amber-400 mb-1" />
-                      <span className="text-[10px] font-black uppercase text-white">{t('chronicle.reLive')}</span>
-                    </div>
-                  </button>
+                  {phase.id === 1 && (
+                    <button
+                      onClick={() => setActiveModal('mesaVideo')}
+                      className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-slate-300/40 bg-slate-900 active:scale-95 transition-transform col-span-2 sm:col-span-1"
+                    >
+                      <img src="/assets/Gallery/mesaselimovic.webp" alt="Meša Selimović video reward" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-3">
+                        <Play className="w-5 h-5 text-slate-200 mb-1" />
+                        <span className="text-[10px] font-black uppercase text-white">Meša Selimović Video</span>
+                      </div>
+                    </button>
+                  )}
 
-                  {/* 3D Model Thumbnail */}
-                  <button 
-                    onClick={() => setActiveModal('3d')}
-                    className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform"
-                  >
-                    <img src="/BanKulin.webp" alt="3D Model Preview" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
-                      <Box className="w-4 h-4 text-amber-400 mb-1" />
-                      <span className="text-[10px] font-black uppercase text-white">{t('chronicle.view3D')}</span>
-                    </div>
-                  </button>
+                  {phase.id === 2 && (
+                    <button
+                      onClick={() => setActiveModal('sailor')}
+                      className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-sky-400/40 bg-slate-900 active:scale-95 transition-transform col-span-2 sm:col-span-1"
+                    >
+                      <img src="/assets/DISCOUNT_PANNONIAN_SAILOR.webp" alt="Pannonian Sailor voucher" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-3">
+                        <Ticket className="w-5 h-5 text-sky-400 mb-1" />
+                        <span className="text-[10px] font-black uppercase text-white">Panonski mornar · Voucher</span>
+                      </div>
+                    </button>
+                  )}
 
-                  {/* Stara Česma 3D Model Thumbnail */}
-                  <button 
-                    onClick={() => setActiveModal('cesma3d')}
-                    className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform col-span-2 sm:col-span-1"
-                  >
-                    <img src="/assets/stara_cesma_front.webp" alt="Stara Česma 3D Model" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-3">
-                      <Box className="w-4 h-4 text-amber-400 mb-1" />
-                      <span className="text-[10px] font-black uppercase text-white">Stara Česma 3D</span>
-                    </div>
-                  </button>
+                  {phase.id === 3 && (
+                    <>
+                      <button
+                        onClick={() => setActiveModal('povelja3d')}
+                        className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform"
+                      >
+                        <img src="/assets/TuzlaBanKulinStone.webp" alt="Povelja Kulina Bana 3D" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-3">
+                          <Box className="w-5 h-5 text-amber-400 mb-1" />
+                          <span className="text-[10px] font-black uppercase text-white">Povelja Kulina Bana 3D</span>
+                        </div>
+                      </button>
+                      <button
+                        onClick={() => setActiveModal('cesma3d')}
+                        className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-900 active:scale-95 transition-transform"
+                      >
+                        <img src="/assets/stara_cesma_front.webp" alt="Stara Česma 3D" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" loading="lazy" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-3">
+                          <Box className="w-5 h-5 text-amber-400 mb-1" />
+                          <span className="text-[10px] font-black uppercase text-white">Stara Česma 3D</span>
+                        </div>
+                      </button>
+                    </>
+                  )}
                 </div>
 
                 {/* C. Memories / Sticky Notes */}
@@ -320,6 +336,31 @@ export const QuestChronicle: React.FC<QuestChronicleProps> = ({ lang, onClose, p
             onClose={() => setActiveModal(null)} 
             lang={lang} 
           />
+        )}
+        {activeModal === 'mesaVideo' && (
+          <div className="fixed inset-0 z-[9500] bg-slate-950/95 backdrop-blur-md flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-slate-900/80">
+              <div className="flex items-center gap-2">
+                <Play className="w-5 h-5 text-slate-200" />
+                <span className="text-sm font-black uppercase tracking-wider text-white">Meša Selimović</span>
+              </div>
+              <button
+                onClick={() => setActiveModal(null)}
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="flex-1 min-h-0 flex items-center justify-center p-3 bg-black">
+              <video
+                src="/assets/Gallery/QuestQRLocations/MesaSelimovic.mp4"
+                controls
+                autoPlay
+                playsInline
+                className="w-full max-w-5xl max-h-full rounded-xl"
+              />
+            </div>
+          </div>
         )}
         {activeModal === 'cesma3d' && (
           <div className="fixed inset-0 z-[9500] bg-slate-950/95 backdrop-blur-md flex flex-col">
