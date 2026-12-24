@@ -573,26 +573,29 @@ export const EventCalendarView: React.FC<CalendarViewProps> = ({ lang }) => {
       </div>
 
       {/* Main Grid Layout: Calendar Box vs Event List */}
-      <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.3fr_1fr] min-w-0">
         {/* Calendar Grid Box */}
-        <div className="overflow-hidden rounded-3xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+        <div className="min-w-0 w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-blue-100 bg-white p-2 sm:p-5 shadow-sm">
           {/* Day Headers */}
-          <div className="grid grid-cols-7 mb-2 gap-1 text-center">
+          <div className="grid grid-cols-7 mb-1 sm:mb-2 gap-1 sm:gap-2 text-center">
             {days.map((day, idx) => (
-              <div key={idx} className="py-2 text-xs font-black uppercase tracking-wider text-slate-400">
+              <div
+                key={idx}
+                className="min-w-0 py-1 sm:py-2 text-[10px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider text-slate-400"
+              >
                 {day}
               </div>
             ))}
           </div>
 
           {/* Day Boxes */}
-          <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {calendarDays.map((item, index) => {
               if (!item.isCurrentMonth || !item.dateStr) {
                 return (
                   <div
                     key={index}
-                    className="min-h-[70px] sm:min-h-[90px] rounded-2xl border border-transparent bg-slate-50/50 opacity-30"
+                    className="min-w-0 min-h-[46px] sm:min-h-[90px] rounded-xl sm:rounded-2xl border border-transparent bg-slate-50/50 opacity-30"
                   />
                 );
               }
@@ -602,19 +605,20 @@ export const EventCalendarView: React.FC<CalendarViewProps> = ({ lang }) => {
               const hasEvents = dayEvents.length > 0;
 
               return (
-                <div
+                <button
+                  type="button"
                   key={index}
                   onClick={() => setSelectedDateStr(item.dateStr)}
-                  className={`group relative flex min-h-[75px] sm:min-h-[95px] flex-col justify-between rounded-2xl border p-2 text-left transition-all cursor-pointer ${isSelected
+                  className={`group relative flex min-w-0 min-h-[46px] sm:min-h-[95px] flex-col items-center sm:items-stretch justify-between rounded-xl sm:rounded-2xl border p-1 sm:p-2 text-center sm:text-left transition-all cursor-pointer ${isSelected
                       ? 'border-blue-600 bg-blue-50/80 shadow-md ring-2 ring-blue-500/20'
                       : hasEvents
                         ? 'border-blue-200 bg-blue-50/30 hover:border-blue-300'
                         : 'border-slate-100 bg-white hover:border-slate-200 hover:bg-slate-50'
                     }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex w-full items-center justify-center sm:justify-between">
                     <span
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${isSelected
+                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] sm:text-xs font-black leading-none ${isSelected
                           ? 'bg-blue-600 text-white'
                           : hasEvents
                             ? 'bg-blue-600 text-white'
@@ -625,12 +629,34 @@ export const EventCalendarView: React.FC<CalendarViewProps> = ({ lang }) => {
                     </span>
 
                     {hasEvents && (
-                      <span className="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
+                      <span className="hidden sm:flex h-2 w-2 shrink-0 rounded-full bg-blue-500 animate-pulse" />
                     )}
                   </div>
 
-                  {/* Event pills inside box */}
-                  <div className="mt-1 flex flex-col gap-1 overflow-hidden">
+                  {/* Mobile: compact colored event dots so all 7 columns fit cleanly */}
+                  {hasEvents && (
+                    <div className="mt-1 flex sm:hidden flex-wrap items-center justify-center gap-0.5 max-w-full">
+                      {dayEvents.slice(0, 3).map((evt) => (
+                        <span
+                          key={evt.id}
+                          className={`h-1.5 w-1.5 rounded-full ${evt.category === 'Sport'
+                              ? 'bg-emerald-500'
+                              : evt.category === 'Music'
+                                ? 'bg-purple-500'
+                                : evt.category === 'Panonnica'
+                                  ? 'bg-cyan-500'
+                                  : 'bg-blue-500'
+                            }`}
+                        />
+                      ))}
+                      {dayEvents.length > 3 && (
+                        <span className="text-[8px] font-black leading-none text-blue-600">+</span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Desktop/tablet: event pills inside box */}
+                  <div className="mt-1 hidden sm:flex min-w-0 flex-col gap-1 overflow-hidden">
                     {dayEvents.slice(0, 2).map((evt) => (
                       <div
                         key={evt.id}
@@ -652,14 +678,14 @@ export const EventCalendarView: React.FC<CalendarViewProps> = ({ lang }) => {
                       </span>
                     )}
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
         </div>
 
         {/* Sidebar: Selected Day & Month Overview */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>

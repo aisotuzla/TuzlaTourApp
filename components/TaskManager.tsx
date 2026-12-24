@@ -569,7 +569,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
   );
 
   return (
-    <div className="w-full mx-auto max-w-5xl px-3 sm:px-6 py-4 sm:py-6 pb-28">
+    <div className="w-full mx-auto max-w-5xl px-1.5 sm:px-6 py-4 sm:py-6 pb-28">
       <section className="overflow-hidden rounded-2xl sm:rounded-3xl border border-blue-100 bg-white shadow-md">
         {/* Header Hero */}
         <div className="bg-[linear-gradient(135deg,_#0f172a_0%,_#1d4ed8_55%,_#38bdf8_100%)] px-4 py-5 sm:px-7 sm:py-7 text-white">
@@ -654,7 +654,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
             <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : view === 'calendar' ? (
-          <div className="p-4 sm:p-8">
+          <div className="p-2 sm:p-8">
             <EventCalendarView lang={lang} />
           </div>
         ) : view === 'threeDayPlan' ? (

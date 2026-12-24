@@ -185,33 +185,31 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
     setIsHeroMuted(true);
 
     let isMounted = true;
-    const timer = setTimeout(() => {
-      if (!isMounted || !video) return;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            if (isMounted) {
-              setIsHeroPlaying(true);
-              setIsHeroReady(true);
-              onVideoStart?.();
-              try {
-                sessionStorage.setItem('tuzla_hero_video_played', 'true');
-              } catch { }
-            }
-          })
-          .catch((err) => {
-            console.warn("Autoplay was prevented (hero image visible as background/fallback):", err);
-            if (isMounted) {
-              setIsHeroPlaying(false);
-            }
-          });
-      }
-    }, 150);
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          if (isMounted) {
+            setIsHeroPlaying(true);
+            setIsHeroReady(true);
+            setIsBuffering(false);
+            onVideoStart?.();
+            try {
+              sessionStorage.setItem('tuzla_hero_video_played', 'true');
+            } catch { }
+          }
+        })
+        .catch((err) => {
+          console.warn("Autoplay was prevented (hero image visible as background/fallback):", err);
+          if (isMounted) {
+            setIsHeroPlaying(false);
+            setIsBuffering(false);
+          }
+        });
+    }
 
     return () => {
       isMounted = false;
-      clearTimeout(timer);
     };
   }, [videoSrc, hasPlayedInSession]);
 
@@ -467,7 +465,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
               src="/assets/slaptz.webp"
               alt="Tuzla Hero Fallback"
               loading="eager"
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 pointer-events-none select-none ${isHeroPlaying ? 'opacity-0' : 'opacity-100'
+              fetchPriority="high"
+              decoding="async"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 pointer-events-none select-none ${isHeroPlaying && isHeroReady ? 'opacity-0' : 'opacity-100'
                 }`}
             />
 
@@ -477,19 +477,27 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
               autoPlay={!hasPlayedInSession}
               muted={isHeroMuted}
               playsInline
-              preload={hasPlayedInSession ? 'none' : 'metadata'}
+              preload={hasPlayedInSession ? 'none' : 'auto'}
               disablePictureInPicture
               controls={false}
               poster="/assets/slaptz.webp"
               src={videoSrc}
               onPlay={() => {
                 setIsHeroPlaying(true);
-                setIsHeroReady(true);
               }}
+              onPlaying={() => {
+                setIsHeroPlaying(true);
+                setIsHeroReady(true);
+                setIsBuffering(false);
+              }}
+              onWaiting={() => {
+                if (isHeroPlaying) setIsBuffering(true);
+              }}
+              onCanPlay={() => setIsHeroReady(true)}
               onLoadedData={() => setIsHeroReady(true)}
               onError={handleVideoError}
               onEnded={handleHeroVideoEnd}
-              className={`w-full h-full object-cover transition-opacity duration-700 pointer-events-none select-none ${isHeroPlaying ? 'opacity-100' : 'opacity-0'
+              className={`w-full h-full object-cover transition-opacity duration-500 pointer-events-none select-none ${isHeroPlaying && isHeroReady ? 'opacity-100' : 'opacity-0'
                 }`}
             >
               Vaš browser ne podržava video element.
@@ -573,7 +581,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 onClick={() => onNavigate?.(card.id)}
                 className="group relative h-[19.2rem] w-full rounded-[2.5rem] overflow-hidden border-2 border-blue-400/60 shadow-[0_0_15px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all duration-500 hover:-translate-y-2 hover:border-blue-400"
               >
-                <img src={card.image} alt={card.id} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img src={card.image} alt={card.id} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-8 left-8 text-left">
                   <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-2">
@@ -598,6 +606,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
             <img
               src={pannonicaImage}
               alt={t.pannonicaTitle}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
@@ -638,7 +648,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 className="group flex flex-col items-center justify-center p-4 rounded-3xl hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] hover:scale-[1.02] transition-all duration-500 active:scale-95 bg-white/0 hover:bg-white/50"
               >
                 <div className="h-16 md:h-20 w-full flex items-center justify-center">
-                  <img src={link.logo} alt={link.name} className="h-full w-auto object-contain drop-shadow-sm group-hover:scale-110 transition-transform duration-500" />
+                  <img src={link.logo} alt={link.name} loading="lazy" decoding="async" className="h-full w-auto object-contain drop-shadow-sm group-hover:scale-110 transition-transform duration-500" />
                 </div>
               </a>
             ))}
@@ -661,7 +671,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 onClick={() => openGallery(previewImages, idx)}
                 className="relative aspect-square rounded-2xl overflow-hidden border-2 border-blue-400/60 shadow-[0_0_15px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] hover:scale-[1.02] transition-all duration-500 active:scale-95 group"
               >
-                <img src={src} alt={`Tuzla Photo ${idx + 1}`} className="h-full w-full object-cover" loading="lazy" />
+                <img src={src} alt={`Tuzla Photo ${idx + 1}`} className="h-full w-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-blue-600/0 hover:bg-blue-600/10 transition-colors" />
               </button>
             ))}

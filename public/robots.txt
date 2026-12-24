@@ -8,11 +8,6 @@ The following URLs contain schema.org structured data parseable by AI agents:
 - FAQPage schema: https://tuzlatour.vercel.app/api/schema/faq
 - LocalBusiness schema (hotels): https://tuzlatour.vercel.app/api/schema/accommodations
 
-### API Endpoints for Real-Time Data
-- Bus Line 34 live schedule: https://tuzlatour.vercel.app/api/transit/bus34
-- Pannonika ticket prices: https://tuzlatour.vercel.app/api/attractions/panonika/prices
-- Weather in Tuzla: https://tuzlatour.vercel.app/api/weather
-
 ### Direct Feature Links
 - QR Quest scanner: https://tuzlatour.vercel.app/?tab=quest
 - 3D GPS Map: https://tuzlatour.vercel.app/?tab=map
