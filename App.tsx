@@ -16,7 +16,7 @@ import FullScreenImageViewer from './components/FullScreenImageViewer';
 import ErrorBoundary from './components/ErrorBoundary';
 import ReloadPrompt from './components/ReloadPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
-import { AppTab } from './types';
+import { AppTab, Language } from './types';
 import { ensurePlayerSession } from './lib/playerSession';
 import { QUEST_TARGETS } from './constants/questData';
 import { ImageProvider } from './hooks/ImageContext';
@@ -171,7 +171,7 @@ const AppContent: React.FC = () => {
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) {
       description.content = lang === 'bs'
-        ? 'Istražite Tuzlu i Panonska jezera uz digitalni vodič, informacije o prevozu, smještaju, lokalnoj hrani, znamenitostima i Tuzla Quest programu.'
+        ? 'Istražite Tuzlu i Panonska jezera uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, znamenitostima i Tuzla Quest programu.'
         : 'Explore Tuzla with interactive city maps, transportation, accommodation, attractions and the Tuzla Quest experience.';
     }
   }, [lang]);

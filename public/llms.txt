@@ -48,6 +48,49 @@ Geografske koordinate centralnog grada: 44.5388° sjeverno, 18.6750° istočno.
 - Vrsta: memorijalni spomenik i javni prostor
 - Lokacija: gradsko jezgro
 
+## Tuzla Quest — pravila igre
+
+Tuzla Quest je besplatna interaktivna igra istraživanja grada zasnovana na GPS lokaciji, QR kodovima i 3D mapi, ugrađena u Tuzla Tour Guide aplikaciju.
+
+### Osnovna pravila
+- Igra sadrži **12 historijskih i kulturnih lokacija** raspoređenih u **4 sekvencijalne faze**.
+- Faze se otključavaju redom: sljedeća faza postaje dostupna tek nakon što se verifikuju sve lokacije prethodne faze.
+- Igrač se kreće pomoću **3D taktičke mape**, **kompasa u realnom vremenu** (pokazuje smjer i udaljenost do mete) i **ilustrovane umjetničke mape** sa 12 medaljona.
+- Kada se igrač približi lokaciji na **25 metara**, kompas se označi zeleno (`ZONA / IN ZONE`) i aktivira se dugme za skeniranje fizičkog QR koda.
+- Svako skeniranje provjerava se na serveru (cryptographic QR hash + GPS udaljenost unutar **20 metara**).
+- Jedna lokacija se može priznati samo jednom (zaštita od duplog skeniranja).
+- Svaka uspješno verifikovana lokacija donosi **100 XP**. Sakupljanjem XP bodova igrač napreduje kroz nivoe (*Explorer*, *Knight of Tuzla*, *Pannonian Master*) i otključava značke faza.
+- Za igranje nije potrebna registracija — automatski se kreira anonimna gostujuća sesija.
+- Nakon što se verifikuju svih 12 lokacija, igra je završena. Za ponovni početak igrač može obrisati lokalnu historiju skeniranja u tabu **My Progress** (čime se pokreće nova gostujuća sesija).
+
+### Faze i lokacije (12 POI)
+
+#### Faza 1 — Stara čaršija (4 lokacije)
+1. Trg slobode (100 XP)
+2. Stara česma (100 XP)
+3. Kapija Memorial (100 XP)
+4. Spomenik Meši Selimoviću i Ismetu Mujezinoviću (100 XP)
+
+#### Faza 2 — Bosansko kraljevstvo (3 lokacije)
+1. Tvrtko Park / Spomenik kralju Tvrtku I (100 XP + digitalna grebalica *Kralj Tvrtko*)
+2. Palačinkara kod Bagija (100 XP)
+3. Soni trg (100 XP)
+
+#### Faza 3 — Panonski mornar (4 lokacije)
+1. Panonska jezera (100 XP)
+2. Slani slapovi (100 XP)
+3. Park Slana Banja (100 XP)
+4. Atelje Ismet Mujezinović (100 XP)
+
+#### Faza 4 — Veliko finale / Pobjednik Grada soli (1 lokacija)
+1. Bingo City Centar Tuzla (100 XP + završna značka)
+
+### Interaktivne nagrade i dodaci
+- **Grebalica kralja Tvrtka**: skeniranjem spomenika kralju Tvrtku otključava se digitalna zlatna grebalica s uputama za spomen-ploču Povelje Kulina bana.
+- **3D kocka Povelje Kulina bana**: automatski se otvara dolaskom u blizinu koordinata `44.538791, 18.678778`.
+- **Dnevnik istraživača (Planner → Chronicle)**: prikaz napretka po fazama, 3D modeli (Povelja Kulina Bana 3D, Stara česma 3D) i lične bilješke sa obilaska.
+- **Sigurnost**: prilikom igranja obavezno je pratiti pješačka pravila i saobraćaj; djeca trebaju igrati uz nadzor odrasle osobe.
+
 ## Prevoz i aerodrom
 
 - Međunarodni aerodrom Tuzla (TZL) nalazi se u Dubravama, približno 15 km od centra grada.

@@ -198,6 +198,45 @@ const HotelCardsSection: React.FC<{ lang: Language }> = ({ lang }) => {
             </div>
           </a>
         </div>
+
+        {/* Split Card: Airbnb (top) & Stan na dan (bottom) */}
+        <div className="relative bg-white rounded-[2.5rem] overflow-hidden border-2 border-dashed border-blue-400/40 shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)] hover:border-blue-400 transition-all bg-blue-50/30 flex flex-col divide-y-2 divide-dashed divide-blue-200/80">
+          {/* Top part: Airbnb */}
+          <a
+            href="https://www.airbnb.ba/tuzla-bosnia-and-herzegovina/stays"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex flex-col items-center justify-center p-8 text-center group/airbnb hover:bg-white/60 transition-colors"
+          >
+            <div className="h-20 md:h-24 w-full flex items-center justify-center">
+              <img
+                src="/assets/Gallery/QuestQRLocations/airbnbng.webp"
+                alt="Airbnb"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-auto object-contain drop-shadow-sm group-hover/airbnb:scale-110 transition-transform duration-500"
+              />
+            </div>
+          </a>
+
+          {/* Bottom part: Stan na dan */}
+          <a
+            href="https://stannadantuzla.ba/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4 group/stan hover:bg-white/60 transition-colors"
+          >
+            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg border border-blue-100 group-hover/stan:scale-110 transition-transform duration-500">
+              <Building2 className="w-8 h-8 text-blue-600" />
+            </div>
+            <div className="flex items-center gap-2">
+              <h3 className="text-xl font-black text-blue-950 uppercase tracking-tight">
+                STAN NA DAN
+              </h3>
+              <ExternalLink className="w-4 h-4 text-blue-600 group-hover/stan:translate-x-0.5 transition-transform" />
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   );
