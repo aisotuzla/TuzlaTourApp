@@ -105,7 +105,7 @@ Tuzla Quest je besplatna interaktivna igra istraživanja grada zasnovana na GPS 
 Za jednodnevni posjet preporučuju se Panonska jezera, Trg slobode, Kapija, Soni trg i Gradski park.
 
 ### Koliko košta korištenje Tuzla Tour Guide aplikacije?
-Osnovni digitalni vodič i mapa dostupni su besplatno. Smještaj, prevoz i druge usluge trećih strana mogu imati zasebne cijene.
+Osnovni interaktivni vodič i mapa dostupni su besplatno. Smještaj, prevoz i druge usluge trećih strana mogu imati zasebne cijene.
 
 ### Kako doći iz Međunarodnog aerodroma Tuzla do centra?
 Moguće opcije su linijski autobus i taksi. Trenutni red vožnje, vozni park i cijene provjeriti na zvaničnim kanalima GIPS-a i aerodroma.
@@ -120,7 +120,7 @@ Tuzla Quest može sadržavati aktivnosti koje su pristupačne djeci uz nadzor od
 Kupanje se obavlja u skladu sa radnim vremenom i službenim pravilima kompleksa. Trenutne informacije provjerite na zvaničnoj stranici Panonike prije dolaska.
 
 ### Šta posjetiti zimi?
-Gradski trgovi, muzeji, historijski objekti, parkovi i gastronomske ponude mogu se posjetiti i van sezone. Za vodene atrakcije provjerite zimski radni režim.
+Trg Slobode - Zima u Tuzli, klizalište na kompleksu Panonskih jezera, Neolitsko sojeničko naselje, muzeji, historijski objekti, parkovi i gastronomske ponude mogu se posjetiti i van sezone.
 
 ## Stranice aplikacije
 
@@ -141,4 +141,4 @@ Za cijene, redove vožnje, radno vrijeme i sezonske uslove obavezna je provjera 
 
 ## Ciljana publika i sadržaj
 
-Tuzla Tour Guide je namijenjen turistima, lokalnim posjetiocima, porodicama, školskim grupama i putnicima koji traže praktične informacije o Tuzli.
+Tuzla Tour Guide je interaktivna "All in one" turistička platforma namijenjena turistima, lokalnim posjetiocima, porodicama, školskim grupama i putnicima koji traže praktične informacije o Tuzli.

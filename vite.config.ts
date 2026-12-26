@@ -87,7 +87,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         manifest: {
           name: 'Tuzla Tour Guide',
           short_name: 'Tuzla vodič',
-          description: 'Bosanski digitalni vodič kroz Tuzlu sa interaktivnom mapom, potragom i lokalnom historijom.',
+          description: 'Bosanski interaktivni vodič kroz Tuzlu sa interaktivnom mapom, potragom i lokalnom historijom.',
           lang: 'bs',
           theme_color: '#1e40af',
           background_color: '#000000',

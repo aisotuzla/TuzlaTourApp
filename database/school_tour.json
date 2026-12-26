@@ -1,0 +1,385 @@
+{
+  "tour_id": "tuzla_school_edu_2026",
+  "title": "Tuzla kroz vijekove: Od neolita do grada soli",
+  "target_audience": "school_groups",
+  "age_range": "7-18",
+  "recommended_group_size": "15-30 učenika po vodiču",
+  "duration_minutes": 180,
+  "distance_km": 2.4,
+  "difficulty": "easy_flat",
+  "transport_mode": "walking",
+  "start_point": "Slana Banja / Panonska jezera",
+  "end_point": "Gradski park Tuzla",
+  "stops": [
+    {
+      "order": 1,
+      "id": "panonska_jezera_sojenicko",
+      "name": "Arheološki park neolitsko-sojeničko naselje i Geološka postavka (Panonika)",
+      "category": "history_science",
+      "coordinates": {
+        "lat": 44.5396,
+        "lng": 18.6789
+      },
+      "duration_minutes": 40,
+      "description": "Rekonstrukcija neolitskog naselja na sojenicama iz vremena kada su prvi stanovnici Tuzle koristili slanu vodu, uz geološku postavku o Panonskom moru.",
+      "educational_highlights": [
+        "Život ljudi u mlađem kamenom dobu (neolitu)",
+        "Nastanak naslaga soli povlačenjem Panonskog mora",
+        "Kratak uvod u rad slanih jezera kao jedinstvenog fenomena u Evropi"
+      ],
+      "group_logistics": "Dovoljan prostor za okupljanje grupe i bezbjedno fotografisanje. Dostupni javni toaleti unutar kompleksa.",
+      "ai_prompt_hint": "Objasni učenicima kako su ljudi u neolitu kuhali slanu vodu u keramičkim posudama da bi dobili so."
+    },
+    {
+      "order": 2,
+      "id": "slana_banja_memorijalni",
+      "name": "Šetalište Slana Banja i Memorijalni kompleks",
+      "category": "nature_history",
+      "coordinates": {
+        "lat": 44.5408,
+        "lng": 18.6815
+      },
+      "duration_minutes": 25,
+      "description": "Glavno gradsko šetalište i park-šuma s historijskim spomenicima i vidikovcem na grad.",
+      "educational_highlights": [
+        "Značaj gradskih parkova za zdravlje i ekologiju",
+        "Kultura sjećanja i historija antifašizma"
+      ],
+      "group_logistics": "Široka pješačka staza bez automobila, idealno za kraću pauzu za užinu i vodu.",
+      "ai_prompt_hint": "Navedi tri zanimljive činjenice o historiji Slane Banje kao lječilišta."
+    },
+    {
+      "order": 3,
+      "id": "soni_trg",
+      "name": "Soni trg i Muzej soli",
+      "category": "history_culture",
+      "coordinates": {
+        "lat": 44.5387,
+        "lng": 18.6754
+      },
+      "duration_minutes": 25,
+      "description": "Historijsko jezgro grada gdje je pronađena prva so. Na trgu se nalazi fontana u obliku drevne neolitske posude i replika bunara slane vode.",
+      "educational_highlights": [
+        "Porijeklo imena Tuzla (turski 'tuz' = so)",
+        "Tehnologija eksploatacije slane vode kroz osmanski i austrougarski period"
+      ],
+      "group_logistics": "Otvoren trg, pregledan za nastavnike, neposredno uz pješačku zonu.",
+      "ai_prompt_hint": "Pokaži kako se na osnovu simbola na Sonome trgu može prepoznati tradicija proizvodnje soli."
+    },
+    {
+      "order": 4,
+      "id": "trg_slobode",
+      "name": "Trg Slobode i Čaršijska česma",
+      "category": "culture_architecture",
+      "coordinates": {
+        "lat": 44.5381,
+        "lng": 18.6742
+      },
+      "duration_minutes": 20,
+      "description": "Najveći trg u Bosni i Hercegovini s prepoznatljivom fontanom ukrašenom motivima stećaka i zgradom Barok.",
+      "educational_highlights": [
+        "Elementi srednjovjekovnih stećaka na modernoj fontani",
+        "Arhitektura austrougarskog perioda (zgrada Barok)"
+      ],
+      "group_logistics": "Odlično mjesto za grupno fotografisanje. Preporuka nastavnicima: dogovoriti tačku ponovnog okupljanja kod fontane.",
+      "ai_prompt_hint": "Koje značenje imaju motivi stećaka uklesani na fontani na Trgu Slobode?"
+    },
+    {
+      "order": 5,
+      "id": "statue_mesa_ismet",
+      "name": "Spomenici Meši Selimoviću i Ismetu Mujezinoviću",
+      "category": "literature_art",
+      "coordinates": {
+        "lat": 44.5378,
+        "lng": 18.6761
+      },
+      "duration_minutes": 15,
+      "description": "Bronzane statue najpoznatijeg tuzlanskog pisca i slikara na ulazu u centralnu pješačku zonu.",
+      "educational_highlights": [
+        "Meša Selimović – život i djelo ('Derviš i smrt', 'Tvrđava')",
+        "Ismet Mujezinović – doprinos likovnoj umjetnosti"
+      ],
+      "group_logistics": "Smješteno na pješačkom korzu; skloniti grupu u stranu da ne ometa prolaznike.",
+      "ai_prompt_hint": "Ispričaj kratku priču o prijateljstvu Meše Selimovića i Ismeta Mujezinovića prilagođenu učenicima."
+    },
+    {
+      "order": 6,
+      "id": "turalibegova_dzamija",
+      "name": "Turali-begova džamija (Poljska džamija)",
+      "category": "heritage_architecture",
+      "coordinates": {
+        "lat": 44.5364,
+        "lng": 18.6778
+      },
+      "duration_minutes": 15,
+      "description": "Jedna od najstarijih i arhitektonski najznačajnijih džamija u Tuzli iz 16. vijeka, nacionalni spomenik BiH.",
+      "educational_highlights": [
+        "Osmanska sakralna arhitektura",
+        "Uloga vakufa (Turali-beg) u razvoju grada Tuzle"
+      ],
+      "group_logistics": "Ukoliko grupa ulazi u dvorište ili unutrašnjost, najaviti se ranije i poštovati kodeks oblačenja.",
+      "ai_prompt_hint": "Objasni pojam vakufa na primjeru Turali-bega i njegovog doprinosa Tuzli."
+    },
+    {
+      "order": 7,
+      "id": "gradski_park_tuzla",
+      "name": "Gradski park Tuzla i spomenik kralju Tvrtku I Kotromaniću",
+      "category": "history_recreation",
+      "coordinates": {
+        "lat": 44.5369,
+        "lng": 18.6725
+      },
+      "duration_minutes": 40,
+      "description": "Završna tačka ture u zelenoj oazi grada, idealna za kviz znanja, pauzu i igru za mlađe uzraste.",
+      "educational_highlights": [
+        "Srednjovjekovna Bosna i vladavina kralja Tvrtka I Kotromanića",
+        "Završni interaktivni kviz o naučenom tokom ture"
+      ],
+      "group_logistics": "Dosta klupa, hladovine i prostora za igru i završno okupljanje prije polaska autobusa.",
+      "ai_prompt_hint": "Generiši 3 zabavna kviz pitanja za učenike na osnovu svih 7 lokacija koje su posjetili."
+    },
+    {
+     "quiz_id": "tuzla_school_edu_2027_quiz",
+     "tour_id": "tuzla_school_edu_2027",
+     "title": "Kviz znanja: Tuzla kroz vijekove",
+  "target_audience": "school_groups",
+  "age_range": "7-18",
+  "total_questions": 14,
+  "questions_per_stop": 2,
+  "scoring": {
+    "default_points": 10,
+    "streak_bonus_enabled": true
+  },
+  "stops_quiz": [
+    {
+      "stop_order": 1,
+      "stop_id": "panonska_jezera_sojenicko",
+      "stop_name": "Arheološki park neolitsko-sojeničko naselje i Geološka postavka (Panonika)",
+      "questions": [
+        {
+          "id": "q_panonika_1",
+          "age_suitability": "7-18",
+          "points": 10,
+          "question": "Zašto su ljudi u neolitu gradili sojenice i naseljavali područje današnje Tuzle?",
+          "options": [
+            { "id": "a", "text": "Zbog blizine izvora slane vode i lakše odbrane od poplava i divljih životinja" },
+            { "id": "b", "text": "Zbog vađenja zlata iz riječnog pijeska" },
+            { "id": "c", "text": "Jer je u to vrijeme cijeli grad bio pod ledom" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Poveži neolitski život uz vodu sa sigurnošću naselja i važnošću soli za čuvanje hrane."
+        },
+        {
+          "id": "q_panonika_2",
+          "age_suitability": "10-18",
+          "points": 10,
+          "question": "Koji geološki događaj je na širem prostoru ostavio dubok trag u nastanku slanih naslaga?",
+          "options": [
+            { "id": "a", "text": "Erupcija vulkana u centru grada" },
+            { "id": "b", "text": "Postojanje i povlačenje drevnog Panonskog mora" },
+            { "id": "c", "text": "Udar meteorita u gradski park" }
+          ],
+          "correct_option_id": "b",
+          "ai_explanation_hint": "Objasni kratko kako isparavanje i geološke promjene drevnih mora stvaraju slane naslage."
+        }
+      ]
+    },
+    {
+      "stop_order": 2,
+      "stop_id": "slana_banja_memorijalni",
+      "stop_name": "Šetalište Slana Banja i Memorijalni kompleks",
+      "questions": [
+        {
+          "id": "q_slana_banja_1",
+          "age_suitability": "7-18",
+          "points": 10,
+          "question": "Koja je jedna od najvažnijih ekoloških uloga park-šume Slana Banja za Tuzlu?",
+          "options": [
+            { "id": "a", "text": "Smanjuje gradsku buku, pruža hladovinu i poboljšava kvalitet zraka" },
+            { "id": "b", "text": "Služi isključivo za industrijsku sječu drva" },
+            { "id": "c", "text": "Potpuno zamjenjuje gradsku kanalizaciju" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Naglasi ulogu zelenih površina u regulaciji temperature i zdravlju učenika u gradu."
+        },
+        {
+          "id": "q_slana_banja_2",
+          "age_suitability": "11-18",
+          "points": 10,
+          "question": "Šta predstavlja memorijalni kompleks na Slanoj Banji u okviru građanskog odgoja?",
+          "options": [
+            { "id": "a", "text": "Samo sportski teren za turnire" },
+            { "id": "b", "text": "Prostor kulture sjećanja i poštovanja prema stradalima" },
+            { "id": "c", "text": "Podzemnu stanicu metroa" }
+          ],
+          "correct_option_id": "b",
+          "ai_explanation_hint": "Objasni s poštovanjem zašto školske grupe posjećuju memorijalne komplekse."
+        }
+      ]
+    },
+    {
+      "stop_order": 3,
+      "stop_id": "soni_trg",
+      "stop_name": "Soni trg i Muzej soli",
+      "questions": [
+        {
+          "id": "q_soni_trg_1",
+          "age_suitability": "7-18",
+          "points": 10,
+          "question": "Od koje riječi potiče ime grada Tuzle?",
+          "options": [
+            { "id": "a", "text": "Od turske riječi 'tuz', što znači so" },
+            { "id": "b", "text": "Od latinske riječi za kamen" },
+            { "id": "c", "text": "Od naziva za planinski vrh" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Podsjeti učenike da je so kroz historiju bila toliko vrijedna da je oblikovala identitet grada."
+        },
+        {
+          "id": "q_soni_trg_2",
+          "age_suitability": "10-18",
+          "points": 10,
+          "question": "Šta simboliziraju replika bunara i fontana u obliku posude na Sonom trgu?",
+          "options": [
+            { "id": "a", "text": "Proizvodnju stakla u srednjem vijeku" },
+            { "id": "b", "text": "Vijekovnu tradiciju crpljenja i prerade slane vode" },
+            { "id": "c", "text": "Izgradnju prve željezničke pruge" }
+          ],
+          "correct_option_id": "b",
+          "ai_explanation_hint": "Poveži vizuelne elemente trga sa svakodnevnim radom rudara i solara."
+        }
+      ]
+    },
+    {
+      "stop_order": 4,
+      "stop_id": "trg_slobode",
+      "stop_name": "Trg Slobode i Čaršijska česma",
+      "questions": [
+        {
+          "id": "q_trg_slobode_1",
+          "age_suitability": "7-18",
+          "points": 10,
+          "question": "Koji srednjovjekovni motivi su inspirisali ukrase na fontani na Trgu Slobode?",
+          "options": [
+            { "id": "a", "text": "Motivi stećaka" },
+            { "id": "b", "text": "Egipatski hijeroglifi" },
+            { "id": "c", "text": "Antički mozaici Rima" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Navedi da stećci pripadaju srednjovjekovnoj baštini ovog prostora i nose bogatu simboliku."
+        },
+        {
+          "id": "q_trg_slobode_2",
+          "age_suitability": "11-18",
+          "points": 10,
+          "question": "Kojem historijskom periodu pripada prepoznatljiva zgrada Barok uz trg?",
+          "options": [
+            { "id": "a", "text": "Austrougarskom periodu" },
+            { "id": "b", "text": "Prahistorijskom dobu" },
+            { "id": "c", "text": "Modernoj svemirskoj eri" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Istakni kako se slojevi različitih epoha u arhitekturi vide u jednoj šetnji centrom grada."
+        }
+      ]
+    },
+    {
+      "stop_order": 5,
+      "stop_id": "statue_mesa_ismet",
+      "stop_name": "Spomenici Meši Selimoviću i Ismetu Mujezinoviću",
+      "questions": [
+        {
+          "id": "q_mesa_ismet_1",
+          "age_suitability": "7-18",
+          "points": 10,
+          "question": "Čime se bavio Ismet Mujezinović, čija bronzana statua stoji na korzu?",
+          "options": [
+            { "id": "a", "text": "Slikarstvom i likovnom umjetnošću" },
+            { "id": "b", "text": "Astronomijom i navigacijom" },
+            { "id": "c", "text": "Brodogradnjom" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Poveži Ismeta Mujezinovića sa slikarstvom, a Mešu Selimovića s književnošću."
+        },
+        {
+          "id": "q_mesa_ismet_2",
+          "age_suitability": "11-18",
+          "points": 10,
+          "question": "Koji od navedenih romana je napisao Meša Selimović?",
+          "options": [
+            { "id": "a", "text": "Derviš i smrt" },
+            { "id": "b", "text": "Mali princ" },
+            { "id": "c", "text": "Robinson Crusoe" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Spomeni i roman 'Tvrđava' kao još jedno važno djelo ovog autora."
+        }
+      ]
+    },
+    {
+      "stop_order": 6,
+      "stop_id": "turalibegova_dzamija",
+      "stop_name": "Turali-begova džamija (Poljska džamija)",
+      "questions": [
+        {
+          "id": "q_turalibeg_1",
+          "age_suitability": "10-18",
+          "points": 10,
+          "question": "U kojem vijeku je izgrađena Turali-begova džamija?",
+          "options": [
+            { "id": "a", "text": "U 16. vijeku" },
+            { "id": "b", "text": "U 19. vijeku" },
+            { "id": "c", "text": "U 21. vijeku" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Smjesti džamiju u rani osmanski period razvoja Tuzle i njen status nacionalnog spomenika."
+        },
+        {
+          "id": "q_turalibeg_2",
+          "age_suitability": "10-18",
+          "points": 10,
+          "question": "Šta je u historijskom kontekstu označavao vakuf, poput zadužbine Turali-bega?",
+          "options": [
+            { "id": "a", "text": "Zadužbinu za opštekorisne, vjerske, obrazovne ili humanitarne svrhe" },
+            { "id": "b", "text": "Vojnu tvrđavu na granici" },
+            { "id": "c", "text": "Porez na uvoz soli" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Objasni učenicima kako su zadužbine finansirale škole, česme i javne objekte."
+        }
+      ]
+    },
+    {
+      "stop_order": 7,
+      "stop_id": "gradski_park_tuzla",
+      "stop_name": "Gradski park Tuzla i spomenik kralju Tvrtku I Kotromaniću",
+      "questions": [
+        {
+          "id": "q_park_1",
+          "age_suitability": "9-18",
+          "points": 10,
+          "question": "Kojem historijskom periodu pripada vladavina kralja Tvrtka I Kotromanića?",
+          "options": [
+            { "id": "a", "text": "Srednjovjekovnoj Bosni" },
+            { "id": "b", "text": "Antičkoj Grčkoj" },
+            { "id": "c", "text": "Industrijskoj revoluciji 20. vijeka" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Poveži završnu tačku ture sa srednjovjekovnim nasljeđem i zaokruži priču o gradu."
+        },
+        {
+          "id": "q_park_2",
+          "age_suitability": "7-18",
+          "points": 10,
+          "question": "Zašto je Gradski park dobar izbor za završetak školske ture?",
+          "options": [
+            { "id": "a", "text": "Ima hladovinu, klupe i siguran prostor za okupljanje i kviz prije polaska" },
+            { "id": "b", "text": "Nalazi se usred autoputa" },
+            { "id": "c", "text": "Nema nikakav pristup pješacima" }
+          ],
+          "correct_option_id": "a",
+          "ai_explanation_hint": "Naglasi logističku sigurnost i miran završetak nastavnog dana na otvorenom."
+        }
+      ]
+    }
+  

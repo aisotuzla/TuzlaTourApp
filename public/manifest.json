@@ -1,7 +1,7 @@
 {
   "name": "Tuzla Tour Guide",
   "short_name": "Tuzla vodič",
-  "description": "Bosanski digitalni vodič kroz Tuzlu sa GPS mapom, QR potragom, audio vodičem i informacijama o gradu.",
+  "description": "Bosanski interaktivni vodič kroz Tuzlu sa GPS mapom, QR potragom, audio vodičem i informacijama o gradu.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

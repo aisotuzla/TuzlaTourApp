@@ -148,7 +148,7 @@ const copy = {
     faqTitle: 'Frequently Asked Questions (FAQ)',
     partnersTitle: 'Partner Agencies & Projects',
     gradskiParking: 'Gradski Parking Tuzla',
-    nftZmajevi: 'NFT Zmajevi',
+    dental_tourism: 'Dental Tourism',
     aisoTuzla: 'AISO TUZLA',
   },
   bs: {
@@ -194,7 +194,7 @@ const copy = {
     faqTitle: 'Često postavljana pitanja (FAQ)',
     partnersTitle: 'Partnerske agencije i projekti',
     gradskiParking: 'Gradski Parking Tuzla',
-    nftZmajevi: 'NFT Zmajevi',
+    dental_tourism: 'Dentalni Turizam',
     aisoTuzla: 'AISO TUZLA',
   },
   de: {
@@ -248,7 +248,7 @@ const copy = {
     faqTitle: 'Häufig gestellte Fragen (FAQ)',
     partnersTitle: 'Partneragenturen & Projekte',
     gradskiParking: 'Gradski Parking Tuzla',
-    nftZmajevi: 'NFT Zmajevi',
+    dental_tourism: 'Zahntourismus',
     aisoTuzla: 'AISO TUZLA',
   },
   tr: {
@@ -302,7 +302,7 @@ const copy = {
     faqTitle: 'Sıkça Sorulan Sorular (SSS)',
     partnersTitle: 'Ortak Kuruluşlar ve Projeler',
     gradskiParking: 'Gradski Parking Tuzla',
-    nftZmajevi: 'NFT Zmajevi',
+    dental_tourism: 'Diş Turizmi',
     aisoTuzla: 'AISO TUZLA',
   },
 };
@@ -944,7 +944,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 phaseNumber: 3 as const,
                 title: lang === 'bs' ? 'Panonski mornar' : 'Pannonian Sailor',
                 desc: lang === 'bs' ? 'Panonika, Slapovi, Slana Banja, Atelje' : 'Panonika, Waterfalls, Banja, Atelier',
-                rewardHint: lang === 'bs' ? '🎫 Digitalni vaučer' : '🎫 Digital Voucher',
+                rewardHint: lang === 'bs' ? '🎫 interaktivni vaučer' : '🎫 Digital Voucher',
                 icon: '⛵',
                 accentColor: 'border-sky-300 bg-sky-50/70 hover:border-sky-400',
                 badgeBg: 'bg-sky-500 text-white',
@@ -1189,7 +1189,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 {t.partnersTitle}
               </h2>
               <p className="text-[11px] text-slate-500">
-                {lang === 'bs' ? 'Službeni partneri i digitalni servisi' : 'Official partner agencies & digital services'}
+                {lang === 'bs' ? 'Službeni partneri i interaktivni servisi' : 'Official partner agencies & digital services'}
               </p>
             </div>
           </div>
@@ -1209,16 +1209,20 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               <ExternalLink size={14} className="opacity-70 group-hover:opacity-100" />
             </a>
 
-            {/* NFT Zmajevi */}
+            {/* Dental Tourism */}
             <a
-              href="https://zmajevi.vercel.app"
+              href="https://dentist-tuzla.onhercules.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between p-3.5 rounded-xl border-2 border-purple-500 bg-white text-purple-700 font-black shadow-xs hover:bg-purple-50 active:scale-95 transition-all group"
             >
               <div className="flex items-center gap-2.5">
-                <span className="text-base">🐉</span>
-                <span className="text-xs uppercase tracking-wider">{t.nftZmajevi}</span>
+                <img
+                  src="/assets/icons/z512icon.png"
+                  alt={t.dental_tourism}
+                  className="w-6 h-6 object-contain shrink-0"
+                />
+                <span className="text-xs uppercase tracking-wider">{t.dental_tourism}</span>
               </div>
               <ExternalLink size={14} className="opacity-70 group-hover:opacity-100" />
             </a>

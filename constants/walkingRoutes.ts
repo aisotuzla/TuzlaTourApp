@@ -18,6 +18,73 @@ export interface WalkingRoute {
 
 export const WALKING_ROUTES: WalkingRoute[] = [
   {
+    id: 'city-school-edu-2026',
+    category: 'city',
+    name: {
+      en: 'School Tour — Tuzla Through the Ages',
+      bs: 'Školska tura — Tuzla kroz vijekove: Od neolita do grada soli',
+      de: 'Schultour — Tuzla im Wandel der Zeiten',
+      tr: 'Okul Turu — Yüzyıllar Boyunca Tuzla',
+    },
+    description: {
+      en: 'Educational walking tour for school groups (ages 7–18, 15–30 students) covering 7 stops from Pannonian Lakes and Slana Banja to City Park.',
+      bs: 'Edukativna pješačka tura za školske grupe (uzrast 7–18, 15–30 učenika) kroz 7 lokacija: od Panonike i Slane Banje do Gradskog parka.',
+      de: 'Bildungsrundgang für Schulgruppen (7–18 Jahre, 15–30 Schüler) über 7 Stationen von den Pannonischen Seen bis zum Stadtpark.',
+      tr: 'Okul grupları (7–18 yaş, 15–30 öğrenci) için Panonya Gölleri ve Slana Banja’dan Şehir Parkı’na 7 duraklı eğitici yürüyüş turu.',
+    },
+    distanceKm: 2.4,
+    elevationGainM: 25,
+    durationMin: 180,
+    difficulty: 'easy',
+    highlights: {
+      en: [
+        'Panonika Neolithic Park',
+        'Slana Banja',
+        'Salt Square',
+        'Freedom Square',
+        'Meša & Ismet Statues',
+        'Turali-beg Mosque',
+        'City Park (King Tvrtko)',
+      ],
+      bs: [
+        'Arheološki park Panonika',
+        'Slana Banja',
+        'Soni trg',
+        'Trg Slobode',
+        'Meša i Ismet',
+        'Turali-begova džamija',
+        'Gradski park (Kralj Tvrtko)',
+      ],
+      de: [
+        'Neolithischer Park Panonika',
+        'Slana Banja',
+        'Salzplatz',
+        'Freiheitsplatz',
+        'Meša & Ismet Statuen',
+        'Turali-beg-Moschee',
+        'Stadtpark (König Tvrtko)',
+      ],
+      tr: [
+        'Panonika Neolitik Parkı',
+        'Slana Banja',
+        'Tuz Meydanı',
+        'Özgürlük Meydanı',
+        'Meša ve Ismet Heykelleri',
+        'Turali-beg Camii',
+        'Şehir Parkı (Kral Tvrtko)',
+      ],
+    },
+    coordinates: [
+      [18.6789, 44.5396], // 1. Arheološki park neolitsko-sojeničko naselje (Panonika)
+      [18.6815, 44.5408], // 2. Šetalište Slana Banja i Memorijalni kompleks
+      [18.6754, 44.5387], // 3. Soni trg i Muzej soli
+      [18.6742, 44.5381], // 4. Trg Slobode i Čaršijska česma
+      [18.6761, 44.5378], // 5. Spomenici Meši Selimoviću i Ismetu Mujezinoviću
+      [18.6778, 44.5364], // 6. Turali-begova džamija
+      [18.6725, 44.5369], // 7. Gradski park Tuzla i spomenik kralju Tvrtku I
+    ],
+  },
+  {
     id: 'city-gradska-korzo',
     category: 'city',
     name: {

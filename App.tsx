@@ -161,9 +161,9 @@ const AppContent: React.FC = () => {
     document.documentElement.setAttribute('xml:lang', lang);
 
     const titles: Record<Language, string> = {
-      bs: 'Tuzla Tour Guide - digitalni vodič kroz Tuzlu',
-      en: 'Tuzla Tour Guide - Digital Guide to Tuzla',
-      de: 'Tuzla Tour Guide - Digitaler Stadtführer für Tuzla',
+      bs: 'Tuzla Tour Guide - interaktivni vodič kroz Tuzlu',
+      en: 'Tuzla Tour Guide - Interactive Guide for Tuzla',
+      de: 'Tuzla Tour Guide - Interaktiverführer für Tuzla',
       tr: 'Tuzla Tour Guide - Tuzla için Dijital Rehber',
     };
     document.title = titles[lang];
