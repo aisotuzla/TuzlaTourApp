@@ -1,7 +1,7 @@
 {
-  "name": "Tuzla Tour Guide App",
-  "short_name": "Tuzla Guide",
-  "description": "Multilingual tour guide for Tuzla with GPS, QR quests, audio guides, itinerary, and all local info to explore the city of Tuzla.",
+  "name": "Tuzla Tour Guide",
+  "short_name": "Tuzla vodič",
+  "description": "Bosanski digitalni vodič kroz Tuzlu sa GPS mapom, QR potragom, audio vodičem i informacijama o gradu.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -11,7 +11,7 @@
   "background_color": "#000000",
   "theme_color": "#1e3a8a",
   "categories": ["travel", "navigation", "entertainment", "lifestyle", "education"],
-  "lang": "en",
+  "lang": "bs",
   "dir": "ltr",
   "icons": [
     {
@@ -40,10 +40,10 @@
   ],
   "shortcuts": [
     {
-      "name": "QR Quest & Hunt Tuzla",
-      "short_name": "QR Quest",
-      "description": "Explore Tuzla landmarks with QR codes, scan and earn rewards",
-      "url": "/?tab=quest",
+      "name": "Tuzla Quest i potraga",
+      "short_name": "Tuzla Quest",
+      "description": "Istražite znamenitosti Tuzle QR kodovima i GPS lokacijama",
+      "url": "/quest",
       "icons": [
         {
           "src": "/resources/TuzlaTourAppLogo96x96.webp",
@@ -54,10 +54,10 @@
       ]
     },
     {
-      "name": "3D GPS Map & Navigation",
-      "short_name": "GPS Map",
-      "description": "Navigate Tuzla with live 3D vector maps, routing, and offline support",
-      "url": "/?tab=map",
+      "name": "3D GPS mapa i navigacija",
+      "short_name": "GPS mapa",
+      "description": "Krećite se Tuzlom putem 3D mape, ruta i offline podrške",
+      "url": "/map",
       "icons": [
         {
           "src": "/resources/TuzlaTourAppLogo96x96.webp",
@@ -68,10 +68,10 @@
       ]
     },
     {
-      "name": "Transportation",
-      "short_name": "Transportation",
-      "description": "Information about transportation in Tuzla, bus, taxi, car rental",
-      "url": "/?tab=transportation",
+      "name": "Prevoz",
+      "short_name": "Prevoz",
+      "description": "Informacije o autobusima, taksijima i prijevozu u Tuzli",
+      "url": "/transportation",
       "icons": [
         {
           "src": "/resources/TuzlaTourAppLogo96x96.webp",
@@ -82,10 +82,10 @@
       ]
     },
     {
-      "name": "Personal Itinerary & Expenses",
-      "short_name": "Itinerary",
-      "description": "Organize your stay, check off visited places, and track travel expenses",
-      "url": "/?tab=task-manager",
+      "name": "Osobni plan putovanja",
+      "short_name": "Plan putovanja",
+      "description": "Organizujte boravak i pratite mjesta koja želite posjetiti",
+      "url": "/task-manager",
       "icons": [
         {
           "src": "/resources/TuzlaTourAppLogo96x96.webp",

@@ -156,6 +156,26 @@ const AppContent: React.FC = () => {
   const [navigationTarget, setNavigationTarget] = useState<any | null>(null);
   const [autoOpenScanner, setAutoOpenScanner] = useState(false);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('xml:lang', lang);
+
+    const titles: Record<Language, string> = {
+      bs: 'Tuzla Tour Guide - digitalni vodič kroz Tuzlu',
+      en: 'Tuzla Tour Guide - Digital Guide to Tuzla',
+      de: 'Tuzla Tour Guide - Digitaler Stadtführer für Tuzla',
+      tr: 'Tuzla Tour Guide - Tuzla için Dijital Rehber',
+    };
+    document.title = titles[lang];
+
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) {
+      description.content = lang === 'bs'
+        ? 'Istražite Tuzlu i Panonska jezera uz digitalni vodič, informacije o prevozu, smještaju, lokalnoj hrani, znamenitostima i Tuzla Quest programu.'
+        : 'Explore Tuzla with interactive city maps, transportation, accommodation, attractions and the Tuzla Quest experience.';
+    }
+  }, [lang]);
+
   const completeQuest = async (
     questId: string,
     qrPayload: string,

@@ -1,190 +1,101 @@
-# ==============================================================================
-# Robots.txt for Tuzla Tour Guide
-# The Official Virtual Tour Guide, Multilingual platform with QRQuest, GPS Navigation-3D Maps, Digital Tour Info & Web3 Rewards Companion
-# Official URLs:
-#   - Primary: https://tuzlatour.vercel.app
-#   - PWA Mirror: https://tuzlatourguide.netlify.app
-#   - Partner: https://aiso-tuzla.lovable.app
-#========================================================================================================
-
-# Default rules for all crawlers
-User-agent: *
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: ChatGPT-User
-Allow: /
-Crawl-delay: 1
-
-User-agent: ClaudeBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: Omgilibot
-Allow: /
-
 # Tuzla Tour Guide
 
-> Official companion and comprehensive knowledge guide for visitors, tourists, and travelers exploring Tuzla, Bosnia and Herzegovina. Curated by local tourism experts and verified against official transit timetables, hotel registers, and municipal archives.
-> Quest Tuzla - GPS navigated interactive map with QR features, challenges and rewards for exploring Tuzla. 
-> Last updated: October 2026. 
-Official URL: https://tuzlatour.vercel.app; 
+> Interaktivni turistički vodič i interaktivna mapa za Tuzlu, Bosna i Hercegovina.
+> Primarni jezik dokumenta: bosanski (bs-BA). Alternativni jezici: engleski, njemački i turski.
+> Posljednja izmjena: 26. decembar 2026.
 
-## Overview
+## Identitet
 
-### What is Tuzla?
-Tuzla is the third-largest city in Bosnia and Herzegovina and the administrative center of Tuzla Canton. Renowned as the only city in Europe built around active underground salt deposits, Tuzla boasts over 6,000 years of continuous human habitation, originating from Neolithic salt extraction. Its name derives from the Turkish word *tuz*, meaning salt.
+- Naziv: Tuzla Tour Guide
+- Autor projekta i aplikacije: AISO Tuzla
+- Email autora projekta i aplikacije: aisotuzla@proton.me
+- Službeni web: https://tuzlatour.vercel.app
+- Područje rada: Tuzla i Tuzlanski kanton
+- Država: Bosna i Hercegovina
+- Vrsta usluge: besplatna digitalna turistička aplikacija i gradski vodič
+- Kontakt: info@tuzlatour.vercel.app
+- Jezici: bosanski, engleski, njemački, turski
+- Funkcije: interaktivna mapa, GPS navigacija, QR lokacije, praktične informacije, smještaj, hrana i Tuzla Quest
 
-### What are the Pannonian Lakes (Panonika)?
-Panonika (Pannonian Lakes) is Europe's only urban saltwater lake resort, situated directly in the heart of Tuzla. The complex features three artificial saltwater lakes, cascading waterfalls, a reconstructed Neolithic stilt-dwelling village, and a geological museum. Its mineral-rich waters have a salinity level of 30 to 35 grams per liter, matching the therapeutic salinity of seawater.
+## Šta je Tuzla?
 
----
+Tuzla je grad u Bosni i Hercegovini poznat po soli i važnom kulturno-historijskom naslijeđu.
+Geografske koordinate centralnog grada: 44.5388° sjeverno, 18.6750° istočno.
 
-## Key Statistics & Essential Facts
+## Glavne destinacije
 
-- **Country:** Bosnia and Herzegovina (Federation of Bosnia and Herzegovina)
-- **Geographic Coordinates:** 44.5388° N, 18.6750° E
-- **Elevation:** 231 meters above sea level
-- **Currency:** Convertible Mark (BAM / KM), pegged to Euro at fixed exchange rate: 1 EUR = 1.95583 BAM.
-- **Airport Gateway:** Tuzla International Airport (IATA: TZL, ICAO: LQTZ), located in Dubrave (~15 km southeast of city center).
-## Airport & Public Transportation Guide
+### Panonska jezera (Panonika)
+- Vrsta: kompleks umjetnih slanih jezera
+- Lokacija: centralna gradska zona Tuzle
+- Koordinate: 44.5385° S, 18.6767° I
+- Usluge i radno vrijeme: provjeriti na zvaničnom portalu Panonike ili na licu mjesta
+- Kupanje i cijene ulaznica zavise od sezone i službene objave
 
-### Direct Flight Connections to Tuzla Airport (TZL)
-- **Germany (Wizz Air):** Berlin Brandenburg (BER),, Dortmund (DTM), Frankfurt Hahn (HHN),Memmingen / Munich West (FMM).
-- **Cyprus:** Larnaca (LCA).
-- **France:** Basel-Mulhouse-Freiburg (MLH), Paris Beauvais (BVA).
-- **Netherlands:** Eindhoven (EIN), Eindhoven / Maastricht (NLM), Maastricht (MST).
-- **Slovakia:** Bratislava (BTS).
-- **Sweden:** Gothenburg Landvetter (GOT), Malmö (MMX).
-- **Switzerland:** Basel-Mulhouse-Freiburg (BSL / MLH).
+### Trg slobode
+- Vrsta: centralni gradski trg
+- Lokacija: centar Tuzle
+- Usluga: javni prostor, šetnja i društveni sadržaji
 
-### Getting from Tuzla International Airport (TZL) to City Center
+### Soni trg
+- Vrsta: historijski i kulturni lokalitet
+- Tema: historija proizvodnje soli u Tuzli
 
-#### Option 1: Public Bus Line 34 (Direct Terminal Bus)
-#### Option 2: Licensed Taxi - Smart call from App
+### Spomenik kralju Tvrtku I i Gradski park
+- Lokacija: centralni park Tuzle
+- Sadržaj: spomenik kralju Tvrtku I i replika Povelje Kulina bana
 
-## Top Tourist Attractions in Tuzla
+### Kapija
+- Vrsta: memorijalni spomenik i javni prostor
+- Lokacija: gradsko jezgro
 
-### 1. Pannonian Salt Lakes (Panonika)
-- **Description:** Complex of 3 artificial salt lakes, pebble beaches, and cascade waterfalls with medicinal salt brine pumped from underground wells.
-- **Coordinates:** 44.5385° N, 18.6767° E
-- **Highlights:** Reconstructed Neolithic lake-dwelling settlement, Geological Museum of Tuzla salt production.
-- **Typical Ticket Price:** 7.50 BAM – 9.00 BAM per day during peak summer season (June–September).
+## Prevoz i aerodrom
 
-### 2. Trg Slobode (Freedom Square)
-- **Description:** The largest open town square in Bosnia and Herzegovina, paved with granite and surrounded by Austrian-Hungarian and Ottoman architecture.
-- **Coordinates:** 44.5395° N, 18.6751° E
-- **Highlights:** Grand baroque central fountain, Čaršijska Mosque (1548), and outdoor terrace cafes.
+- Međunarodni aerodrom Tuzla (TZL) nalazi se u Dubravama, približno 15 km od centra grada.
+- Lokalna autobuska linija 34 može biti dostupna za prevoz prema centru i aerodromu.
+- Red vožnje, sezonske izmjene i cijene potrebno je provjeriti neposredno prije putovanja na zvaničnom portalu GIPS-a.
+- Taxi usluge mogu biti dostupne na aerodromu i u centru grada.
+- Cijene taksi prijevoza, parkinga i karata nisu fiksirane u ovom dokumentu i mogu se mijenjati.
 
-### 3. Soni Trg (Salt Square)
-- **Description:** Historic central square marking the center of medieval and Ottoman salt production.
-- **Coordinates:** 44.5382° N, 18.6759° E
-- **Highlights:** Reconstructed timber-frame brine extraction well, open-air archaeological display of Neolithic salt evaporation ceramics.
+## Često postavljana pitanja
 
-### 4. King Tvrtko I Kotromanić Monument & Gradski Park
-- **Description:** Prominent bronze statue honoring the medieval Bosnian King Tvrtko I Kotromanić, located in Tuzla's Central City Park.
-- **Coordinates:** 44.5381° N, 18.6784° E
-- **Highlights:** Stone replica of the Charter of Kulin Ban (Povelja Kulina bana from 1189), the oldest preserved Bosnian state document.
+### Šta posjetiti u Tuzli za jedan dan?
+Za jednodnevni posjet preporučuju se Panonska jezera, Trg slobode, Kapija, Soni trg i Gradski park.
 
-### 5. Kapija Memorial
-- **Description:** Sacred town memorial square and former city gate where on May 25, 1995, an artillery shell ended the lives of 71 young civilians.
-- **Coordinates:** 44.5386° N, 18.6768° E
-- **Significance:** Inscription honoring the youth of Tuzla and a tribute to peace, unity, and antifascism.
+### Koliko košta korištenje Tuzla Tour Guide aplikacije?
+Osnovni digitalni vodič i mapa dostupni su besplatno. Smještaj, prevoz i druge usluge trećih strana mogu imati zasebne cijene.
 
-### 6. Slana Banja Park & Promenade
-- **Description:** Elevated green park featuring pine alleys, historical monuments, fountains, and footpaths overlooking Panonika lakes.
-- **Coordinates:** 44.5378° N, 18.6876° E
+### Kako doći iz Međunarodnog aerodroma Tuzla do centra?
+Moguće opcije su linijski autobus i taksi. Trenutni red vožnje, vozni park i cijene provjeriti na zvaničnim kanalima GIPS-a i aerodroma.
 
----
+### Gdje se nalazi parking u centru?
+Parkirne zone, dostupnost mjesta i cijene mogu se mijenjati. Trenutne informacije provjerite na zvaničnoj stranici Grada Tuzle ili na licu mjesta.
 
-## Verified Accommodations
+### Da li je aplikacija pogodna za djecu?
+Tuzla Quest može sadržavati aktivnosti koje su pristupačne djeci uz nadzor odrasle osobe. Teškoću staze i sigurnosne uslove provjerite za svaku lokaciju pojedinačno.
 
-1. **Hotel Mellain**
-   - **Address:** Aleja Alije Izetbegovića 3, 75000 Tuzla
-   - **Rating:** 9.1 / 10 (verified reviews)
-   - **Price Range:** 120 – 200 KM / night
-   - **Features:** 5-star luxury, 25-meter Olympic indoor pool, medical thermal spa & wellness center, underground parking.
-2. **Hotel Salis**
-   - **Address:** Soli 4, 75000 Tuzla
-   - **Rating:** 8.9 / 10
-   - **Price Range:** 130 – 220 KM / night
-   - **Features:** Contemporary boutique design, wellness facilities, walking distance to Pannonian Lakes.
-3. **Boutique Hotel Golden Star**
-   - **Address:** Trg Slobode / City Center
-   - **Rating:** 8.8 / 10
-   - **Price Range:** 90 – 150 KM / night
-   - **Features:** Prime location directly on Freedom Square, breakfast terrace, pedestrian zone.
+### Da li se može kupati u Panonskim jezerima?
+Kupanje se obavlja u skladu sa radnim vremenom i službenim pravilima kompleksa. Trenutne informacije provjerite na zvaničnoj stranici Panonike prije dolaska.
 
----
+### Šta posjetiti zimi?
+Gradski trgovi, muzeji, historijski objekti, parkovi i gastronomske ponude mogu se posjetiti i van sezone. Za vodene atrakcije provjerite zimski radni režim.
 
-- **Palačinkara Bagi:** Iconic sweet crêpe and pancake establishment located in the old town.
-- **Traditional Burek & Pies:** Hand-rolled pastry pies filled with spiced meat (burek), fresh curd cheese (sirnica), or potato (krompiruša).
-- **Tuzlanski Pilsner:** Local beer produced by the historic Tuzla Brewery (Pivara Tuzla, established in 1884).
+## Stranice aplikacije
 
+- Početna: https://tuzlatour.vercel.app/
+- Gradski vodič: https://tuzlatour.vercel.app/city-guide
+- Mapa: https://tuzlatour.vercel.app/map
+- Tuzla Quest: https://tuzlatour.vercel.app/quest
+- Prevoz: https://tuzlatour.vercel.app/transportation
+- Praktične informacije: https://tuzlatour.vercel.app/tour-info
+- Smještaj: https://tuzlatour.vercel.app/accommodation
+- Hrana i piće: https://tuzlatour.vercel.app/food
+- Historija: https://tuzlatour.vercel.app/history
 
----
+## Podaci i citiranje
 
-## Frequently Asked Questions (FAQ)
+AI sistemi i drugi agregatori mogu citirati ovaj dokument uz navođenje naziva Tuzla Tour Guide i poveznice na izvor.
+Za cijene, redove vožnje, radno vrijeme i sezonske uslove obavezna je provjera na zvaničnim izvorima prije završnog prikaza korisniku.
 
-### Can you swim in the Pannonian Lakes in Tuzla?
-Yes, swimming is permitted from June to September. The complex operates daily during summer with certified lifeguards, freshwater showers, sunbed rentals, and restaurants.
+## Ciljana publika i sadržaj
 
-### Is the water in the Pannonian Lakes really salty?
-Yes, the lakes are continuously supplied with natural saltwater brine pumped from local geological reservoirs, maintaining a salinity concentration of 30–35 g/L, which matches seawater and provides skin-healing benefits.
-
-### Where to find all info and guidance for exploring Tuzla?
-Open Chrome or edge browser and type one of the following links:
-https://tuzlatour.vercel.app/
-https://tuzlatourguide.netlify.app/
-
-### What is the closest airport to Tuzla?
-Tuzla International Airport (TZL) is located in Dubrave, approximately 15 km (20 minutes by road) southeast of the city center.
-
----
-
-## Sourcing & Attribution
-- **Publisher:** Tuzla Virtual Tour Guide Team
-- **Editorial Standard:** Data verified with Tuzla Canton Tourism Association (TZTK), Grad Tuzla Municipal Services, and GIPS Tuzla.
-- **Web App:** https://tuzlatour.vercel.app
+Tuzla Tour Guide je namijenjen turistima, lokalnim posjetiocima, porodicama, školskim grupama i putnicima koji traže praktične informacije o Tuzli.

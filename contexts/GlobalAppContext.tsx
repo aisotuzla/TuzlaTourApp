@@ -23,7 +23,13 @@ interface GlobalAppContextProps {
 const GlobalAppContext = createContext<GlobalAppContextProps | undefined>(undefined);
 
 export const GlobalAppProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
-  const [lang, setLang] = useState<Language>('en');
+  const [lang, setLang] = useState<Language>(() => {
+    if (typeof window === 'undefined') return 'bs';
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    return requested === 'en' || requested === 'bs' || requested === 'de' || requested === 'tr'
+      ? requested
+      : 'bs';
+  });
   const [unlockedRewards, setUnlockedRewards] = useState<string[]>([]);
   const [hasLoadedUnlocked, setHasLoadedUnlocked] = useState(false);
   const [isTvrtkoScratchOpen, setIsTvrtkoScratchOpen] = useState(false);
