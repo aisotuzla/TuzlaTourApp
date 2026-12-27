@@ -25,7 +25,7 @@ const ORGANIZATION_NODE = {
     '@type': 'ContactPoint',
     contactType: 'customer support',
     url: `${SITE_URL}/contact`,
-    availableLanguage: ['bs-BA', 'en'],
+    availableLanguage: ['bs-BA', 'en', 'de', 'tr'],
   },
   areaServed: 'Tuzla, Bosna i Hercegovina',
 };
@@ -35,7 +35,7 @@ const WEBSITE_NODE = {
   '@id': `${SITE_URL}/#website`,
   name: 'Tuzla Tour Guide',
   url: `${SITE_URL}/`,
-  inLanguage: 'bs-BA',
+  inLanguage: ['bs-BA', 'en', 'de', 'tr'],
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
 
@@ -73,11 +73,11 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
           alternateName: 'Tuzla Tour',
           url: `${SITE_URL}/`,
           author: { '@id': `${SITE_URL}/#organization` },
-          inLanguage: 'bs-BA',
+          inLanguage: ['bs-BA', 'en', 'de', 'tr'],
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web, Android, iOS',
           description:
-            'Besplatni interaktivni vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest.',
+            'Besplatni interaktivni vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest. Dostupan u potpunosti na bosanskom (bs-BA) i engleskom (en) jeziku, uz dodatne prijevode na njemački (de) i turski (tr) jezik (oko 85% prevedeno).',
           offers: {
             '@type': 'Offer',
             price: '0.00',

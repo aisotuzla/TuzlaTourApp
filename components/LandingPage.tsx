@@ -1,7 +1,4 @@
-import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import { ZoomIn } from 'lucide-react';
-import type { FC } from 'react';
-
+import { useState, useRef, useEffect } from 'react';
 import { AppTab, Language } from '../types';
 import {
   ArrowRight,
@@ -9,8 +6,6 @@ import {
   Pause,
   Volume2,
   VolumeX,
-  ChevronRight,
-  X,
   Facebook,
   Linkedin,
   Share2,
@@ -19,7 +14,6 @@ import {
   Loader2
 } from 'lucide-react';
 import { useImage } from '../hooks/ImageContext';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { getAppFeatures } from '../utils/platform';
 

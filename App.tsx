@@ -16,7 +16,7 @@ import FullScreenImageViewer from './components/FullScreenImageViewer';
 import ErrorBoundary from './components/ErrorBoundary';
 import ReloadPrompt from './components/ReloadPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
-import { AppTab, Language } from './types';
+import { AppTab } from './types';
 import { ensurePlayerSession } from './lib/playerSession';
 import { QUEST_TARGETS } from './constants/questData';
 import { ImageProvider } from './hooks/ImageContext';
@@ -156,7 +156,6 @@ const AppContent: React.FC = () => {
     }
   }, [userGps, setIsKulinCharterCubeOpen]);
 
-  const activeTab = getTabFromPath(location.pathname);
   const [navigationTarget, setNavigationTarget] = useState<any | null>(null);
   const [autoOpenScanner, setAutoOpenScanner] = useState(false);
 

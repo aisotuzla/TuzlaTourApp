@@ -23,7 +23,7 @@ const ORGANIZATION_NODE = {
     contactType: 'customer support',
     url: `${SITE_URL}/contact`,
     email: 'aiso_tuzla@proton.me',
-    availableLanguage: ['bs-BA', 'en'],
+    availableLanguage: ['bs-BA', 'en', 'de', 'tr'],
   },
   areaServed: 'Tuzla, Bosna i Hercegovina',
 };
@@ -33,7 +33,7 @@ const WEBSITE_NODE = {
   '@id': `${SITE_URL}/#website`,
   name: 'Tuzla Tour Guide',
   url: `${SITE_URL}/`,
-  inLanguage: 'bs-BA',
+  inLanguage: ['bs-BA', 'en', 'de', 'tr'],
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
 
@@ -81,6 +81,10 @@ const ROUTES = [
         <p>Tuzla je grad u Bosni i Hercegovini poznat po bogatom naslijeđu soli i kompleksu slanih jezera Panonika u centralnoj gradskoj zoni.</p>
       </section>
       <section>
+        <h2>Jezici aplikacije / Supported Languages</h2>
+        <p>Tuzla Tour Guide je dostupan u potpunosti na <strong>bosanskom (bs-BA)</strong> i <strong>engleskom (en)</strong> jeziku, a nudi i dodatnu jezičku podršku na <strong>njemačkom (de)</strong> i <strong>turskom (tr)</strong> jeziku (približno 85% prevedeno).</p>
+      </section>
+      <section>
         <h2>Glavne sekcije vodiča</h2>
         <p>Istražite <a href="/city-guide">gradski vodič</a>, <a href="/transportation">prevoz</a>, <a href="/accommodation">smještaj</a>, <a href="/food">lokalnu gastronomiju</a>, <a href="/history">historiju Tuzle</a> i <a href="/quest">Tuzla Quest</a>.</p>
       </section>`,
@@ -96,11 +100,11 @@ const ROUTES = [
           alternateName: 'Tuzla Tour',
           url: `${SITE_URL}/`,
           author: { '@id': `${SITE_URL}/#organization` },
-          inLanguage: 'bs-BA',
+          inLanguage: ['bs-BA', 'en', 'de', 'tr'],
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web (PWA)',
           description:
-            'Besplatni interaktivni web i PWA vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest.',
+            'Besplatni interaktivni web i PWA vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest. Dostupan u potpunosti na bosanskom (bs-BA) i engleskom (en) jeziku, uz dodatne prijevode na njemački (de) i turski (tr) jezik (oko 85% prevedeno).',
           offers: {
             '@type': 'Offer',
             price: '0.00',
@@ -467,7 +471,7 @@ const ROUTES = [
       'Saznajte više o projektu Tuzla Tour Guide i timu AISO Tuzla posvećenom AI optimizaciji, digitalnom turizmu i kulturi Tuzle.',
     h1: 'O projektu Tuzla Tour Guide',
     bodyHtml: `
-      <p>Tuzla Tour Guide je interaktivni AI web i PWA vodič koji razvija AISO Tuzla za turiste, lokalno stanovništvo i migrante.</p>
+      <p>Tuzla Tour Guide je interaktivni AI web i PWA vodič koji razvija AISO Tuzla za turiste, lokalno stanovništvo i e.</p>
       <section>
         <h2>Autor i kontakti: AISO Tuzla</h2>
         <p>Više o uslugama i projektima dostupno je na <a href="https://aiso-tuzla.lovable.app/">aiso-tuzla.lovable.app</a>. Kontakt adrese: aiso_tuzla@proton.me i aisotuzla@gmail.com.</p>

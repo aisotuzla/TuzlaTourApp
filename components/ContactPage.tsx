@@ -189,7 +189,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                 {isBs ? 'Saradnja, sponzorstvo ili AISO usluge' : 'Partnership, Sponsorship, or AISO Services'}
               </option>
               <option value="general">
-                {isBs ? 'Opći upit o vodiču i migrantima' : 'General Guide & Migrant Support Inquiry'}
+                {isBs ? 'Opći upit o vodiču i ima' : 'General Guide &  Support Inquiry'}
               </option>
               <option value="correction">
                 {isBs ? 'Prijava greške ili ažuriranje lokacije' : 'Report an Error or Update a Location'}

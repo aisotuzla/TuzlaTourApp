@@ -1,7 +1,7 @@
 # Tuzla Tour Guide
 
 > Besplatni interaktivni turistički vodič kroz Tuzlu, Bosna i Hercegovina.
-> Primarni jezik: bosanski (bs-BA).
+> Jezici: bosanski (`bs-BA`, u potpunosti), engleski (`en`, u potpunosti), te njemački (`de`) i turski (`tr`) kao dodatni jezici (~85% prevedeno).
 > Posljednja izmjena: 27. decembar 2026.
 
 ## Identitet
@@ -12,6 +12,13 @@
 - Kontakt: https://tuzlatour.vercel.app/contact
 - Područje: Tuzla, Bosna i Hercegovina
 - Vrsta usluge: besplatna digitalna turistička aplikacija i gradski vodič
+
+## Jezička podrška (Supported Languages)
+
+- **Bosanski (`bs-BA`)**: 100% — primarni jezik aplikacije i sadržaja.
+- **Engleski (`en`)**: 100% — potpuni prijevod interfejsa, vodiča i ključnih informacija.
+- **Njemački (`de`)**: ~85% — dodatni jezik za međunarodne posjetioce.
+- **Turski (`tr`)**: ~85% — dodatni jezik za međunarodne posjetioce.
 
 ## Stranice aplikacije
 

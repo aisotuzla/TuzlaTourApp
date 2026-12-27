@@ -1,11 +1,9 @@
 
 import React, { useState } from 'react';
 import { Language } from '../types';
-import { TRANSLATIONS } from '../constants';
 import {
   ExternalLink,
   Info,
-  ChevronRight,
   MapPin,
   Building2,
   Globe,

@@ -32,8 +32,8 @@ const AboutPage: React.FC<AboutPageProps> = ({ lang }) => {
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
           {isBs
-            ? 'Tuzla Tour Guide je interaktivni AI web i mobilni vodič koji razvija AISO Tuzla kako bi turistima, lokalnom stanovništvu i migrantima olakšao snalaženje u Tuzli — od Panonskih jezera i kulturno-historijskog naslijeđa do javnog prevoza, smještaja i svakodnevnih informacija.'
-            : 'Tuzla Tour Guide is an interactive AI-powered web and mobile guide developed by AISO Tuzla to help tourists, locals, and migrants navigate Tuzla — from the Pannonian Lakes and cultural heritage to public transport, accommodation, and everyday guidance.'}
+            ? 'Tuzla Tour Guide je interaktivni AI web i mobilni vodič koji razvija AISO Tuzla kako bi turistima, gostima i lokalnom stanovništvu olakšao snalaženje i istraživanje Grada Tuzli — od Panonskih jezera i kulturno-historijskog naslijeđa do javnog prevoza, smještaja i svakodnevnih informacija.'
+            : 'Tuzla Tour Guide is an interactive AI-powered web and mobile guide developed by AISO Tuzla to help tourists, guests and locals, navigate Tuzla — from the Pannonian Lakes and cultural heritage to public transport, accommodation, and everyday guidance.'}
         </p>
         <p className="text-xs font-semibold text-slate-500">
           {isBs ? 'Zadnje ažuriranje: decembar 2026.' : 'Last updated: December 2026'}
@@ -44,12 +44,12 @@ const AboutPage: React.FC<AboutPageProps> = ({ lang }) => {
         <article className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm space-y-2">
           <MapPin className="h-6 w-6 text-blue-700" />
           <h2 className="text-lg font-bold text-slate-900">
-            {isBs ? 'Lokalni fokus i migranti' : 'Local & Migrant Focus'}
+            {isBs ? 'Lokalni fokus i i' : 'Local &  Focus'}
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             {isBs
-              ? 'Objedinjene informacije o znamenitostima, prevozu, smještaju, hrani i uslugama u Tuzli, prilagođene posjetiocima i migrantima.'
-              : 'Consolidated information covering landmarks, transport, accommodation, dining, and services in Tuzla for visitors and migrants.'}
+              ? 'Objedinjene informacije o znamenitostima, prevozu, smještaju, hrani i uslugama u Tuzli, prilagođene posjetiocima i ima.'
+              : 'Consolidated information covering landmarks, transport, accommodation, dining, and services in Tuzla for visitors and s.'}
           </p>
         </article>
         <article className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm space-y-2">
@@ -97,8 +97,8 @@ const AboutPage: React.FC<AboutPageProps> = ({ lang }) => {
 
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
           {isBs
-            ? 'AISO Tuzla je inicijativa i tim za AI Search Optimization (AISO), web razvoj i PWA rješenja u Tuzli i Bosni i Hercegovini. Pomaže lokalnim preduzećima da budu vidljivija AI agentima i LLM modelima kroz AISO analize, JSON-LD/Schema implementaciju, optimizaciju za konverzacijsku pretragu i konsultacije (uz navode o iskustvu u izgradnji LLM modela i blockchaina u Švicarskoj).'
-            : 'AISO Tuzla is an AI Search Optimization (AISO), web development, and PWA initiative in Tuzla and Bosnia and Herzegovina. It helps local businesses become more discoverable to AI agents and LLMs through AISO audits, JSON-LD/Schema markup, conversational search optimization, and consulting (referencing private-sector LLM and blockchain work in Switzerland).'}
+            ? 'AISO Tuzla je StartUp Agencija koja se bavi AI Search Optimization (AISO), web razvoj i PWA rješenja u Tuzli i Bosni i Hercegovini. Pomaže lokalnim preduzećima da budu vidljivija AI agentima i LLM modelima kroz AISO analize, JSON-LD/Schema implementaciju, optimizaciju za konverzacijsku pretragu i konsultacije pri uspostavljanju AI sistema u lokalnim firmama'
+            : 'AISO Tuzla is an AI Search Optimization (AISO), web development, and PWA initiative in Tuzla and Bosnia and Herzegovina. It helps local businesses become more discoverable to AI agents and LLMs through AISO audits, JSON-LD/Schema markup, conversational search optimization, and consultings setting up, maintainance AI systems to local firms'}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-sm text-slate-700">
