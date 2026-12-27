@@ -1,45 +1,41 @@
 <!DOCTYPE html>
-<html lang="bs">
+<html lang="bs-BA">
 
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSZC4L5L"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, viewport-fit=cover, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes">
   <meta name="theme-color" content="#1e3a8a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Tuzla Tour Guide - interaktivni vodič kroz Tuzlu</title>
+  <meta name="robots" content="index, follow">
+  <title>Tuzla Tour Guide — interaktivni vodič kroz Tuzlu</title>
   <meta name="description"
-    content="Istražite Tuzlu uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, znamenitostima i Tuzla Quest program sa nagradama.">
+    content="Istražite Tuzlu i Panonska jezera uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.">
   <meta name="google-site-verification" content="j3go2LZ4eDRiiSw3g2hPPSBk7x9s4H-2qllyxlvXwIk">
   <link rel="canonical" href="https://tuzlatour.vercel.app/">
-  <link rel="alternate" hreflang="bs" href="https://tuzlatour.vercel.app/?lang=bs">
-  <link rel="alternate" hreflang="en" href="https://tuzlatour.vercel.app/?lang=en">
-  <link rel="alternate" hreflang="de" href="https://tuzlatour.vercel.app/?lang=de">
-  <link rel="alternate" hreflang="tr" href="https://tuzlatour.vercel.app/?lang=tr">
-  <link rel="alternate" hreflang="x-default" href="https://tuzlatour.vercel.app/">
 
   <!-- OpenGraph Metadata for AI and Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tuzlatour.vercel.app/">
-  <meta property="og:title" content="Tuzla Tour Guide - interaktivni vodič kroz Tuzlu">
+  <meta property="og:title" content="Tuzla Tour Guide — interaktivni vodič kroz Tuzlu">
   <meta property="og:description"
-    content="Istražite Panonska jezera, historijsko jezgro, smještaj, prevoz i znamenitosti Tuzle kroz interaktivnu mapu i Tuzla Quest.">
+    content="Istražite Tuzlu i Panonska jezera uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.">
   <meta property="og:image" content="https://tuzlatour.vercel.app/assets/slaptz.webp">
   <meta property="og:locale" content="bs_BA">
   <meta property="og:site_name" content="Tuzla Tour Guide">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tuzla Tour Guide - interaktivni vodič kroz Tuzlu">
+  <meta name="twitter:title" content="Tuzla Tour Guide — interaktivni vodič kroz Tuzlu">
   <meta name="twitter:description"
-    content="Otkrijte znamenitosti Tuzle, Panonska jezera, lokalni prevoz i Tuzla Quest uz interaktivnu mapu.">
+    content="Istražite Tuzlu i Panonska jezera uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.">
   <meta name="twitter:image" content="https://tuzlatour.vercel.app/assets/slaptz.webp">
 
   <link rel="manifest" href="/manifest.json">
@@ -56,162 +52,63 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&amp;family=Quicksand:wght@300..700&amp;display=swap"
     rel="stylesheet">
 
-  <!-- Comprehensive Structured Data for AI Search Engines & Knowledge Graphs -->
-  <script type="application/ld+json">
+  <!-- Single route-specific JSON-LD graph (replaced per route during pre-render & navigation) -->
+  <script id="page-jsonld" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://tuzlatour.vercel.app/#app",
-        "name": "Tuzla Tour Guide",
-        "alternateName": "Tuzla Tour",
-        "url": "https://tuzlatour.vercel.app",
-        "author": {
-          "@type": "Organization",
-          "name": "AISO Tuzla",
-          "email": "aisotuzla@proton.me"
-        },
-        "inLanguage": ["bs-BA", "en", "de", "tr"],
-        "applicationCategory": "TravelApplication",
-        "operatingSystem": "Web, Android, iOS",
-        "description": "Interaktivni interaktivni vodič za Tuzlu sa gradskim vodičem, informacijama o prevozu i smještaju, 3D prikazima i GPS programom Tuzla Quest.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "BAM",
-          "availability": "https://schema.org/InStock"
-        },
-        "featureList": [
-          "Interaktivna mapa i GPS navigacija kroz Tuzlu",
-          "Informacije o smještaju i lokalnoj prehrani",
-          "Bosanski, engleski, njemački i turski jezik",
-          "Tuzla Quest program sa QR lokacijama",
-          "Praktične informacije o aerodromu i javnom prevozu"
-        ],
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": "Tuzla",
-          "sameAs": "https://en.wikipedia.org/wiki/Tuzla"
-        }
-      },
       {
         "@type": "Organization",
         "@id": "https://tuzlatour.vercel.app/#organization",
         "name": "AISO Tuzla",
         "url": "https://tuzlatour.vercel.app/",
         "logo": "https://tuzlatour.vercel.app/resources/TuzlaTourGuideIcon512x512.webp",
-        "email": "aisotuzla@proton.me",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://tuzlatour.vercel.app/contact",
+          "availableLanguage": ["bs-BA", "en"]
+        },
         "areaServed": "Tuzla, Bosna i Hercegovina"
       },
       {
-        "@type": "TouristAttraction",
-        "@id": "https://tuzlatour.vercel.app/#pannonian-lakes",
-        "name": "Panonska jezera",
-        "alternateName": "Panonika",
-        "description": "Kompleks umjetnih slanih jezera u centralnoj gradskoj zoni Tuzle.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Tuzla",
-          "addressCountry": "BA"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 44.5385,
-          "longitude": 18.6767
+        "@type": "WebSite",
+        "@id": "https://tuzlatour.vercel.app/#website",
+        "name": "Tuzla Tour Guide",
+        "url": "https://tuzlatour.vercel.app/",
+        "inLanguage": "bs-BA",
+        "publisher": {
+          "@id": "https://tuzlatour.vercel.app/#organization"
         }
       },
       {
-        "@type": "TouristTrip",
-        "@id": "https://tuzlatour.vercel.app/#tuzla-quest",
-        "name": "Tuzla Quest",
-        "description": "Interaktivna pješačka potraga kroz znamenitosti Tuzle uz GPS navigaciju na 3D mapi, pronađite skrivene QR kodove, sakupljajte poene i osvojite nagrade",
-        "touristType": ["Porodični turisti", "Samostalni putnici", "Školske grupe"],
-        "provider": {
+        "@type": "SoftwareApplication",
+        "@id": "https://tuzlatour.vercel.app/#app",
+        "name": "Tuzla Tour Guide",
+        "alternateName": "Tuzla Tour",
+        "url": "https://tuzlatour.vercel.app/",
+        "author": {
           "@id": "https://tuzlatour.vercel.app/#organization"
         },
+        "inLanguage": "bs-BA",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "description": "Besplatni interaktivni vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest.",
         "offers": {
           "@type": "Offer",
           "price": "0.00",
           "priceCurrency": "BAM",
           "availability": "https://schema.org/InStock"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Tuzla",
+          "sameAs": "https://en.wikipedia.org/wiki/Tuzla"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tuzlatour.vercel.app/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Kako doći sa aerodroma Tuzla do centra grada?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Centar grada može se dostići autobuskom linijom 34 ili taksijem. Zbog mogućih sezonskih izmjena, red vožnje i cijene treba provjeriti neposredno prije putovanja."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Šta posjetiti u Tuzli za jedan dan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Za jednodnevni posjet preporučuju se Panonska jezera, Trg slobode, Kapija, Soni trg i centralni gradski park."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Koliko košta korištenje Tuzla Tour Guide aplikacije?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Osnovni interaktivni vodič i mapa dostupni su besplatno. Posebne usluge trećih strana, poput smještaja, prevoza i ulaznica, mogu imati zasebne cijene."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Da li se može kupati u Panonskim jezerima?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Kupanje se obavlja u skladu sa radnim vremenom i službenim pravilima kompleksa. Trenutne informacije provjerite na zvaničnoj stranici Panonike prije dolaska."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://tuzlatour.vercel.app/#breadcrumbs",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Početna",
-            "item": "https://tuzlatour.vercel.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Gradski vodič",
-            "item": "https://tuzlatour.vercel.app/city-guide"
-          }
-        ]
       }
     ]
   }
   </script>
-
-  <!-- Visually hide crawlable fallback from users; bots still read it. -->
-  <style>
-    .seo-fallback {
-      position: absolute !important;
-      width: 1px !important;
-      height: 1px !important;
-      padding: 0 !important;
-      margin: -1px !important;
-      overflow: hidden !important;
-      clip: rect(0, 0, 0, 0) !important;
-      clip-path: inset(50%) !important;
-      white-space: nowrap !important;
-      border: 0 !important;
-    }
-  </style>
 
   <!-- Global crash guard -->
   <script>
@@ -230,57 +127,6 @@
 
 <body>
   <div id="root"></div>
-
-  <!-- Semantic Crawlable Fallback for AI Search Engines & Non-JS Crawlers -->
-  <div class="seo-fallback">
-    <header>
-      <h1>Tuzla Tour Guide</h1>
-      <p>Interaktivni vodič kroz Tuzlu sa 3D mapom, praktičnim informacijama i Tuzla Quest programom.</p>
-    </header>
-    <main>
-      <article>
-        <h2>Otkrijte Tuzlu i Panonska jezera</h2>
-        <p>
-          <strong>Tuzla</strong> je grad u Bosni i Hercegovini poznat po soli i kulturno-historijskom naslijeđu.
-          <strong>Panonska jezera (Panonika)</strong> čine kompleks umjetnih slanih jezera u centralnoj gradskoj zoni.
-          Koordinate glavne lokacije: 44.5385° S, 18.6767° I.
-        </p>
-
-        <h3>Prevoz sa aerodroma Tuzla do centra</h3>
-        <p>
-          <strong>Međunarodni aerodrom Tuzla (TZL)</strong> nalazi se u Dubravama, približno 15 km od centra grada.
-          Grad se može dostići autobuskom linijom 34 ili taksijem. Trenutni red vožnje i cijene provjerite na zvaničnom portalu GIPSTK-a prije polaska.
-        </p>
-
-        <h3>Najvažnije turističke lokacije</h3>
-        <ul>
-          <li><strong>Panonska jezera:</strong> 44.5385° S, 18.6767° I.</li>
-          <li><strong>Trg slobode:</strong> centralni gradski trg i glavno okupljalište.</li>
-          <li><strong>Soni trg:</strong> lokalitet vezan za historiju proizvodnje soli.</li>
-          <li><strong>Spomenik kralju Tvrtku I i Gradski park:</strong> spomenik i Povelja Kulina bana.</li>
-          <li><strong>Kapija:</strong> memorijalni spomenik u gradskom centru.</li>
-        </ul>
-
-        <h3>Često postavljana pitanja</h3>
-        <h4>Šta posjetiti u Tuzli za jedan dan?</h4>
-        <p>Preporučeni jednodnevni program obuhvata Panonska jezera, Trg slobode, Kapiju, Soni trg i Gradski park.</p>
-        <h4>Koliko košta korištenje aplikacije?</h4>
-        <p>Osnovni interaktivni vodič i mapa dostupni su besplatno. Smještaj, prevoz i druge usluge trećih strana mogu imati zasebne cijene.</p>
-        <h4>Gdje pronaći prevoz i parking?</h4>
-        <p>Informacije o autobuskim linijama, relacijama i parking zonama nalaze se u odjeljku <strong>Praktične informacije</strong>.</p>
-
-        <nav aria-label="Odlomci aplikacije">
-          <a href="/city-guide">Gradski vodič</a>
-          <a href="/map">Mapa</a>
-          <a href="/quest">Tuzla Quest</a>
-          <a href="/transportation">Prevoz</a>
-          <a href="/tour-info">Praktične informacije</a>
-          <a href="/accommodation">Smještaj</a>
-          <a href="/food">Hrana i piće</a>
-        </nav>
-      </article>
-    </main>
-  </div>
   <script type="module" src="/index.tsx"></script>
 </body>
 

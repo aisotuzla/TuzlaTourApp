@@ -21,7 +21,7 @@
         "lifestyle",
         "education"
     ],
-    "lang": "bs",
+    "lang": "bs-BA",
     "dir": "ltr",
     "icons": [
         {
@@ -87,9 +87,9 @@
         },
         {
             "name": "Personal Itinerary & Expenses",
-            "short_name": "Itinerary",
+            "short_name": "Planner",
             "description": "Organize your stay, check off visited places, and track travel expenses",
-            "url": "/?tab=task-manager",
+            "url": "/planner",
             "icons": [
                 {
                     "src": "/resources/TuzlaTourAppLogo96x96.webp",

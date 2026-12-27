@@ -11,7 +11,7 @@
   "background_color": "#000000",
   "theme_color": "#1e3a8a",
   "categories": ["travel", "navigation", "entertainment", "lifestyle", "education"],
-  "lang": "bs",
+  "lang": "bs-BA",
   "dir": "ltr",
   "icons": [
     {
@@ -70,7 +70,7 @@
     {
       "name": "Prevoz",
       "short_name": "Prevoz",
-      "description": "Informacije o autobusima, taksijima i prijevozu u Tuzli",
+      "description": "Informacije o autobusima, taksijima i prevozu u Tuzli",
       "url": "/transportation",
       "icons": [
         {
@@ -82,10 +82,10 @@
       ]
     },
     {
-      "name": "Osobni plan putovanja",
-      "short_name": "Plan putovanja",
+      "name": "Lični planer putovanja",
+      "short_name": "Planer",
       "description": "Organizujte boravak i pratite mjesta koja želite posjetiti",
-      "url": "/task-manager",
+      "url": "/planner",
       "icons": [
         {
           "src": "/resources/TuzlaTourAppLogo96x96.webp",

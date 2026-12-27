@@ -26,10 +26,10 @@ Tačan spisak aktivnih servisa, njihova konfiguracija, logovi i rokovi čuvanja 
 
 Pristanak i lokalne postavke možete resetovati brisanjem podataka web-stranice u pregledniku. Na Android uređaju brisanje pohrane ili ponovna instalacija može ukloniti lokalne postavke i napredak. Efekti se mogu razlikovati po platformi.
 
-Reset uređaja ne mora obrisati podatke koji su ranije poslani na server. Za zahtjev koji se odnosi na serverske podatke pišite na [aisotuzla@proton.me](mailto:aisotuzla@proton.me).
+Reset uređaja ne mora obrisati podatke koji su ranije poslani na server. Za zahtjev koji se odnosi na serverske podatke kontaktirajte nas putem [kontakt forme](https://tuzlatour.vercel.app/contact).
 
 ## 5. Kontakt i povezani dokumenti
 
-Za pitanja pišite na [aisotuzla@proton.me](mailto:aisotuzla@proton.me).
+Za pitanja koristite [kontakt formu](https://tuzlatour.vercel.app/contact).
 
 - [Politika privatnosti](./PRIVACY_POLICY.md)

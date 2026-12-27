@@ -88,7 +88,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           name: 'Tuzla Tour Guide',
           short_name: 'Tuzla vodič',
           description: 'Bosanski interaktivni vodič kroz Tuzlu sa interaktivnom mapom, potragom i lokalnom historijom.',
-          lang: 'bs',
+          lang: 'bs-BA',
           theme_color: '#1e40af',
           background_color: '#000000',
           display: 'standalone',

@@ -2,7 +2,18 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "geolocation=(self)" }
+      ]
+    },
     {
       "source": "/assets/(.*)\\.mp4",
       "headers": [
@@ -39,14 +50,16 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/qr-scan", "destination": "/quest", "permanent": true },
+    { "source": "/ar", "destination": "/quest", "permanent": true },
+    { "source": "/admin", "destination": "/dashboard", "permanent": true },
+    { "source": "/task-manager", "destination": "/planner", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
-    },
-    {
-      "source": "/((?!api/|.*\\.[a-zA-Z0-9]{1,5}(?:[?#]|$)).*)",
-      "destination": "/index.html"
     }
   ]
 }

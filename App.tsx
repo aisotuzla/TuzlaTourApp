@@ -54,10 +54,13 @@ const PracticalTravelInfo = React.lazy(() =>
   import('./components/PracticalTravelInfo').then((m) => ({ default: m.PracticalTravelInfo }))
 );
 const PlayerDashboard = React.lazy(() => import('./components/PlayerDashboard'));
+import { getSeoForPath, SITE_URL } from './utils/seoConfig';
 const TaskManager = React.lazy(() => import('./components/TaskManager'));
 const History = React.lazy(() => import('./components/History'));
 const Food = React.lazy(() => import('./components/Food'));
 const Accommodation = React.lazy(() => import('./components/Accommodation'));
+const AboutPage = React.lazy(() => import('./components/AboutPage'));
+const ContactPage = React.lazy(() => import('./components/ContactPage'));
 const getTabFromPath = (path: string): AppTab => {
   switch (path) {
     case '/': return AppTab.LANDING;
@@ -70,6 +73,7 @@ const getTabFromPath = (path: string): AppTab => {
     case '/qr-scan': return AppTab.QUEST;
     case '/dashboard': return AppTab.DASHBOARD;
     case '/admin': return AppTab.DASHBOARD;
+    case '/planner': return AppTab.TASK_MANAGER;
     case '/task-manager': return AppTab.TASK_MANAGER;
     case '/food': return AppTab.FOOD;
     case '/accommodation': return AppTab.ACCOMMODATION;
@@ -89,7 +93,7 @@ const getPathFromTab = (tab: AppTab): string => {
     case AppTab.QUEST: return '/quest';
     case AppTab.QR_SCAN: return '/quest';
     case AppTab.DASHBOARD: return '/dashboard';
-    case AppTab.TASK_MANAGER: return '/task-manager';
+    case AppTab.TASK_MANAGER: return '/planner';
     case AppTab.FOOD: return '/food';
     case AppTab.ACCOMMODATION: return '/accommodation';
     case AppTab.AR: return '/quest';
@@ -157,24 +161,62 @@ const AppContent: React.FC = () => {
   const [autoOpenScanner, setAutoOpenScanner] = useState(false);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.setAttribute('xml:lang', lang);
+    const htmlLang = lang === 'bs' ? 'bs-BA' : lang;
+    document.documentElement.lang = htmlLang;
+    document.documentElement.setAttribute('xml:lang', htmlLang);
 
-    const titles: Record<Language, string> = {
-      bs: 'Tuzla Tour Guide - interaktivni vodič kroz Tuzlu',
-      en: 'Tuzla Tour Guide - Interactive Guide for Tuzla',
-      de: 'Tuzla Tour Guide - Interaktiverführer für Tuzla',
-      tr: 'Tuzla Tour Guide - Tuzla için Dijital Rehber',
-    };
-    document.title = titles[lang];
+    const seo = getSeoForPath(location.pathname);
+    document.title = seo.title;
 
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) {
-      description.content = lang === 'bs'
-        ? 'Istražite Tuzlu i Panonska jezera uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, znamenitostima i Tuzla Quest programu.'
-        : 'Explore Tuzla with interactive city maps, transportation, accommodation, attractions and the Tuzla Quest experience.';
+      description.content = seo.description;
     }
-  }, [lang]);
+
+    let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.name = 'robots';
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.content = seo.robots || 'index, follow';
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `${SITE_URL}${seo.path}`;
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = `${SITE_URL}${seo.path}`;
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = seo.title;
+    const ogDesc = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    if (ogDesc) ogDesc.content = seo.description;
+    const twTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+    if (twTitle) twTitle.content = seo.title;
+    const twDesc = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
+    if (twDesc) twDesc.content = seo.description;
+
+    // Deduplicate and update route-specific JSON-LD
+    const existingJsonLd = document.querySelectorAll('script[type="application/ld+json"]');
+    existingJsonLd.forEach((node, idx) => {
+      if (idx > 0) node.remove();
+    });
+    let ldScript = document.getElementById('page-jsonld') as HTMLScriptElement | null;
+    if (!ldScript) {
+      ldScript = existingJsonLd[0] as HTMLScriptElement | null;
+    }
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = 'page-jsonld';
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
+    }
+    ldScript.textContent = JSON.stringify(seo.jsonLd);
+  }, [lang, location.pathname]);
 
   const completeQuest = async (
     questId: string,
@@ -275,7 +317,7 @@ const AppContent: React.FC = () => {
       delete (window as any).openTvrtkoScratch;
       delete (window as any).openKulinCharter;
     };
-  }, [lang, currentNarration, isPlaying, playNarration, pauseNarration, navigate]);
+  }, [lang, currentNarration, isPlaying, playNarration, pauseNarration, navigate, setIsTvrtkoScratchOpen, setIsKulinCharterCubeOpen]);
 
   return (
     <ImageProvider>
@@ -303,11 +345,11 @@ const AppContent: React.FC = () => {
         </div>
 
         <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center z-0 w-[50%] sm:w-auto pointer-events-none">
-          <h1 className="text-[3.8vw] sm:text-xl lg:text-2xl font-black tracking-tight leading-none uppercase flex flex-row flex-wrap sm:flex-nowrap justify-center items-center gap-1 sm:gap-1.5 text-center">
+          <span className="text-[3.8vw] sm:text-xl lg:text-2xl font-black tracking-tight leading-none uppercase flex flex-row flex-wrap sm:flex-nowrap justify-center items-center gap-1 sm:gap-1.5 text-center">
             <span className="text-blue-900">Tuzla</span>
             <span className="text-blue-500">Tour</span>
             <span className="text-amber-500">Guide</span>
-          </h1>
+          </span>
         </div>
 
         <div className="flex items-center justify-end z-10 w-16 sm:w-20">
@@ -389,7 +431,8 @@ const AppContent: React.FC = () => {
                     />
                   } />
                   <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
-                  <Route path="/task-manager" element={<TaskManager lang={lang} />} />
+                  <Route path="/planner" element={<TaskManager lang={lang} />} />
+                  <Route path="/task-manager" element={<Navigate to="/planner" replace />} />
                   <Route
                     path="/food"
                     element={
@@ -403,6 +446,8 @@ const AppContent: React.FC = () => {
                     }
                   />
                   <Route path="/accommodation" element={<Accommodation lang={lang} />} />
+                  <Route path="/about" element={<AboutPage lang={lang} />} />
+                  <Route path="/contact" element={<ContactPage lang={lang} />} />
                   <Route path="/ar" element={<Navigate to="/quest" replace />} />
 
                 </Routes>

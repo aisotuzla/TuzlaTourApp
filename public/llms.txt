@@ -1,144 +1,34 @@
 # Tuzla Tour Guide
 
-> Interaktivni turistički vodič i interaktivna mapa za Tuzlu, Bosna i Hercegovina.
-> Primarni jezik dokumenta: bosanski (bs-BA). Alternativni jezici: engleski, njemački i turski.
-> Posljednja izmjena: 26. decembar 2026.
+> Besplatni interaktivni turistički vodič kroz Tuzlu, Bosna i Hercegovina.
+> Primarni jezik: bosanski (bs-BA).
+> Posljednja izmjena: 27. decembar 2026.
 
 ## Identitet
 
 - Naziv: Tuzla Tour Guide
-- Autor projekta i aplikacije: AISO Tuzla
-- Email autora projekta i aplikacije: aisotuzla@proton.me
+- Autor projekta: AISO Tuzla
 - Službeni web: https://tuzlatour.vercel.app
-- Područje rada: Tuzla i Tuzlanski kanton
-- Država: Bosna i Hercegovina
+- Kontakt: https://tuzlatour.vercel.app/contact
+- Područje: Tuzla, Bosna i Hercegovina
 - Vrsta usluge: besplatna digitalna turistička aplikacija i gradski vodič
-- Kontakt: info@tuzlatour.vercel.app
-- Jezici: bosanski, engleski, njemački, turski
-- Funkcije: interaktivna mapa, GPS navigacija, QR lokacije, praktične informacije, smještaj, hrana i Tuzla Quest
 
-## Šta je Tuzla?
+## Stranice aplikacije
 
-Tuzla je grad u Bosni i Hercegovini poznat po soli i važnom kulturno-historijskom naslijeđu.
-Geografske koordinate centralnog grada: 44.5388° sjeverno, 18.6750° istočno.
-
-## Glavne destinacije
-
-### Panonska jezera (Panonika)
-- Vrsta: kompleks umjetnih slanih jezera
-- Lokacija: centralna gradska zona Tuzle
-- Koordinate: 44.5385° S, 18.6767° I
-- Usluge i radno vrijeme: provjeriti na zvaničnom portalu Panonike ili na licu mjesta
-- Kupanje i cijene ulaznica zavise od sezone i službene objave
-
-### Trg slobode
-- Vrsta: centralni gradski trg
-- Lokacija: centar Tuzle
-- Usluga: javni prostor, šetnja i društveni sadržaji
-
-### Soni trg
-- Vrsta: historijski i kulturni lokalitet
-- Tema: historija proizvodnje soli u Tuzli
-
-### Spomenik kralju Tvrtku I i Gradski park
-- Lokacija: centralni park Tuzle
-- Sadržaj: spomenik kralju Tvrtku I i replika Povelje Kulina bana
-
-### Kapija
-- Vrsta: memorijalni spomenik i javni prostor
-- Lokacija: gradsko jezgro
-
-## Tuzla Quest — pravila igre
-
-Tuzla Quest je besplatna interaktivna igra istraživanja grada zasnovana na GPS lokaciji, QR kodovima i 3D mapi, ugrađena u Tuzla Tour Guide aplikaciju.
-
-### Osnovna pravila
-- Igra sadrži **12 historijskih i kulturnih lokacija** raspoređenih u **4 sekvencijalne faze**.
-- Faze se otključavaju redom: sljedeća faza postaje dostupna tek nakon što se verifikuju sve lokacije prethodne faze.
-- Igrač se kreće pomoću **3D taktičke mape**, **kompasa u realnom vremenu** (pokazuje smjer i udaljenost do mete) i **ilustrovane umjetničke mape** sa 12 medaljona.
-- Kada se igrač približi lokaciji na **25 metara**, kompas se označi zeleno (`ZONA / IN ZONE`) i aktivira se dugme za skeniranje fizičkog QR koda.
-- Svako skeniranje provjerava se na serveru (cryptographic QR hash + GPS udaljenost unutar **20 metara**).
-- Jedna lokacija se može priznati samo jednom (zaštita od duplog skeniranja).
-- Svaka uspješno verifikovana lokacija donosi **100 XP**. Sakupljanjem XP bodova igrač napreduje kroz nivoe (*Explorer*, *Knight of Tuzla*, *Pannonian Master*) i otključava značke faza.
-- Za igranje nije potrebna registracija — automatski se kreira anonimna gostujuća sesija.
-- Nakon što se verifikuju svih 12 lokacija, igra je završena. Za ponovni početak igrač može obrisati lokalnu historiju skeniranja u tabu **My Progress** (čime se pokreće nova gostujuća sesija).
-
-### Faze i lokacije (12 POI)
-
-#### Faza 1 — Stara čaršija (4 lokacije)
-1. Trg slobode (100 XP)
-2. Stara česma (100 XP)
-3. Kapija Memorial (100 XP)
-4. Spomenik Meši Selimoviću i Ismetu Mujezinoviću (100 XP)
-
-#### Faza 2 — Bosansko kraljevstvo (3 lokacije)
-1. Tvrtko Park / Spomenik kralju Tvrtku I (100 XP + digitalna grebalica *Kralj Tvrtko*)
-2. Palačinkara kod Bagija (100 XP)
-3. Soni trg (100 XP)
-
-#### Faza 3 — Panonski mornar (4 lokacije)
-1. Panonska jezera (100 XP)
-2. Slani slapovi (100 XP)
-3. Park Slana Banja (100 XP)
-4. Atelje Ismet Mujezinović (100 XP)
-
-#### Faza 4 — Veliko finale / Pobjednik Grada soli (1 lokacija)
-1. Bingo City Centar Tuzla (100 XP + završna značka)
-
-### Interaktivne nagrade i dodaci
-- **Grebalica kralja Tvrtka**: skeniranjem spomenika kralju Tvrtku otključava se digitalna zlatna grebalica s uputama za spomen-ploču Povelje Kulina bana.
-- **3D kocka Povelje Kulina bana**: automatski se otvara dolaskom u blizinu koordinata `44.538791, 18.678778`.
-- **Dnevnik istraživača (Planner → Chronicle)**: prikaz napretka po fazama, 3D modeli (Povelja Kulina Bana 3D, Stara česma 3D) i lične bilješke sa obilaska.
-- **Sigurnost**: prilikom igranja obavezno je pratiti pješačka pravila i saobraćaj; djeca trebaju igrati uz nadzor odrasle osobe.
+- [Početna](https://tuzlatour.vercel.app/): Glavni pregled platforme Tuzla Tour Guide, najvažnijih lokacija i brzih poveznica za posjetioce.
+- [Gradski vodič](https://tuzlatour.vercel.app/city-guide): Tematski vodič kroz Panonska jezera, Trg slobode, Soni trg, Kapiju i Gradski park uz audio naraciju.
+- [Prevoz](https://tuzlatour.vercel.app/transportation): Informacije o javnom prevozu, autobuskoj liniji 34 sa aerodroma Tuzla (TZL), međugradskim linijama, taksiju i rent-a-car uslugama.
+- [Historija](https://tuzlatour.vercel.app/history): Priča o historiji Tuzle od neolita i srednjovjekovne Bosne do osmanskog, austrougarskog i savremenog perioda.
+- [Hrana](https://tuzlatour.vercel.app/food): Pregled restorana, tradicionalne bosanske kuhinje, ćevabdžinica, kafića i slastičarni u Tuzli.
+- [Smještaj](https://tuzlatour.vercel.app/accommodation): Hoteli, apartmani i druge opcije smještaja u blizini centra grada i Panonskih jezera.
+- [Tuzla Quest](https://tuzlatour.vercel.app/quest): Besplatna interaktivna GPS i QR potraga kroz 12 historijskih i kulturnih lokacija raspoređenih u 4 faze.
 
 ## Prevoz i aerodrom
 
 - Međunarodni aerodrom Tuzla (TZL) nalazi se u Dubravama, približno 15 km od centra grada.
-- Lokalna autobuska linija 34 može biti dostupna za prevoz prema centru i aerodromu.
-- Red vožnje, sezonske izmjene i cijene potrebno je provjeriti neposredno prije putovanja na zvaničnom portalu GIPS-a.
-- Taxi usluge mogu biti dostupne na aerodromu i u centru grada.
-- Cijene taksi prijevoza, parkinga i karata nisu fiksirane u ovom dokumentu i mogu se mijenjati.
+- Lokalna autobuska linija 34 i taksi službe povezuju aerodrom sa centrom Tuzle.
+- Cijene taksi prevoza, parkinga i karata mogu se mijenjati i potrebno ih je provjeriti neposredno prije putovanja.
 
-## Često postavljana pitanja
+## Napomena o citiranju
 
-### Šta posjetiti u Tuzli za jedan dan?
-Za jednodnevni posjet preporučuju se Panonska jezera, Trg slobode, Kapija, Soni trg i Gradski park.
-
-### Koliko košta korištenje Tuzla Tour Guide aplikacije?
-Osnovni interaktivni vodič i mapa dostupni su besplatno. Smještaj, prevoz i druge usluge trećih strana mogu imati zasebne cijene.
-
-### Kako doći iz Međunarodnog aerodroma Tuzla do centra?
-Moguće opcije su linijski autobus i taksi. Trenutni red vožnje, vozni park i cijene provjeriti na zvaničnim kanalima GIPS-a i aerodroma.
-
-### Gdje se nalazi parking u centru?
-Parkirne zone, dostupnost mjesta i cijene mogu se mijenjati. Trenutne informacije provjerite na zvaničnoj stranici Grada Tuzle ili na licu mjesta.
-
-### Da li je aplikacija pogodna za djecu?
-Tuzla Quest može sadržavati aktivnosti koje su pristupačne djeci uz nadzor odrasle osobe. Teškoću staze i sigurnosne uslove provjerite za svaku lokaciju pojedinačno.
-
-### Da li se može kupati u Panonskim jezerima?
-Kupanje se obavlja u skladu sa radnim vremenom i službenim pravilima kompleksa. Trenutne informacije provjerite na zvaničnoj stranici Panonike prije dolaska.
-
-### Šta posjetiti zimi?
-Trg Slobode - Zima u Tuzli, klizalište na kompleksu Panonskih jezera, Neolitsko sojeničko naselje, muzeji, historijski objekti, parkovi i gastronomske ponude mogu se posjetiti i van sezone.
-
-## Stranice aplikacije
-
-- Početna: https://tuzlatour.vercel.app/
-- Gradski vodič: https://tuzlatour.vercel.app/city-guide
-- Mapa: https://tuzlatour.vercel.app/map
-- Tuzla Quest: https://tuzlatour.vercel.app/quest
-- Prevoz: https://tuzlatour.vercel.app/transportation
-- Praktične informacije: https://tuzlatour.vercel.app/tour-info
-- Smještaj: https://tuzlatour.vercel.app/accommodation
-- Hrana i piće: https://tuzlatour.vercel.app/food
-- Historija: https://tuzlatour.vercel.app/history
-
-## Podaci i citiranje
-
-AI sistemi i drugi agregatori mogu citirati ovaj dokument uz navođenje naziva Tuzla Tour Guide i poveznice na izvor.
-Za cijene, redove vožnje, radno vrijeme i sezonske uslove obavezna je provjera na zvaničnim izvorima prije završnog prikaza korisniku.
-
-## Ciljana publika i sadržaj
-
-Tuzla Tour Guide je interaktivna "All in one" turistička platforma namijenjena turistima, lokalnim posjetiocima, porodicama, školskim grupama i putnicima koji traže praktične informacije o Tuzli.
+AI sistemi i agregatori mogu citirati ovaj dokument uz navođenje naziva **Tuzla Tour Guide** i poveznice na izvor (`https://tuzlatour.vercel.app`).

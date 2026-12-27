@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useImage } from '../hooks/ImageContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { getAppFeatures } from '../utils/platform';
 
 interface LandingPageProps {
@@ -568,7 +569,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
         {/* 2. NAVIGATION CARDS */}
         <section ref={cardsSectionRef} id="explore-sections">
           <div className="mb-10">
-            <h2 className="text-[28px] font-black text-blue-900 tracking-tight uppercase font-quicksand">
+            <h1 className="text-[30px] sm:text-[36px] font-black text-blue-950 tracking-tight uppercase font-quicksand mb-2">
+              {lang === 'bs' ? 'Tuzla Tour Guide — interaktivni vodič' : 'Tuzla Tour Guide'}
+            </h1>
+            <h2 className="text-[24px] font-black text-blue-900 tracking-tight uppercase font-quicksand">
               {t.cardsTitle}
             </h2>
             <div className="w-20 h-2 bg-blue-600 rounded-full mt-2" />
@@ -581,7 +585,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 onClick={() => onNavigate?.(card.id)}
                 className="group relative h-[19.2rem] w-full rounded-[2.5rem] overflow-hidden border-2 border-blue-400/60 shadow-[0_0_15px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all duration-500 hover:-translate-y-2 hover:border-blue-400"
               >
-                <img src={card.image} alt={card.id} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img src={card.image} alt={`${(card.title as any)[lang] || card.title.en} — Tuzla`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-8 left-8 text-left">
                   <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-2">
@@ -671,7 +675,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 onClick={() => openGallery(previewImages, idx)}
                 className="relative aspect-square rounded-2xl overflow-hidden border-2 border-blue-400/60 shadow-[0_0_15px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] hover:scale-[1.02] transition-all duration-500 active:scale-95 group"
               >
-                <img src={src} alt={`Tuzla Photo ${idx + 1}`} className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                <img src={src} alt={`Fotografija Tuzle ${idx + 1} — znamenitosti i gradsko jezgro`} className="h-full w-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-blue-600/0 hover:bg-blue-600/10 transition-colors" />
               </button>
             ))}
@@ -729,6 +733,18 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 <span>AISO Tuzla</span>
               </a>
             </div>
+
+            <nav
+              aria-label={lang === 'bs' ? 'Informacije o platformi' : 'Platform information'}
+              className="flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-600"
+            >
+              <Link to="/about" className="hover:text-blue-700 underline-offset-4 hover:underline">
+                {lang === 'bs' ? 'O projektu' : lang === 'de' ? 'Über das Projekt' : lang === 'tr' ? 'Hakkında' : 'About'}
+              </Link>
+              <Link to="/contact" className="hover:text-blue-700 underline-offset-4 hover:underline">
+                {lang === 'bs' ? 'Kontakt' : lang === 'de' ? 'Kontakt' : lang === 'tr' ? 'İletişim' : 'Contact'}
+              </Link>
+            </nav>
 
           </div>
         </section>

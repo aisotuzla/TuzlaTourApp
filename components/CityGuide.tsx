@@ -5,6 +5,7 @@ import { useAudioGuide } from '../contexts/AudioGuideContext';
 import { CalendarPlus, Check, Volume2, VolumeX } from 'lucide-react';
 import { addToItinerary } from '../utils/itineraryUtils';
 import { CITY_GUIDE_PAGES } from '../utils/cityGuideData';
+
 // TTS removed
 
 interface CityGuideProps {
@@ -81,9 +82,10 @@ const CityGuide: React.FC<CityGuideProps> = ({ lang }) => {
         </h1>
         <p className="text-xs sm:text-sm font-semibold text-slate-500">
           {lang === 'bs'
-            ? 'Istražite tematske stranice Tuzle uz interaktivni audio vodič i planer posjete'
-            : 'Explore Tuzla thematic pages with interactive audio readout and visit planner'}
+            ? 'Istražite tematske stranice Tuzle uz interaktivni audio vodič i pregled glavnih znamenitosti'
+            : 'Explore Tuzla thematic pages with interactive audio guide and landmark overview'}
         </p>
+        
       </div>
 
       {/* Guide Theme Cards */}
@@ -178,7 +180,7 @@ const CityGuide: React.FC<CityGuideProps> = ({ lang }) => {
           className="relative w-full rounded-[2rem] overflow-hidden shadow-xl border-2 border-blue-400/40 opacity-95 transition-all hover:opacity-100 cursor-pointer group"
           onClick={() => handleImageTap(items.length + 1)}
         >
-          <img src={emergencySrc} alt="Emergency Info" className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.01]" />
+          <img src={emergencySrc} alt={lang === 'bs' ? 'Hitne informacije i korisni brojevi telefona u Tuzli' : 'Emergency information and useful phone numbers in Tuzla'} className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.01]" />
         </div>
       </div>
     </div>

@@ -5,6 +5,8 @@ import {
   Compass,
   Gamepad2,
   History as HistoryIcon,
+  Info,
+  Mail,
   Map as MapIcon,
   QrCode,
   Trophy,
@@ -78,9 +80,19 @@ export const CATEGORY_SUBTABS: Record<Exclude<MainCategory, null>, SubTabItem[]>
       icon: Bus,
     },
     {
-      path: '/task-manager',
+      path: '/planner',
       label: { en: 'Planner', bs: 'Planer', de: 'Planer', tr: 'Planlayıcı' },
       icon: CheckSquare,
+    },
+    {
+      path: '/about',
+      label: { en: 'About', bs: 'O projektu', de: 'Über uns', tr: 'Hakkında' },
+      icon: Info,
+    },
+    {
+      path: '/contact',
+      label: { en: 'Contact', bs: 'Kontakt', de: 'Kontakt', tr: 'İletişim' },
+      icon: Mail,
     },
   ],
 };
@@ -92,7 +104,7 @@ export const getCategoryFromPath = (pathname: string): MainCategory => {
   if (['/map', '/quest', '/qr-scan', '/dashboard', ].includes(pathname)) {
     return 'tuzla-quest';
   }
-  if (['/tour-info', '/task-manager', '/transportation'].includes(pathname)) {
+  if (['/tour-info', '/planner', '/task-manager', '/transportation', '/about', '/contact'].includes(pathname)) {
     return 'tour-info';
   }
   return null;

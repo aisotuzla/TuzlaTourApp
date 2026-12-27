@@ -9,7 +9,7 @@
 
 Projekat se u aplikaciji i dokumentaciji naziva **Tuzla Tour Guide / AISO Tuzla**. Amir Mulaosmanović je predlagač projekta, a „AISO Tuzla“ je radni naziv budućeg startupa i trenutno nije registrovano pravno lice. Formalni voditelj obrade, njegova puna adresa i odgovornosti moraju se potvrditi prije objave konačne pravne obavijesti.
 
-Za pitanja i zahtjeve u vezi s privatnošću možete pisati na [aisotuzla@proton.me](mailto:aisotuzla@proton.me) sa naslovom „Zahtjev za privatnost — Tuzla Tour Guide“. Nemojte slati lozinke, tajne ključeve ni nepotrebne identifikacione dokumente.
+Za pitanja i zahtjeve u vezi s privatnošću možete se javiti putem [kontakt forme](https://tuzlatour.vercel.app/contact) sa naslovom „Zahtjev za privatnost — Tuzla Tour Guide“. Nemojte slati lozinke, tajne ključeve ni nepotrebne identifikacione dokumente.
 
 ## 2. Koje podatke aplikacija obrađuje?
 
@@ -64,7 +64,7 @@ Tačan spisak aktivnih pružalaca, njihove uloge, podobrađivači, lokacije obra
 
 Za sada nisu potvrđeni jedinstveni rokovi čuvanja za serverske Quest zapise, tehničke logove i sigurnosne kopije. Rokovi i postupak sigurnog brisanja moraju se odrediti i objaviti prije produkcijske upotrebe.
 
-Možete zatražiti informacije o podacima, pristup ili ispravku/brisanje gdje su takva prava primjenjiva. Obratite se na [aisotuzla@proton.me](mailto:aisotuzla@proton.me). Ako znate pseudonimni identifikator gosta, možete ga navesti radi lakšeg pronalaska zapisa; nemojte slati više podataka nego što je potrebno.
+Možete zatražiti informacije o podacima, pristup ili ispravku/brisanje gdje su takva prava primjenjiva. Obratite se putem [kontakt forme](https://tuzlatour.vercel.app/contact). Ako znate pseudonimni identifikator gosta, možete ga navesti radi lakšeg pronalaska zapisa; nemojte slati više podataka nego što je potrebno.
 
 Resetovanje lokalne historije ili aplikacije nije isto što i zahtjev za brisanje serverskih podataka. Trenutna implementacija ne potvrđuje automatsko brisanje svih cloud zapisa prilikom lokalnog reseta.
 
