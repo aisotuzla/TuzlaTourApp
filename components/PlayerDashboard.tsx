@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Globe,
   HelpCircle,
+  Mail,
   MapPin,
   Play,
   QrCode,
@@ -28,6 +29,7 @@ import { Preferences } from '@capacitor/preferences';
 
 import { ensurePlayerSession } from '../lib/playerSession';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
+import { ContactUsModal } from './ContactUsModal';
 import QuestLandmarkCamera from './QuestLandmarkCamera';
 import { Language } from '../types';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
@@ -346,6 +348,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   const [activeRewardHtml, setActiveRewardHtml] = useState<{ url: string; title: string } | null>(null);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
 
   // 5. FAQ State
@@ -1247,6 +1250,19 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               </div>
               <ExternalLink size={14} className="opacity-70 group-hover:opacity-100" />
             </a>
+
+            {/* CONTACT US (4th button) */}
+            <button
+              type="button"
+              onClick={() => setIsContactModalOpen(true)}
+              className="flex items-center justify-between p-3.5 rounded-xl bg-slate-900 text-white font-black shadow-xs hover:bg-slate-800 active:scale-95 transition-all group border-2 border-slate-700 cursor-pointer"
+            >
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-5 h-5 text-amber-300 shrink-0" />
+                <span className="text-xs uppercase tracking-wider">CONTACT US</span>
+              </div>
+              <ExternalLink size={14} className="opacity-70 group-hover:opacity-100" />
+            </button>
           </div>
         </section>
 
@@ -1256,6 +1272,12 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
         </footer>
 
       </div>
+
+      <ContactUsModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+        lang={lang}
+      />
 
       {/* ── Interactive Reward HTML Modal ── */}
       <AnimatePresence>

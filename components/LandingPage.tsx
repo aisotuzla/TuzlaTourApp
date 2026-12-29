@@ -14,7 +14,6 @@ import {
   Loader2
 } from 'lucide-react';
 import { useImage } from '../hooks/ImageContext';
-import { Link } from 'react-router-dom';
 import { getAppFeatures } from '../utils/platform';
 
 interface LandingPageProps {
@@ -727,18 +726,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 <span>AISO Tuzla</span>
               </a>
             </div>
-
-            <nav
-              aria-label={lang === 'bs' ? 'Informacije o platformi' : 'Platform information'}
-              className="flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-600"
-            >
-              <Link to="/about" className="hover:text-blue-700 underline-offset-4 hover:underline">
-                {lang === 'bs' ? 'O projektu' : lang === 'de' ? 'Über das Projekt' : lang === 'tr' ? 'Hakkında' : 'About'}
-              </Link>
-              <Link to="/contact" className="hover:text-blue-700 underline-offset-4 hover:underline">
-                {lang === 'bs' ? 'Kontakt' : lang === 'de' ? 'Kontakt' : lang === 'tr' ? 'İletişim' : 'Contact'}
-              </Link>
-            </nav>
 
           </div>
         </section>

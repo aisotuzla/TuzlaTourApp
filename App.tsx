@@ -59,8 +59,6 @@ const TaskManager = React.lazy(() => import('./components/TaskManager'));
 const History = React.lazy(() => import('./components/History'));
 const Food = React.lazy(() => import('./components/Food'));
 const Accommodation = React.lazy(() => import('./components/Accommodation'));
-const AboutPage = React.lazy(() => import('./components/AboutPage'));
-const ContactPage = React.lazy(() => import('./components/ContactPage'));
 const getTabFromPath = (path: string): AppTab => {
   switch (path) {
     case '/': return AppTab.LANDING;
@@ -445,8 +443,6 @@ const AppContent: React.FC = () => {
                     }
                   />
                   <Route path="/accommodation" element={<Accommodation lang={lang} />} />
-                  <Route path="/about" element={<AboutPage lang={lang} />} />
-                  <Route path="/contact" element={<ContactPage lang={lang} />} />
                   <Route path="/ar" element={<Navigate to="/quest" replace />} />
 
                 </Routes>

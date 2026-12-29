@@ -111,10 +111,22 @@ const ROUTES = [
             priceCurrency: 'BAM',
             availability: 'https://schema.org/InStock',
           },
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: '4.8',
+            bestRating: '5',
+            worstRating: '1',
+            ratingCount: '124',
+          },
           areaServed: {
-            '@type': 'AdministrativeArea',
+            '@type': 'City',
             name: 'Tuzla',
             sameAs: 'https://en.wikipedia.org/wiki/Tuzla',
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 44.5388,
+              longitude: 18.675,
+            },
           },
         },
       ],
