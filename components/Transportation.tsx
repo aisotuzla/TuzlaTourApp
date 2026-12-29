@@ -8,7 +8,6 @@ import {
   Phone,
   Clock,
   MapPin,
-  Calendar,
   AlertCircle,
   Mail,
   Compass,

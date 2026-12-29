@@ -155,7 +155,7 @@ const readState = async (): Promise<{ expenses: ExpenseItem[]; itinerary: Itiner
   }
 };
 
-const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) => {
+const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo: _onOpenQuickTourInfo }) => {
   const { unlockedRewards } = useGlobalApp();
   const [isChronicleOpen, setIsChronicleOpen] = useState(false);
   const chroniclePhases = useMemo(

@@ -1,14 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Award,
   BookOpen,
-  Camera,
   Car,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  CircleAlert,
   Compass,
   ExternalLink,
   Globe,
@@ -335,13 +333,13 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   const navigate = useNavigate();
   const t = copy[lang] || copy.en;
   const isOnline = useNetwork();
-  const { unlockedRewards, setUnlockedRewards, resetQuestProgress, setIsTvrtkoScratchOpen, setActivePhaseCelebration } = useGlobalApp();
+  const { unlockedRewards, setUnlockedRewards, resetQuestProgress, setActivePhaseCelebration } = useGlobalApp();
 
   // 1. Dashboard State
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardError] = useState('');
-  const [guestId, setGuestId] = useState('');
+  const [_guestId, setGuestId] = useState('');
 
   // 4. Ledger & Completed Quests State
   const [ledger, setLedger] = useState<LedgerEntry[]>([]);

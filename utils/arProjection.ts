@@ -176,7 +176,7 @@ export function projectEnuToScreen(
   const worldBearingRad = Math.atan2(enu.x, enu.y);
   const worldBearingDeg = (worldBearingRad * 180) / Math.PI;
 
-  let relativeBearing = (((worldBearingDeg - heading) + 540) % 360) - 180;
+  const relativeBearing = (((worldBearingDeg - heading) + 540) % 360) - 180;
   const relBearingRad = (relativeBearing * Math.PI) / 180;
   const zCam = horizontalDist * Math.cos(relBearingRad);
 

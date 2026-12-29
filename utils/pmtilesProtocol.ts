@@ -19,7 +19,7 @@ let downloadPromise: Promise<boolean> | null = null;
  * Normalizes PMTiles URLs to prevent double-slash / protocol-relative hostname bugs.
  */
 export function normalizePMTilesUrl(rawUrl: string): { key: string; fetchUrl: string } {
-  let clean = rawUrl.replace(/^pmtiles:\/\//, '');
+  const clean = rawUrl.replace(/^pmtiles:\/\//, '');
 
   if (clean.startsWith('http://') || clean.startsWith('https://')) {
     return { key: clean, fetchUrl: clean };

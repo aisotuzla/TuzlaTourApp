@@ -36,7 +36,7 @@ export const KulinCharterModal: React.FC<KulinCharterModalProps> = ({
       setTimeout(() => window.URL.revokeObjectURL(blobUrl), 3000);
       setDownloadSuccess(true);
       setTimeout(() => setDownloadSuccess(false), 4000);
-    } catch (e) {
+    } catch {
       const link = document.createElement('a');
       link.href = assetUrl;
       link.download = filename;

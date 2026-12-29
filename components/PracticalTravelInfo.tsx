@@ -30,7 +30,7 @@ interface PracticalTravelInfoProps {
 
 export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
   lang,
-  onSwitchToItinerary,
+  onSwitchToItinerary: _onSwitchToItinerary,
 }) => {
   const [isWarningDismissed, setIsWarningDismissed] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'flights' | 'bus' | 'entry' | 'health' | 'simMoney' | 'tourAgency'>('all');

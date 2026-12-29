@@ -246,7 +246,6 @@ interface AccommodationProps {
 
 const Accommodation: React.FC<AccommodationProps> = ({ lang }) => {
   const t = copy[lang] ?? copy.en;
-  const { openGallery } = useImage();
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 pb-32 space-y-16">
