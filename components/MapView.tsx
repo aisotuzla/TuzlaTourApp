@@ -190,7 +190,7 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
               <h4 style="margin:0 0 4px; font-weight:800; color:#1e293b; font-size:13px;">${navigationTarget.name}</h4>
               ${navigationTarget.address ? `<p style="margin:0 0 8px; font-size:11px; color:#64748b;">${navigationTarget.address}</p>` : ''}
               <button onclick="window.startNavigationFromPopup('${navigationTarget.name.replace(/'/g, "\\'")}', ${navigationTarget.lat}, ${navigationTarget.lon})" style="width:100%; background:#2563eb; border:none; border-radius:6px; color:white; padding:6px 0; font-weight:800; font-size:11px; cursor:pointer; font-family:'Quicksand',sans-serif;">
-                ${lang === 'bs' ? '🧭 Navigacija' : '🧭 Navigate'}
+                ${lang === 'bs' ? '🧭 Navigacija' : lang === 'tr' ? '🧭 Yol Tarifi' : '🧭 Navigate'}
               </button>
             </div>
           `)
@@ -681,7 +681,7 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
           <div style="font-family: 'Quicksand', sans-serif; padding: 6px; color: #1e293b;">
             <div style="font-weight: 800; font-size: 14px; margin-bottom: 6px;">${result.display_name}</div>
             <button onclick="window.startNavigationFromPopup('${result.display_name.replace(/'/g, "\\'")}', ${result.lat}, ${result.lon})" style="width:100%; background:#2563eb; border:none; border-radius:6px; color:white; padding:4px 0; font-weight:800; font-size:11px; cursor:pointer; font-family:'Quicksand',sans-serif; box-shadow:0 2px 6px rgba(37,99,235,0.2);">
-              ${lang === 'bs' ? 'Navigacija' : 'Navigate'}
+              ${lang === 'bs' ? 'Navigacija' : lang === 'tr' ? 'Yol Tarifi' : 'Navigate'}
             </button>
           </div>
         `))
@@ -868,7 +868,7 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
             <Loader2 className="absolute inset-0 m-auto text-blue-500 animate-pulse" size={32} />
           </div>
           <p className="mt-8 text-blue-400 font-black uppercase tracking-[0.3em] text-sm animate-bounce">
-            {lang === 'bs' ? 'Učitavanje Mape...' : 'Loading Map Experience...'}
+            {lang === 'bs' ? 'Učitavanje Mape...' : lang === 'tr' ? 'Harita Yükleniyor...' : 'Loading Map Experience...'}
           </p>
         </div>
       )}

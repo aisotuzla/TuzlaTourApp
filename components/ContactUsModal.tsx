@@ -19,6 +19,7 @@ type InquiryTopic = 'partnership' | 'general' | 'correction' | 'privacy';
 
 export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose, lang }) => {
   const isBs = lang === 'bs';
+  const isTr = lang === 'tr';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -72,7 +73,7 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
           <div className="flex items-center gap-2.5">
             <Mail className="w-5 h-5 text-amber-300" />
             <h2 id="contact-us-modal-title" className="text-sm sm:text-base font-black uppercase tracking-wider">
-              {isBs ? 'O nama i kontakt' : 'Contact Us & About'}
+              {isBs ? 'O nama i kontakt' : isTr ? 'Hakkımızda ve İletişim' : 'Contact Us & About'}
             </h2>
           </div>
           <button
@@ -107,7 +108,9 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {isBs
                 ? 'AISO Tuzla je inicijativa za AI Search Optimization (AISO), semantički web i PWA rješenja u Bosni i Hercegovini. Tuzla Tour Guide je naš besplatni interaktivni vodič sa 3D mapom, javnim prevozom, smještajem, gastronomijom i GPS/QR igrom Tuzla Quest za turiste, lokalno stanovništvo i migrante.'
-                : 'AISO Tuzla is an AI Search Optimization (AISO), semantic web, and PWA initiative in Bosnia and Herzegovina. Tuzla Tour Guide is our free interactive guide featuring a 3D map, public transport, accommodation, dining, and the GPS/QR Tuzla Quest game for tourists, locals, and migrants.'}
+                : isTr
+                  ? 'AISO Tuzla; Bosna-Hersek’te Yapay Zeka Arama Optimizasyonu (AISO), semantik web ve PWA çözümleri geliştiren bir girişimdir. Tuzla Tour Guide; turistler, yerel halk ve göçmenler için 3D harita, toplu taşıma, konaklama, gastronomi ve GPS/QR tabanlı Tuzla Quest oyununu sunan ücretsiz etkileşimli rehberimizdir.'
+                  : 'AISO Tuzla is an AI Search Optimization (AISO), semantic web, and PWA initiative in Bosnia and Herzegovina. Tuzla Tour Guide is our free interactive guide featuring a 3D map, public transport, accommodation, dining, and the GPS/QR Tuzla Quest game for tourists, locals, and migrants.'}
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-600 pt-1">
               <a href="mailto:aiso_tuzla@proton.me" className="text-blue-700 hover:underline">
@@ -123,7 +126,7 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
           {/* Contact Form */}
           <section className="space-y-4">
             <h3 className="text-base font-black text-blue-950">
-              {isBs ? 'Pošaljite upit' : 'Send an Inquiry'}
+              {isBs ? 'Pošaljite upit' : isTr ? 'Mesaj Gönderin' : 'Send an Inquiry'}
             </h3>
 
             {submitted && (
@@ -140,7 +143,7 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="block space-y-1 text-xs font-bold text-slate-700">
-                  <span>{isBs ? 'Ime / Organizacija' : 'Name / Organization'}</span>
+                  <span>{isBs ? 'Ime / Organizacija' : isTr ? 'Ad / Kurum' : 'Name / Organization'}</span>
                   <input
                     type="text"
                     required
@@ -152,7 +155,7 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
                 </label>
 
                 <label className="block space-y-1 text-xs font-bold text-slate-700">
-                  <span>{isBs ? 'Vaš e-mail' : 'Your Email'}</span>
+                  <span>{isBs ? 'Vaš e-mail' : isTr ? 'E-posta Adresiniz' : 'Your Email'}</span>
                   <input
                     type="email"
                     required
@@ -165,29 +168,29 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
               </div>
 
               <label className="block space-y-1 text-xs font-bold text-slate-700">
-                <span>{isBs ? 'Tema upita' : 'Topic'}</span>
+                <span>{isBs ? 'Tema upita' : isTr ? 'Konu' : 'Topic'}</span>
                 <select
                   value={topic}
                   onChange={(e) => setTopic(e.target.value as InquiryTopic)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
                 >
                   <option value="partnership">
-                    {isBs ? 'Saradnja, sponzorstvo ili AISO usluge' : 'Partnership, Sponsorship, or AISO Services'}
+                    {isBs ? 'Saradnja, sponzorstvo ili AISO usluge' : isTr ? 'İş Birliği, Sponsorluk veya AISO Hizmetleri' : 'Partnership, Sponsorship, or AISO Services'}
                   </option>
                   <option value="general">
-                    {isBs ? 'Opći upit o vodiču' : 'General Guide Inquiry'}
+                    {isBs ? 'Opći upit o vodiču' : isTr ? 'Rehber Hakkında Genel Soru' : 'General Guide Inquiry'}
                   </option>
                   <option value="correction">
-                    {isBs ? 'Prijava greške ili ažuriranje lokacije' : 'Report an Error or Update a Location'}
+                    {isBs ? 'Prijava greške ili ažuriranje lokacije' : isTr ? 'Hata Bildirimi veya Konum Güncelleme' : 'Report an Error or Update a Location'}
                   </option>
                   <option value="privacy">
-                    {isBs ? 'Privatnost i GDPR zahtjev' : 'Privacy & GDPR Request'}
+                    {isBs ? 'Privatnost i GDPR zahtjev' : isTr ? 'Gizlilik ve GDPR Talebi' : 'Privacy & GDPR Request'}
                   </option>
                 </select>
               </label>
 
               <label className="block space-y-1 text-xs font-bold text-slate-700">
-                <span>{isBs ? 'Poruka' : 'Message'}</span>
+                <span>{isBs ? 'Poruka' : isTr ? 'Mesajınız' : 'Message'}</span>
                 <textarea
                   required
                   rows={4}
@@ -203,7 +206,7 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose,
                 className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-800 transition-colors cursor-pointer"
               >
                 <Send className="h-4 w-4" />
-                {isBs ? 'Pripremi e-mail poruku' : 'Prepare Email Draft'}
+                {isBs ? 'Pripremi e-mail poruku' : isTr ? 'E-posta Taslağı Hazırla' : 'Prepare Email Draft'}
               </button>
             </form>
           </section>

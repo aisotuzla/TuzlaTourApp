@@ -617,7 +617,12 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       phone: '+387 35 360 725',
       rawPhone: '+38735360725',
       altPhone: '+387 62 979 333 (Viber)',
-      desc: 'Largest official city taxi dispatch network in Tuzla. 24/7 service.',
+      desc: {
+        en: 'Largest official city taxi dispatch network in Tuzla. 24/7 service.',
+        bs: 'Najveća službena gradska taksi mreža u Tuzli. Usluga 0–24.',
+        de: 'Größtes offizielles Stadttaxi-Netz in Tuzla. 24/7-Service.',
+        tr: 'Tuzla’daki en büyük resmi şehir içi taksi ağı. 7/24 hizmet.',
+      },
       airportFare: '~30–40 BAM (€15–20)'
     },
     {
@@ -626,7 +631,12 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       phone: '1525',
       rawPhone: '1525',
       altPhone: '+387 35 251 525',
-      desc: 'Popular and fast downtown dispatch with clean vehicles, airport pickup on request.',
+      desc: {
+        en: 'Popular and fast downtown dispatch with clean vehicles, airport pickup on request.',
+        bs: 'Popularan i brz gradski taksi sa čistim vozilima, preuzimanje sa aerodroma na zahtjev.',
+        de: 'Beliebter und schneller City-Dispatcher mit sauberen Fahrzeugen, Flughafenabholung auf Anfrage.',
+        tr: 'Temiz araçlarla popüler ve hızlı şehir merkezi taksisi, talep üzerine havalimanı karşılama.',
+      },
       airportFare: '~30–40 BAM (€15–20)'
     },
     {
@@ -635,7 +645,12 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       phone: '+387 62 707 444',
       rawPhone: '+38762707444',
       altPhone: '0–24 Dispatch',
-      desc: 'Modern fleet operating round-the-clock across Tuzla Canton with upfront pricing.',
+      desc: {
+        en: 'Modern fleet operating round-the-clock across Tuzla Canton with upfront pricing.',
+        bs: 'Moderna flota koja radi 0–24 širom Tuzlanskog kantona sa jasnim cijenama.',
+        de: 'Moderne Flotte rund um die Uhr im Kanton Tuzla mit transparenter Preisgestaltung.',
+        tr: 'Tuzla Kantonu genelinde şeffaf fiyatlarla 7/24 hizmet veren modern filo.',
+      },
       airportFare: '~35 BAM fixed average'
     },
     {
@@ -644,7 +659,12 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       phone: '+387 61 430 000',
       rawPhone: '+38761430000',
       altPhone: 'Viber / WhatsApp',
-      desc: 'Reliable private transfers and airport pickups. English-speaking drivers available upon call.',
+      desc: {
+        en: 'Reliable private transfers and airport pickups. English-speaking drivers available upon call.',
+        bs: 'Pouzdani privatni transferi i aerodromska preuzimanja. Vozači sa znanjem engleskog jezika na poziv.',
+        de: 'Zuverlässige Privattransfers und Flughafenabholungen. Englischsprachige Fahrer auf Anfrage.',
+        tr: 'Güvenilir özel transferler ve havalimanı karşılamaları. Çağrı üzerine İngilizce bilen sürücüler.',
+      },
       airportFare: '~30–40 BAM'
     },
     {
@@ -653,7 +673,12 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       phone: '+387 61 012 111',
       rawPhone: '+38761012111',
       altPhone: '24/7 Available',
-      desc: 'Comfortable sedans and vans for airport arrival groups.',
+      desc: {
+        en: 'Comfortable sedans and vans for airport arrival groups.',
+        bs: 'Udobne limuzine i kombiji za grupe koje dolaze na aerodrom.',
+        de: 'Komfortable Limousinen und Vans für Flughafen-Ankunftsgruppen.',
+        tr: 'Havalimanına gelen gruplar için konforlu sedan ve minibüsler.',
+      },
       airportFare: '~35–45 BAM'
     },
     {
@@ -662,7 +687,12 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       phone: '+387 61 027 555',
       rawPhone: '+38761027555',
       altPhone: 'WhatsApp / Viber 24/7',
-      desc: 'Intercity and VIP airport greeting service from terminal gate to hotel door.',
+      desc: {
+        en: 'Intercity and VIP airport greeting service from terminal gate to hotel door.',
+        bs: 'Međugradski i VIP aerodromski doček od izlaza terminala do vrata hotela.',
+        de: 'Überland- und VIP-Flughafenempfang vom Terminalgate bis zur Hoteltür.',
+        tr: 'Terminal kapısından otel kapısına şehirlerarası ve VIP havalimanı karşılama hizmeti.',
+      },
       airportFare: '~40 BAM / €20'
     }
   ];
@@ -1777,7 +1807,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h4 className="font-black text-slate-900 text-lg">{taxi.name}</h4>
-                        <p className="text-xs text-slate-500 mt-0.5">{taxi.desc}</p>
+                        <p className="text-xs text-slate-500 mt-0.5">{taxi.desc[lang] || taxi.desc.en}</p>
                       </div>
                       {taxi.shortCall && (
                         <span className="rounded-2xl bg-amber-400 text-slate-950 px-3 py-1 text-xs font-black tracking-wider shrink-0 shadow-sm">

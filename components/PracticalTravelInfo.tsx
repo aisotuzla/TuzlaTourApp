@@ -22,6 +22,7 @@ import {
   CalendarCheck
 } from 'lucide-react';
 import { Language } from '../types';
+import { ONE_DAY_TOUR_DATA } from '../utils/oneDayTourData';
 
 interface PracticalTravelInfoProps {
   lang: Language;
@@ -33,7 +34,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
   onSwitchToItinerary: _onSwitchToItinerary,
 }) => {
   const [isWarningDismissed, setIsWarningDismissed] = useState(false);
-  const [selectedFilter, setSelectedFilter] = useState<'all' | 'flights' | 'bus' | 'entry' | 'health' | 'simMoney' | 'tourAgency'>('all');
+  const [selectedFilter, setSelectedFilter] = useState<'all' | 'oneDayTour' | 'flights' | 'bus' | 'entry' | 'health' | 'simMoney' | 'tourAgency'>('all');
 
   const content = {
     en: {
@@ -578,7 +579,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
 
         {/* Category Filters */}
         <div className="mt-6 flex flex-wrap gap-2 pt-2 border-t border-white/10">
-          {(['all', 'flights', 'bus', 'entry', 'health', 'simMoney', 'tourAgency'] as const).map((key) => (
+          {(['all', 'oneDayTour', 'flights', 'bus', 'entry', 'health', 'simMoney', 'tourAgency'] as const).map((key) => (
             <button
               key={key}
               onClick={() => setSelectedFilter(key)}
@@ -587,7 +588,9 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                 : 'bg-white/10 text-white/80 hover:bg-white/20'
                 }`}
             >
-              {t.filters[key]}
+              {key === 'oneDayTour'
+                ? (lang === 'bs' ? '🗺️ Jednodnevna tura' : lang === 'tr' ? '🗺️ 1 Günlük Tur' : lang === 'de' ? '🗺️ Tagestour' : '🗺️ One-Day Tour')
+                : t.filters[key]}
             </button>
           ))}
         </div>
@@ -595,6 +598,77 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
 
       {/* Grid of Practical Sections */}
       <div className="space-y-6">
+        {/* SECTION 0: One-Day Tour Itinerary */}
+        {(selectedFilter === 'all' || selectedFilter === 'oneDayTour') && (
+          <section className="rounded-[1.75rem] border border-blue-100 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-black uppercase tracking-wider text-amber-800">
+                  <Clock className="h-3.5 w-3.5" />
+                  {ONE_DAY_TOUR_DATA.duration_hours}h • 12 {lang === 'bs' ? 'stanica' : lang === 'tr' ? 'durak' : 'stops'}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-blue-950">
+                  {lang === 'bs' ? ONE_DAY_TOUR_DATA.title.bs : ONE_DAY_TOUR_DATA.title.en}
+                </h2>
+                <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
+                  {lang === 'bs' ? ONE_DAY_TOUR_DATA.description.bs : ONE_DAY_TOUR_DATA.description.en}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {ONE_DAY_TOUR_DATA.arrival.map((arr) => (
+                <div key={arr.type} className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4 space-y-1">
+                  <div className="font-bold text-sm text-blue-950">
+                    {arr.type === 'airport' ? '✈️ ' : '🚌 '}
+                    {lang === 'bs' ? arr.name.bs : arr.name.en}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {lang === 'bs' ? arr.notes.bs : arr.notes.en}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {ONE_DAY_TOUR_DATA.itinerary.map((stop) => (
+                <article
+                  key={stop.id}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5 hover:border-blue-300 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                    <span className="rounded-full bg-blue-700 text-white px-2.5 py-0.5">
+                      #{stop.order} • {lang === 'bs' ? stop.period.bs : stop.period.en}
+                    </span>
+                    <span className="text-slate-600">{stop.estimated_time}</span>
+                  </div>
+                  <div>
+                    <h3 className="text-base font-black text-slate-900">
+                      {lang === 'bs' ? stop.name.bs : stop.name.en}
+                    </h3>
+                    <p className="text-xs font-semibold text-blue-700">
+                      {lang === 'bs' ? stop.category.bs : stop.category.en} • {lang === 'bs' ? stop.location_note.bs : stop.location_note.en}
+                    </p>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {lang === 'bs' ? stop.activity.bs : stop.activity.en}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {(lang === 'bs' ? stop.highlights.bs : stop.highlights.en).map((hl) => (
+                      <span
+                        key={hl}
+                        className="rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-600"
+                      >
+                        {hl}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* SECTION 1: Flights & TZL */}
         {(selectedFilter === 'all' || selectedFilter === 'flights') && (
           <section className="rounded-[1.75rem] border border-blue-100 bg-white p-6 sm:p-8 shadow-sm">

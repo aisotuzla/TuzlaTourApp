@@ -83,7 +83,11 @@ const CityGuide: React.FC<CityGuideProps> = ({ lang }) => {
         <p className="text-xs sm:text-sm font-semibold text-slate-500">
           {lang === 'bs'
             ? 'Istražite tematske stranice Tuzle uz interaktivni audio vodič i pregled glavnih znamenitosti'
-            : 'Explore Tuzla thematic pages with interactive audio guide and landmark overview'}
+            : lang === 'tr'
+              ? 'Etkileşimli sesli rehber ve önemli mekanlar özetiyle Tuzla’nın tematik sayfalarını keşfedin'
+              : lang === 'de'
+                ? 'Entdecken Sie die Themenseiten von Tuzla mit interaktivem Audioguide und Sehenswürdigkeiten'
+                : 'Explore Tuzla thematic pages with interactive audio guide and landmark overview'}
         </p>
         
       </div>
@@ -132,12 +136,12 @@ const CityGuide: React.FC<CityGuideProps> = ({ lang }) => {
                     {isAdded ? (
                       <>
                         <Check size={14} className="shrink-0 text-white" />
-                        <span>{lang === 'bs' ? 'Dodano' : 'Added'}</span>
+                        <span>{lang === 'bs' ? 'Dodano' : lang === 'tr' ? 'Eklendi' : lang === 'de' ? 'Hinzugefügt' : 'Added'}</span>
                       </>
                     ) : (
                       <>
                         <CalendarPlus size={14} className="shrink-0" />
-                        <span>{lang === 'bs' ? 'Plan' : 'Plan'}</span>
+                        <span>{lang === 'bs' ? 'Plan' : lang === 'tr' ? 'Plan' : 'Plan'}</span>
                       </>
                     )}
                   </button>
@@ -162,8 +166,8 @@ const CityGuide: React.FC<CityGuideProps> = ({ lang }) => {
                       )}
                       <span>
                         {currentNarration?.id === 'city-guide-full' && isPlaying && !isPaused
-                          ? (lang === 'bs' ? 'Zaustavi' : 'Stop')
-                          : (lang === 'bs' ? 'Audio' : 'Listen')}
+                          ? (lang === 'bs' ? 'Zaustavi' : lang === 'tr' ? 'Durdur' : lang === 'de' ? 'Stopp' : 'Stop')
+                          : (lang === 'bs' ? 'Audio' : lang === 'tr' ? 'Dinle' : lang === 'de' ? 'Audio' : 'Listen')}
                       </span>
                     </button>
                   )}

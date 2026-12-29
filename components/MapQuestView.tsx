@@ -945,7 +945,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
             }
           }}
           className="w-9 h-9 flex items-center justify-center bg-purple-600/90 backdrop-blur-xl border border-purple-400/40 rounded-full shadow-lg text-white active:scale-95 transition-all hover:bg-purple-500"
-          title={lang === 'bs' ? 'Moja Lokacija' : 'My Location'}
+          title={lang === 'bs' ? 'Moja Lokacija' : lang === 'tr' ? 'Konumum' : 'My Location'}
         >
           <Navigation size={16} />
         </button>
@@ -1071,13 +1071,13 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
                   <div className="p-3.5 sm:p-4 border-t border-white/10 bg-white/5 flex items-center justify-between shrink-0">
                     <span className="text-[11px] sm:text-xs font-bold text-slate-400 truncate max-w-[170px] sm:max-w-none">
-                      {lang === 'bs' ? 'Tuzla Tour Video Vodič' : 'Tuzla Tour Video Guide'}
+                      {lang === 'bs' ? 'Tuzla Tour Video Vodič' : lang === 'tr' ? 'Tuzla Tour Video Rehberi' : 'Tuzla Tour Video Guide'}
                     </span>
                     <button
                       onClick={() => setPlayingQuestVideo(null)}
                       className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:scale-105 active:scale-95 transition-all"
                     >
-                      {lang === 'bs' ? 'Zatvori' : 'Close'}
+                      {lang === 'bs' ? 'Zatvori' : lang === 'tr' ? 'Kapat' : 'Close'}
                     </button>
                   </div>
                 </div>

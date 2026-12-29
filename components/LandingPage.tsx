@@ -562,12 +562,15 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
         {/* 2. NAVIGATION CARDS */}
         <section ref={cardsSectionRef} id="explore-sections">
           <div className="mb-10">
-            <h1 className="text-[30px] sm:text-[36px] font-black text-blue-950 tracking-tight uppercase font-quicksand mb-2">
-              {lang === 'bs' ? 'Tuzla Tour Guide — interaktivni vodič' : 'Tuzla Tour Guide'}
+            <h1 className="text-[28px] sm:text-[34px] font-black text-blue-950 tracking-tight uppercase font-quicksand mb-2">
+              {lang === 'bs'
+                ? 'Tuzla Tour Guide - Vaš kompletan interaktivni gradski vodič'
+                : lang === 'tr'
+                  ? 'Tuzla Tour Guide - Eksiksiz Etkileşimli Şehir Rehberiniz'
+                  : lang === 'de'
+                    ? 'Tuzla Tour Guide - Ihr kompletter interaktiver Stadtführer'
+                    : 'Tuzla Tour Guide - Your Complete Interactive City Guide'}
             </h1>
-            <h2 className="text-[24px] font-black text-blue-900 tracking-tight uppercase font-quicksand">
-              {t.cardsTitle}
-            </h2>
             <div className="w-20 h-2 bg-blue-600 rounded-full mt-2" />
           </div>
 
