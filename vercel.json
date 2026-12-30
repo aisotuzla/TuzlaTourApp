@@ -78,7 +78,8 @@
     { "source": "/qr-scan", "destination": "/quest", "permanent": true },
     { "source": "/ar", "destination": "/quest", "permanent": true },
     { "source": "/admin", "destination": "/dashboard", "permanent": true },
-    { "source": "/task-manager", "destination": "/planner", "permanent": true }
+    { "source": "/task-manager", "destination": "/planner", "permanent": true },
+    { "source": "/about", "destination": "/contact", "permanent": true }
   ],
   "rewrites": [
     {

@@ -33,8 +33,7 @@
 - [Hrana](https://tuzlatour.vercel.app/food): Pregled restorana, tradicionalne bosanske kuhinje, ćevabdžinica, kafića i slastičarni u Tuzli.
 - [Smještaj](https://tuzlatour.vercel.app/accommodation): Hoteli, apartmani i druge opcije smještaja u blizini centra grada i Panonskih jezera.
 - [Tuzla Quest](https://tuzlatour.vercel.app/quest): Besplatna interaktivna GPS i QR potraga kroz 12 historijskih i kulturnih lokacija raspoređenih u 4 faze.
-- [O projektu](https://tuzlatour.vercel.app/about): Informacije o projektu Tuzla Tour Guide i timu AISO Tuzla.
-- [Kontakt](https://tuzlatour.vercel.app/contact): Kontakt informacije za upite, saradnju i zahtjeve vezane za privatnost.
+- [O nama i kontakt](https://tuzlatour.vercel.app/contact): Informacije o projektu Tuzla Tour Guide, timu AISO Tuzla te kontakt za upite, saradnju i zahtjeve vezane za privatnost.
 
 ## Prevoz i aerodrom
 

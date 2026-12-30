@@ -9,10 +9,9 @@ dist/
 node_modules/
 .npm/
 
-# NOTE: Hero background videos (~17MB each) are included in the deploy.
-# They are within Vercel's 100MB/file limit and are needed for the landing page.
-# If build time becomes an issue, move them to a CDN (Cloudinary, Bunny.net, etc.)
-# and update the src URLs in components/LandingPage.tsx
+# NOTE: Local videos (tz.mp4 ~5.4MB, MesaSelimovic.mp4 ~3.2MB) are included in the deploy.
+# They are within Vercel's 100MB/file limit and excluded from the SW precache (NetworkOnly).
+# If bandwidth becomes an issue, move them to a CDN (Cloudinary, Bunny.net, etc.).
 
 
 
@@ -29,8 +28,12 @@ node_modules/
 .claude/
 .cursor/
 .deepsec/
+.gemini/
+.github/
 .idea/
+.vibe/
 .vscode/
+docs/
 scratch/
 dev-dist/
 public/tour-tts-backend/

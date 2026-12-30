@@ -397,39 +397,9 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
       ],
     },
   },
-  '/about': {
-    path: '/about',
-    title: 'O projektu | Tuzla Tour Guide',
-    description:
-      'Saznajte više o projektu Tuzla Tour Guide i inicijativi AISO Tuzla posvećenoj modernoj digitalnoj promociji turizma i kulture Tuzle.',
-    h1: 'O projektu Tuzla Tour Guide',
-    subtitle: 'Digitalna turistička platforma koju razvija AISO Tuzla za posjetioce i građane Tuzle.',
-    lastUpdated: LAST_UPDATED_ISO,
-    lastUpdatedDisplay: LAST_UPDATED_DISPLAY_BS,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'AboutPage',
-          '@id': `${SITE_URL}/about#webpage`,
-          url: `${SITE_URL}/about`,
-          name: 'O projektu Tuzla Tour Guide',
-          inLanguage: 'bs-BA',
-          dateModified: LAST_UPDATED_ISO,
-          about: { '@id': `${SITE_URL}/#organization` },
-          isPartOf: { '@id': `${SITE_URL}/#website` },
-        },
-        ORGANIZATION_NODE,
-        makeBreadcrumb([
-          { name: 'Početna', path: '/' },
-          { name: 'O nama', path: '/about' },
-        ]),
-      ],
-    },
-  },
   '/contact': {
     path: '/contact',
-    title: 'Kontakt | Tuzla Tour Guide',
+    title: 'O nama i kontakt | Tuzla Tour Guide',
     description:
       'Kontaktirajte tim Tuzla Tour Guide i AISO Tuzla putem sigurne kontakt forme za pitanja, prijedloge, saradnju i zahtjeve vezane za privatnost.',
     h1: 'Kontakt',

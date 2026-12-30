@@ -62,8 +62,7 @@ const NAV_LINKS_HTML = `
       <li><a href="/accommodation">Smještaj</a></li>
       <li><a href="/food">Hrana</a></li>
       <li><a href="/history">Historija</a></li>
-      <li><a href="/about">O projektu</a></li>
-      <li><a href="/contact">Kontakt</a></li>
+      <li><a href="/contact">O nama i kontakt</a></li>
     </ul>
   </nav>`;
 
@@ -538,43 +537,8 @@ const ROUTES = [
     },
   },
   {
-    path: '/about',
-    title: 'O projektu | Tuzla Tour Guide',
-    description:
-      'Saznajte više o projektu Tuzla Tour Guide i timu AISO Tuzla posvećenom AI optimizaciji, digitalnom turizmu i kulturi Tuzle.',
-    h1: 'O projektu Tuzla Tour Guide',
-    bodyHtml: `
-      <p>Tuzla Tour Guide je interaktivni AI web i PWA vodič koji razvija AISO Tuzla za turiste, lokalno stanovništvo i istraživače.</p>
-      <section>
-        <h2>Autor i kontakti: AISO Tuzla</h2>
-        <p>Više o uslugama i projektima dostupno je na <a href="https://aiso-tuzla.lovable.app/">aiso-tuzla.lovable.app</a>. Kontakt adrese: aiso_tuzla@proton.me i aisotuzla@gmail.com.</p>
-      </section>`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'AboutPage',
-          '@id': `${SITE_URL}/about#webpage`,
-          url: `${SITE_URL}/about`,
-          name: 'O projektu Tuzla Tour Guide',
-          description:
-            'Saznajte više o projektu Tuzla Tour Guide i timu AISO Tuzla posvećenom AI optimizaciji, digitalnom turizmu i kulturi Tuzle.',
-          inLanguage: 'bs-BA',
-          dateModified: LAST_UPDATED_ISO,
-          about: { '@id': `${SITE_URL}/#organization` },
-          isPartOf: { '@id': `${SITE_URL}/#website` },
-        },
-        ORGANIZATION_NODE,
-        makeBreadcrumb([
-          { name: 'Početna', path: '/' },
-          { name: 'O nama', path: '/about' },
-        ]),
-      ],
-    },
-  },
-  {
     path: '/contact',
-    title: 'Kontakt | Tuzla Tour Guide',
+    title: 'O nama i kontakt | Tuzla Tour Guide',
     description:
       'Kontaktirajte tim Tuzla Tour Guide i AISO Tuzla putem kontakt forme ili zvaničnih adresa (aiso_tuzla@proton.me, aisotuzla@gmail.com).',
     h1: 'Kontakt',
