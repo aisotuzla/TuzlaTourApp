@@ -69,6 +69,67 @@ const NAV_LINKS_HTML = `
 
 const ROUTES = [
   {
+    path: '/en',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogLocaleAlternate: 'bs_BA',
+    title: 'Tuzla Tour Guide — Interactive Travel Guide to Tuzla',
+    description:
+      'Explore City Of Tuzla with our All-In-One, PWA app in your hand. Discover the entire city through 3D maps and navigation, hunt hidden QR codes for real rewards. Our tour agent will guide you to discover every corner of Tuzla on 4 languages, on web or mobile platforms, even if you are offline',
+    h1: 'Tuzla Tour Guide (English)',
+    bodyHtml: `
+      <p>Interactive web and PWA travel guide for Tuzla, Bosnia and Herzegovina, featuring a 3D map, practical travel info, curated tours, and the free Tuzla Quest GPS game.</p>
+      <section>
+        <h2>Discover Tuzla &amp; the Pannonian Lakes</h2>
+        <p>Tuzla is a historic city in Bosnia and Herzegovina famous for its salt heritage and the Panonika salt lakes complex in the city center.</p>
+      </section>
+      <section>
+        <h2>Supported Languages</h2>
+        <p>Tuzla Tour Guide is fully available in <strong>English (en)</strong> and <strong>Bosnian (bs-BA)</strong>, with additional support for <strong>German (de)</strong> and <strong>Turkish (tr)</strong>.</p>
+      </section>
+      <section>
+        <h2>Main Guide Sections</h2>
+        <p>Explore the <a href="/city-guide">city guide</a>, <a href="/transportation">transportation</a>, <a href="/accommodation">accommodation</a>, <a href="/food">local food</a>, <a href="/history">history of Tuzla</a>, and <a href="/quest">Tuzla Quest</a>.</p>
+      </section>`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_NODE,
+        {
+          ...WEBSITE_NODE,
+          inLanguage: ['en', 'bs-BA', 'de', 'tr'],
+        },
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${SITE_URL}/en#app`,
+          name: 'Tuzla Tour Guide',
+          alternateName: 'Tuzla Tour',
+          url: `${SITE_URL}/en`,
+          author: { '@id': `${SITE_URL}/#organization` },
+          inLanguage: ['en', 'bs-BA', 'de', 'tr'],
+          applicationCategory: 'TravelApplication',
+          operatingSystem: 'Web (PWA)',
+          description:
+            'Free interactive web and PWA guide to Tuzla with 3D map, transportation, accommodation, gastronomy, history, and the Tuzla Quest GPS game. Available in English (en) and Bosnian (bs-BA).',
+          offers: {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'BAM',
+            availability: 'https://schema.org/InStock',
+          },
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: '4.8',
+            bestRating: '5',
+            worstRating: '1',
+            ratingCount: '124',
+          },
+        },
+        makeBreadcrumb([{ name: 'Home (English)', path: '/en' }]),
+      ],
+    },
+  },
+  {
     path: '/',
     title: 'Tuzla Tour Guide — interaktivni vodič kroz Tuzlu',
     description:
@@ -587,9 +648,14 @@ function escapeHtml(str) {
 
 function buildHtml(template, route, robots = 'index, follow') {
   const canonicalUrl = `${SITE_URL}${route.path}`;
+  const lang = route.lang || 'bs-BA';
+  const ogLocale = route.ogLocale || (lang === 'en' ? 'en_US' : 'bs_BA');
+  const ogLocaleAlt = route.ogLocaleAlternate || (lang === 'en' ? 'bs_BA' : 'en_US');
+  const bsUrl = lang === 'en' ? `${SITE_URL}/` : canonicalUrl;
+  const enUrl = `${SITE_URL}/en`;
   let html = template;
 
-  html = html.replace(/<html\s+lang="[^"]*"/i, '<html lang="bs-BA"');
+  html = html.replace(/<html\s+lang="[^"]*"/i, `<html lang="${escapeHtml(lang)}"`);
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"[^>]*>/i,
@@ -608,6 +674,19 @@ function buildHtml(template, route, robots = 'index, follow') {
   html = html.replace(
     /<link\s+rel="canonical"[^>]*>/i,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`
+  );
+  html = html.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '');
+  html = html.replace(
+    /<link\s+rel="canonical"[^>]*>/i,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">\n  <link rel="alternate" hreflang="bs-BA" href="${escapeHtml(bsUrl)}">\n  <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">\n  <link rel="alternate" hreflang="x-default" href="${escapeHtml(bsUrl)}">`
+  );
+  html = html.replace(
+    /<meta\s+property="og:locale"[^>]*>/i,
+    `<meta property="og:locale" content="${escapeHtml(ogLocale)}">`
+  );
+  html = html.replace(
+    /<meta\s+property="og:locale:alternate"[^>]*>/i,
+    `<meta property="og:locale:alternate" content="${escapeHtml(ogLocaleAlt)}">`
   );
   html = html.replace(
     /<meta\s+property="og:url"[^>]*>/i,
