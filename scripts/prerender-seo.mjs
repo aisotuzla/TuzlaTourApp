@@ -78,7 +78,7 @@ const ROUTES = [
       'Explore City Of Tuzla with our All-In-One, PWA app in your hand. Discover the entire city through 3D maps and navigation, hunt hidden QR codes for real rewards. Our tour agent will guide you to discover every corner of Tuzla on 4 languages, on web or mobile platforms, even if you are offline',
     h1: 'Tuzla Tour Guide (English)',
     bodyHtml: `
-      <p>Interactive web and PWA travel guide for Tuzla, Bosnia and Herzegovina, featuring a 3D map, practical travel info, curated tours, and the free Tuzla Quest GPS game.</p>
+      <p>Interactive PWA travel guide for Tuzla, Bosnia and Herzegovina, featuring a 3D map, practical travel info, curated tours, and the Tuzla Quest QRcode based game with rewards.</p>
       <section>
         <h2>Discover Tuzla &amp; the Pannonian Lakes</h2>
         <p>Tuzla is a historic city in Bosnia and Herzegovina famous for its salt heritage and the Panonika salt lakes complex in the city center.</p>

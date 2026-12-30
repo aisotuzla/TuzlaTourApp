@@ -6,7 +6,6 @@ import {
   Info,
   MapPin,
   Building2,
-  Globe,
   Phone,
   Star,
   Plus,
@@ -17,16 +16,16 @@ import { addToItinerary } from '../utils/itineraryUtils';
 import { useImage } from '../hooks/ImageContext';
 const copy = {
   en: {
-    allHotels: 'All Hotels', verified: 'Verified accommodations in Tuzla', priceRange: 'Price range', reviews: 'reviews', visitUs: 'Visit Us', added: 'Added', itinerary: 'Itinerary', rentalsTitle: 'Rental Offers', rentalsText: 'Direct booking rental places in Tuzla.', scanOrTap: 'Scan or tap to book', stayBadge: 'Stay in Tuzla', title: 'Accommodation', subtitle: 'Hotels, apartments, and travel links in one place.', sidebarHint: 'Use the sidebar for History, Map, Quest, and Gallery.', disclaimerTitle: 'Disclaimer', disclaimerBody: 'TuzlaTour is an informational guide. We are not responsible for bookings, reservations, or the service quality of the listed hotels and apartments. All reservations are made directly with the respective providers.',
+    allHotels: 'All Hotels', verified: 'Verified accommodations in Tuzla', priceRange: 'Price range', reviews: 'reviews', visitUs: 'Visit Us', added: 'Added', itinerary: 'Itinerary', rentalsTitle: 'Rental Offers', rentalsText: 'Direct booking rental places in Tuzla.', scanOrTap: 'Scan or tap to book', stayBadge: 'Stay in Tuzla', title: 'Accommodation', subtitle: 'Hotels, apartments, and travel links in one place.', disclaimerTitle: 'Disclaimer', disclaimerBody: 'TuzlaTour is an informational guide. We are not responsible for bookings, reservations, or the service quality of the listed hotels and apartments. All reservations are made directly with the respective providers.',
   },
   bs: {
-    allHotels: 'Svi hoteli', verified: 'Verificirani smještaj u Tuzli', priceRange: 'Cijena', reviews: 'recenzija', visitUs: 'Posjetite nas', added: 'Dodano', itinerary: 'Plan', rentalsTitle: 'Apartmani Tuzla', rentalsText: 'Ponuda smještaja u Tuzli.', scanOrTap: 'Skeniraj ili dodirni za rezervaciju', stayBadge: 'Smještaj u Tuzli', title: 'Smještaj', subtitle: 'Hoteli, apartmani i putni linkovi na jednom mjestu.', sidebarHint: 'Koristi bočnu traku za historiju, mapu, quest i galeriju.', disclaimerTitle: 'Izjava o odricanju odgovornosti', disclaimerBody: 'TuzlaTour je informativni vodič. Ne snosimo odgovornost za rezervacije, ugovaranje smještaja niti za kvalitet usluge navedenih hotela i apartmana. Sve rezervacije se vrše direktno kod odgovarajućih pružaoca usluga.',
+    allHotels: 'Svi hoteli', verified: 'Verificirani smještaj u Tuzli', priceRange: 'Cijena', reviews: 'recenzija', visitUs: 'Posjetite nas', added: 'Dodano', itinerary: 'Plan', rentalsTitle: 'Apartmani Tuzla', rentalsText: 'Ponuda smještaja u Tuzli.', scanOrTap: 'Skeniraj ili dodirni za rezervaciju', stayBadge: 'Smještaj u Tuzli', title: 'Smještaj', subtitle: 'Hoteli, apartmani i putni linkovi na jednom mjestu.', disclaimerTitle: 'Izjava o odricanju odgovornosti', disclaimerBody: 'TuzlaTour je informativni vodič. Ne snosimo odgovornost za rezervacije, ugovaranje smještaja niti za kvalitet usluge navedenih hotela i apartmana. Sve rezervacije se vrše direktno kod odgovarajućih pružaoca usluga.',
   },
   de: {
-    allHotels: 'Alle Hotels', verified: 'Verifizierte Unterkünfte in Tuzla', priceRange: 'Preisspanne', reviews: 'Bewertungen', visitUs: 'Besuchen', added: 'Hinzugefügt', itinerary: 'Plan', rentalsTitle: 'Möblierte Wohnungen', rentalsText: 'Möblierte Wohnungen in Tuzla.', scanOrTap: 'Scannen oder tippen', stayBadge: 'Unterkunft in Tuzla', title: 'Unterkunft', subtitle: 'Hotels, Apartments und Reiselinks an einem Ort.', sidebarHint: 'Nutze die Seitenleiste für Geschichte, Karte, Quest und Galerie.', disclaimerTitle: 'Haftungsausschluss', disclaimerBody: 'TuzlaTour ist ein Informationsführer. Wir sind nicht verantwortlich für Buchungen, Reservierungen oder die Servicequalität der aufgeführten Hotels und Apartments. Alle Reservierungen werden direkt bei den jeweiligen Anbietern vorgenommen.',
+    allHotels: 'Alle Hotels', verified: 'Verifizierte Unterkünfte in Tuzla', priceRange: 'Preisspanne', reviews: 'Bewertungen', visitUs: 'Besuchen', added: 'Hinzugefügt', itinerary: 'Plan', rentalsTitle: 'Möblierte Wohnungen', rentalsText: 'Möblierte Wohnungen in Tuzla.', scanOrTap: 'Scannen oder tippen', stayBadge: 'Unterkunft in Tuzla', title: 'Unterkunft', subtitle: 'Hotels, Apartments und Reiselinks an einem Ort.', disclaimerTitle: 'Haftungsausschluss', disclaimerBody: 'TuzlaTour ist ein Informationsführer. Wir sind nicht verantwortlich für Buchungen, Reservierungen oder die Servicequalität der aufgeführten Hotels und Apartments. Alle Reservierungen werden direkt bei den jeweiligen Anbietern vorgenommen.',
   },
   tr: {
-    allHotels: 'Tüm Oteller', verified: 'Tuzla’da doğrulanmış konaklama seçenekleri', priceRange: 'Fiyat aralığı', reviews: 'yorum', visitUs: 'Ziyaret et', added: 'Eklendi', itinerary: 'Plan', rentalsTitle: 'Kiralık Daireler', rentalsText: 'Tuzla’da doğrudan rezervasyon yapılabilen kiralık yerler.', scanOrTap: 'Rezervasyon için tarayın veya dokunun', stayBadge: 'Tuzla’da Kal', title: 'Konaklama', subtitle: 'Oteller, daireler ve seyahat bağlantıları tek yerde.', sidebarHint: 'Tarih, Harita, Görev ve Galeri için kenar çubuğunu kullanın.', disclaimerTitle: 'Sorumluluk Reddi', disclaimerBody: 'TuzlaTour bilgilendirme amaçlı bir rehberdir. Listelenen otel ve dairelerin rezervasyonlarından, konaklama anlaşmalarından veya hizmet kalitesinden sorumlu değiliz. Tüm rezervasyonlar doğrudan ilgili hizmet sağlayıcılarla yapılır.',
+    allHotels: 'Tüm Oteller', verified: 'Tuzla’da doğrulanmış konaklama seçenekleri', priceRange: 'Fiyat aralığı', reviews: 'yorum', visitUs: 'Ziyaret et', added: 'Eklendi', itinerary: 'Plan', rentalsTitle: 'Kiralık Daireler', rentalsText: 'Tuzla’da doğrudan rezervasyon yapılabilen kiralık yerler.', scanOrTap: 'Rezervasyon için tarayın veya dokunun', stayBadge: 'Tuzla’da Kal', title: 'Konaklama', subtitle: 'Oteller, daireler ve seyahat bağlantıları tek yerde.', disclaimerTitle: 'Sorumluluk Reddi', disclaimerBody: 'TuzlaTour bilgilendirme amaçlı bir rehberdir. Listelenen otel ve dairelerin rezervasyonlarından, konaklama anlaşmalarından veya hizmet kalitesinden sorumlu değiliz. Tüm rezervasyonlar doğrudan ilgili hizmet sağlayıcılarla yapılır.',
   },
 } as const;
 
@@ -198,13 +197,13 @@ const HotelCardsSection: React.FC<{ lang: Language }> = ({ lang }) => {
         </div>
 
         {/* Split Card: Airbnb (top) & Stan na dan (bottom) */}
-        <div className="relative bg-white rounded-[2.5rem] overflow-hidden border-2 border-dashed border-blue-400/40 shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)] hover:border-blue-400 transition-all bg-blue-50/30 flex flex-col divide-y-2 divide-dashed divide-blue-200/80">
+        <div className="relative rounded-[2.5rem] overflow-hidden border border-blue-200/80 bg-gradient-to-br from-white via-blue-50/40 to-cyan-50/40 shadow-[0_12px_32px_rgba(30,58,138,0.08)] hover:shadow-[0_18px_40px_rgba(59,130,246,0.22)] hover:border-blue-400 transition-all flex flex-col divide-y divide-blue-100">
           {/* Top part: Airbnb */}
           <a
             href="https://www.airbnb.ba/tuzla-bosnia-and-herzegovina/stays"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex flex-col items-center justify-center p-8 text-center group/airbnb hover:bg-white/60 transition-colors"
+            className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4 group/airbnb hover:bg-white/80 transition-all"
           >
             <div className="h-20 md:h-24 w-full flex items-center justify-center">
               <img
@@ -212,9 +211,13 @@ const HotelCardsSection: React.FC<{ lang: Language }> = ({ lang }) => {
                 alt="Airbnb"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-auto object-contain drop-shadow-sm group-hover/airbnb:scale-110 transition-transform duration-500"
+                className="h-full w-auto object-contain drop-shadow-sm group-hover/airbnb:scale-105 transition-transform duration-500"
               />
             </div>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200/70 text-[10px] font-black uppercase tracking-widest group-hover/airbnb:bg-rose-600 group-hover/airbnb:text-white transition-colors">
+              Airbnb Tuzla
+              <ExternalLink className="w-3 h-3" />
+            </span>
           </a>
 
           {/* Bottom part: Stan na dan */}
@@ -222,16 +225,19 @@ const HotelCardsSection: React.FC<{ lang: Language }> = ({ lang }) => {
             href="https://stannadantuzla.ba/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4 group/stan hover:bg-white/60 transition-colors"
+            className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4 group/stan hover:bg-white/80 transition-all"
           >
-            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg border border-blue-100 group-hover/stan:scale-110 transition-transform duration-500">
-              <Building2 className="w-8 h-8 text-blue-600" />
+            <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover/stan:scale-105 transition-transform duration-500">
+              <Building2 className="w-8 h-8 text-white" />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="space-y-1">
               <h3 className="text-xl font-black text-blue-950 uppercase tracking-tight">
-                STAN NA DAN
+                Stan na dan
               </h3>
-              <ExternalLink className="w-4 h-4 text-blue-600 group-hover/stan:translate-x-0.5 transition-transform" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/70 text-[10px] font-black uppercase tracking-widest group-hover/stan:bg-blue-600 group-hover/stan:text-white transition-colors">
+                stannadantuzla.ba
+                <ExternalLink className="w-3 h-3" />
+              </span>
             </div>
           </a>
         </div>
@@ -264,13 +270,6 @@ const Accommodation: React.FC<AccommodationProps> = ({ lang }) => {
 
       <section className="w-full">
         <HotelCardsSection lang={lang} />
-      </section>
-
-      <section className="flex items-center gap-3 rounded-[2rem] border border-blue-100 bg-white px-5 py-4 text-sm text-blue-900 shadow-sm">
-        <Globe className="h-5 w-5 text-blue-600" />
-        <div className="leading-6">
-          {t.sidebarHint}
-        </div>
       </section>
 
       <section className="flex items-start gap-4 rounded-[2rem] border border-amber-200 bg-amber-50/50 px-6 py-5 text-sm text-amber-900/90 shadow-sm">
