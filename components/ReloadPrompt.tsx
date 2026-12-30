@@ -1,17 +1,16 @@
 import React, { useEffect } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { useTranslation } from 'react-i18next';
 
 const ReloadPrompt: React.FC = () => {
+  const { t } = useTranslation();
   const {
     offlineReady: [offlineReady, setOfflineReady],
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW({
-    onRegistered(r) {
-      console.log('SW Registered: ' + r);
-    },
     onRegisterError(error) {
-      console.log('SW registration error', error);
+      console.error('SW registration error', error);
     },
   });
 
@@ -24,7 +23,7 @@ const ReloadPrompt: React.FC = () => {
     if (offlineReady) {
       const timeout = setTimeout(() => {
         close();
-      }, 2000);
+      }, 2500);
       return () => clearTimeout(timeout);
     }
   }, [offlineReady]);
@@ -33,7 +32,7 @@ const ReloadPrompt: React.FC = () => {
     <div className="ReloadPrompt-container">
       {(needRefresh || offlineReady) && (
         <div className="fixed bottom-20 left-4 right-4 z-[9999] animate-bounce-in">
-          <div className="bg-white/80 backdrop-blur-md border border-blue-200 rounded-2xl shadow-2xl p-4 flex flex-col gap-3 max-w-sm mx-auto">
+          <div className="bg-white/90 backdrop-blur-md border border-blue-200 rounded-2xl shadow-2xl p-4 flex flex-col gap-3 max-w-sm mx-auto">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
                 {offlineReady ? (
@@ -44,12 +43,10 @@ const ReloadPrompt: React.FC = () => {
               </div>
               <div className="flex-1">
                 <p className="text-sm font-semibold text-slate-800">
-                  {offlineReady ? 'Spremno za offline rad!' : 'Nova verzija dostupna'}
+                  {offlineReady ? t('pwa.offlineReadyTitle') : t('pwa.updateTitle')}
                 </p>
                 <p className="text-xs text-slate-500">
-                  {offlineReady 
-                    ? 'Aplikacija je sačuvana na vašem uređaju.' 
-                    : 'Kliknite na dugme ispod da osvježite aplikaciju.'}
+                  {offlineReady ? t('pwa.offlineReadyDesc') : t('pwa.updateDesc')}
                 </p>
               </div>
             </div>
@@ -59,14 +56,14 @@ const ReloadPrompt: React.FC = () => {
                 onClick={() => close()}
                 className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
               >
-                Zatvori
+                {t('pwa.close')}
               </button>
               {needRefresh && (
                 <button
                   onClick={() => updateServiceWorker(true)}
                   className="px-4 py-2 text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-200 transition-all active:scale-95"
                 >
-                  Osvježi
+                  {t('pwa.refresh')}
                 </button>
               )}
             </div>

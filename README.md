@@ -4,7 +4,7 @@
 
 Aplikacija je izgrađena pomoću **Reacta 18, TypeScripta i Vitea 6**. Dostupna je kao **Progressive Web App (PWA)**, a Android verzija koristi **Capacitor 8**.
 
-Podržani jezici su bosanski, engleski, njemački i turski.
+Podržani jezici su bosanski (`bs-BA`), engleski (`en`, uključujući zasebnu `/en` SEO rutu i `hreflang` oznake), njemački (`de`) i turski (`tr`).
 
 ---
 
@@ -54,7 +54,7 @@ Tuzla Quest vodi igrača kroz četiri faze i gradske lokacije. QR kodovi služe 
 - Prijevoz, autobuske informacije i praktični turistički savjeti.
 - Planer putovanja, bilješke i kalendar događaja.
 - Pregled sadržaja na četiri jezika.
----Features --- Tuzla Quest - Igra potrage za skrivenim QR kodovima, na pravim lokacijama koristeci geofencing i potvrdu qr codom za otkljucavanje drugih lokacija i dobivanje nagrada. Podsticaj za setanjem i istrazivanjem Tuzle
+- **Tuzla Quest** — igra potrage za skrivenim QR kodovima na pravim lokacijama koristeći geofencing i potvrdu QR kodom za otključavanje novih lokacija, sadržaja i nagrada. Podsticaj za šetnju i istraživanje Tuzle.
 
 ---
 
@@ -66,15 +66,14 @@ Aplikacija ima offline mehanizam, ali **nije svaki sadržaj automatski dostupan 
 | --- | --- |
 | Aplikacijski okvir (HTML, JavaScript i CSS) | PWA servisni radnik unaprijed kešira izgrađeni aplikacijski okvir. |
 | Lokalna vektorska mapa | PMTiles arhiva je približno 4 MB. Aplikacija pokušava da je sačuva u Cache Storage i OPFS memoriju dok je uređaj online. Offline prikaz mape zavisi od uspješno preuzete i sačuvane arhive. |
-| Stil offline mape i osnovni podaci POI | Lokalni stilovi, sprite datoteke i odabrani podaci uključeni su u offline konfiguraciju. |
-| Fotografije i galerije | Unaprijed se keširaju svih 8 ilustracija historije (BA/EN/DE/TR), 15 bosanskih City Guide stranica, bosanska Pannonica ilustracija i `QuestMap3.webp`. Engleske City Guide stranice, ostale jezičke Pannonica ilustracije i galerijske/POI fotografije keširaju se tek nakon prvog uspješnog učitavanja. |
-| Audio MP3 sadržaji | Unaprijed se keširaju 4 historijske naracije (BA/EN/DE/TR) i POI naracije na bosanskom i engleskom. City Guide audio (BA/EN) i njemačke POI naracije keširaju se nakon prvog uspješnog puštanja. |
+| Stil offline mape i osnovni podaci POI | Lokalni stilovi (`offline-style.json`, `offline-vector-style.json`), sprite datoteke, `poi.geojson`, `tour-data.geojson` i `slapoviO.webp` unaprijed su keširani u servisnom radniku. |
+| Fotografije i galerije | Unaprijed se keširaju 4 ilustracije historije (`HistoryBA.webp`, `HistoryBA2.webp`, `HistoryEN.webp`, `HistoryEN2.webp`), prve 2 bosanske City Guide stranice (`GradTuzla-1.webp`, `GradTuzla-2.webp`), `PannonicaBA.webp`, `PannonicaEN.webp` te ključne UI/logo slike i ikone iz `includeAssets`. Ostale City Guide stranice, DE/TR ilustracije historije i galerijske/POI fotografije keširaju se tek nakon prvog uspješnog učitavanja (`landing-images-cache` / `images-cache`). |
+| Audio MP3 sadržaji | MP3 audio datoteke **nisu** unaprijed keširane u servisnom radniku. Sve historijske, City Guide i POI naracije keširaju se tek nakon prvog uspješnog puštanja (`audio-lazy-cache`, `CacheFirst`, do 40 datoteka / 90 dana). |
+| 3D sadržaji | HTML 3D prikazi i vanjska Three.js biblioteka nisu dio unaprijed keširanog offline paketa (Three.js se kešira nakon prvog učitavanja). |
+| QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju Neon vezu. |
+| Pješačko rutiranje i online 3D stil | Zahtijevaju internet i vanjske servise. |
 
 **Pokrivenost POI audio naracijama:** u `public/audio/pois` trenutno postoji 9 bosanskih, 7 engleskih i 7 njemačkih MP3 datoteka; turske POI MP3 datoteke nisu prisutne. Nedostaju lokalne naracije za Stara Česma i Bagi na bosanskom, a u engleskom i njemačkom nedostaju i Slapovi i Bingo City Centar. Ovo ne sprečava aplikaciju da prikaže tekstualni sadržaj POI lokacija.
-
-| 3D sadržaji | HTML 3D prikazi i vanjska Three.js biblioteka nisu dio pouzdanog unaprijed keširanog offline paketa. |
-| QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju neon vezu. |
-| Pješačko rutiranje i online 3D stil | Zahtijevaju internet i vanjske servise. |
 
 Android aplikacija sadrži lokalne web resurse u instalacijskom paketu, ali funkcije koje zavise od vanjskih servisa i dalje zahtijevaju internet.
 
@@ -82,11 +81,11 @@ Android aplikacija sadrži lokalne web resurse u instalacijskom paketu, ali funk
 
 Približna veličina datoteka u trenutnoj grani:
 
-- Slike u `public/assets`: **19,7 MB**.
-- Audio datoteke u `public/audio`: **13,5 MB** (29 MP3 datoteka).
-- Mape u `public/maps`: **7,4 MB**, uključujući PMTiles arhivu i GeoJSON podatke.
+- Slike u `public/assets`: **24,57 MB**.
+- Audio datoteke u `public/audio`: **14,09 MB** (29 MP3 datoteka).
+- Mape u `public/maps`: **7,37 MB**, uključujući PMTiles arhivu i GeoJSON podatke.
 
-Ove brojke predstavljaju resurse u repozitoriju, a ne veličinu instalacije ili početnog preuzimanja. Odabrani sadržaji iz PWA `globPatterns` obuhvataju približno **16,25 MB** slika i audio datoteka; dodatni `includeAssets` resursi iznose približno **1,36 MB**. Ukupno je to oko **17,6 MB** unaprijed odabranih statičkih resursa, prije izgrađenog HTML/JavaScript/CSS aplikacijskog okvira. Engleske City Guide slike, City Guide audio, njemački POI audio i ostale galerije ostaju lazy-loaded i keširaju se nakon prvog uspješnog učitavanja/puštanja.
+Ove brojke predstavljaju resurse u repozitoriju, a ne veličinu instalacije ili početnog preuzimanja. PWA servisni radnik (`vite.config.ts`) unaprijed kešira samo aplikacijski okvir (`**/*.{js,css,html,ico,svg}`), ključne `includeAssets` slike/ikone i fajlove lokalne mape; ostali audio i galerijski sadržaji preuzimaju se po potrebi (lazy-loaded) i keširaju nakon prvog otvaranja/puštanja.
 
 Mape, Quest ekran, QR skener i sekundarni ekrani učitavaju se kao odvojeni JavaScript chunkovi tek kada korisnik otvori odgovarajuću funkciju. To smanjuje količinu JavaScripta potrebnu za početni ekran; ukupna veličina svih funkcija aplikacije se time ne smanjuje, već se njihov kod preuzima po potrebi.
 
@@ -102,11 +101,11 @@ Mape, Quest ekran, QR skener i sekundarni ekrani učitavaju se kao odvojeni Java
 | Ikone i efekti | Lucide React, canvas-confetti |
 | Mape | MapLibre GL, PMTiles, GeoJSON |
 | Rutiranje i kartografski servisi | Geoapify |
-| Backend i autentifikacija | neon Auth, PostgreSQL i RPC |
+| Backend i autentifikacija | Neon Auth, PostgreSQL i RPC |
 | Mobilna aplikacija | Capacitor 8, Android |
 | QR skener | html5-qrcode |
 | Offline/PWA | vite-plugin-pwa i Workbox |
-| Analitika | Vercel Analytics i Speed Insights (komponente se prikazuju nakon saglasnosti za analitiku) |
+| Analitika | Vercel Analytics, Speed Insights i Google Tag Manager (učitavaju se tek nakon saglasnosti za analitiku) |
 
 ---
 
@@ -200,7 +199,7 @@ Komanda `sync:android` prvo izvršava produkcijsku Vite izgradnju, a zatim sinhr
 
 Projekat: **AISO Tuzla**  
 Lokacija: Tuzla, Bosna i Hercegovina  
-E-mail: [aisotuzla@proton.me](mailto:aisotuzla@proton.me)
+E-mail: [aiso_tuzla@proton.me](mailto:aiso_tuzla@proton.me)
 
 ## Recent Updates
 - **Explorer's Chronicle**: Integrated `QuestChronicle.tsx` and `utils/chronicleData.ts` as a **Chronicle** tab in `TaskManager.tsx` with phase maps, 3D model viewers (`povelja_kulina_bana_3d.html`, `stara_cesma_3d.html`), and local memory notes.

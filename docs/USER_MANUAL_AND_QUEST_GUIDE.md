@@ -40,7 +40,7 @@ Quest prolazi kroz faze i završava se nakon završne lokacije. Nakon završetka
 
 Za lokalni reset otvorite tab „Napredak & QR“, pronađite historiju skeniranja i izaberite kontrolu za resetovanje/brisanje historije, a zatim potvrdite. Kod anonimne sesije aplikacija se odjavljuje i pokreće novi gostujući napredak. Ako koristite prijavljeni račun, online napredak se ne briše s uređaja.
 
-**Važno:** Lokalni reset briše lokalni napredak i evidenciju skeniranja, ali ne garantuje brisanje prethodnih serverskih zapisa. Za zahtjev koji se odnosi na serverske podatke obratite se na [aisotuzla@proton.me](mailto:aisotuzla@proton.me).
+**Važno:** Lokalni reset briše lokalni napredak i evidenciju skeniranja, ali ne garantuje brisanje prethodnih serverskih zapisa. Za zahtjev koji se odnosi na serverske podatke obratite se na [aiso_tuzla@proton.me](mailto:aiso_tuzla@proton.me).
 
 ## 4. Privatnost i dozvole
 
@@ -64,4 +64,4 @@ Za tehnički problem navedite:
 - naziv funkcije i korake prije greške;
 - tačan tekst greške i da li je kamera/lokacija dozvoljena.
 
-Kontakt: [aisotuzla@proton.me](mailto:aisotuzla@proton.me).
+Kontakt: [aiso_tuzla@proton.me](mailto:aiso_tuzla@proton.me).

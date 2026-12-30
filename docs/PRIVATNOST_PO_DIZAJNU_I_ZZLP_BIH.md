@@ -16,7 +16,7 @@ Ključna razlika: „ne traži ime ili e-mail“ ne znači „ne obrađuje ličn
 
 Amir Mulaosmanović je dostavljen kao autor i predlagač projekta. „AISO Tuzla“ je trenutno radni naziv budućeg startupa i nije registrovano pravno lice. Prije produkcijske objave, treba potvrditi ko je formalni voditelj obrade, njegov pravni identitet, adresu za kontakt, ulogu eventualnog budućeg pravnog lica i odgovornosti partnera.
 
-Do te potvrde dokumente ne treba predstavljati kao da je AISO Tuzla već registrovan voditelj obrade ili posebna pravna osoba. Kontakt koji se trenutno navodi u projektu je `aisotuzla@proton.me`; potrebno je potvrditi da li će se koristiti za zahtjeve nosilaca podataka.
+Do te potvrde dokumente ne treba predstavljati kao da je AISO Tuzla već registrovan voditelj obrade ili posebna pravna osoba. Kontakt koji se trenutno navodi u projektu je `aiso_tuzla@proton.me`; potrebno je potvrditi da li će se koristiti za zahtjeve nosilaca podataka.
 
 ## 3. Inventar podataka prema klijentskom kodu
 

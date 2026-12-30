@@ -2,7 +2,7 @@
 
 > Besplatni interaktivni turistički vodič kroz Tuzlu, Bosna i Hercegovina.
 > Jezici: bosanski (`bs-BA`, u potpunosti), engleski (`en`, u potpunosti), te njemački (`de`) i turski (`tr`) kao dodatni jezici (~85% prevedeno).
-> Posljednja izmjena: 27. decembar 2026.
+> Posljednja izmjena: 30. decembar 2026.
 
 ## Identitet
 
@@ -23,12 +23,18 @@
 ## Stranice aplikacije
 
 - [Početna](https://tuzlatour.vercel.app/): Glavni pregled platforme Tuzla Tour Guide, najvažnijih lokacija i brzih poveznica za posjetioce.
+- [English Home](https://tuzlatour.vercel.app/en): Engleska početna stranica vodiča Tuzla Tour Guide.
 - [Gradski vodič](https://tuzlatour.vercel.app/city-guide): Tematski vodič kroz Panonska jezera, Trg slobode, Soni trg, Kapiju i Gradski park uz audio naraciju.
+- [Interaktivna mapa](https://tuzlatour.vercel.app/map): 3D mapa Tuzle sa GPS navigacijom, POI lokacijama i lokalnom PMTiles offline mapom.
 - [Prevoz](https://tuzlatour.vercel.app/transportation): Informacije o javnom prevozu, autobuskoj liniji 34 sa aerodroma Tuzla (TZL), međugradskim linijama, taksiju i rent-a-car uslugama.
+- [Praktične informacije](https://tuzlatour.vercel.app/tour-info): Informacije o aerodromu, valuti (BAM), mobilnom internetu/SIM karticama i hitnim brojevima.
+- [Lični planer](https://tuzlatour.vercel.app/planner): Plan puta, evidencija troškova, kalendar događaja (Neon API) i Dnevnik istraživača (Explorer's Chronicle).
 - [Historija](https://tuzlatour.vercel.app/history): Priča o historiji Tuzle od neolita i srednjovjekovne Bosne do osmanskog, austrougarskog i savremenog perioda.
 - [Hrana](https://tuzlatour.vercel.app/food): Pregled restorana, tradicionalne bosanske kuhinje, ćevabdžinica, kafića i slastičarni u Tuzli.
 - [Smještaj](https://tuzlatour.vercel.app/accommodation): Hoteli, apartmani i druge opcije smještaja u blizini centra grada i Panonskih jezera.
 - [Tuzla Quest](https://tuzlatour.vercel.app/quest): Besplatna interaktivna GPS i QR potraga kroz 12 historijskih i kulturnih lokacija raspoređenih u 4 faze.
+- [O projektu](https://tuzlatour.vercel.app/about): Informacije o projektu Tuzla Tour Guide i timu AISO Tuzla.
+- [Kontakt](https://tuzlatour.vercel.app/contact): Kontakt informacije za upite, saradnju i zahtjeve vezane za privatnost.
 
 ## Prevoz i aerodrom
 

@@ -1,20 +1,20 @@
 # Politika kolačića i lokalne pohrane
 
-**Posljednji pregled koda:** 26. novembar 2026.
+**Posljednji pregled koda:** 30. decembar 2026.
 
 Ova politika objašnjava upotrebu kolačića, browser pohrane i sličnih tehnologija u Tuzla Tour Guide. Radni je dokument, a ne pravno mišljenje. Prije javne objave treba potvrditi produkcijsku konfiguraciju i pružaoce usluga.
 
 ## 1. Kolačići i lokalna pohrana
 
-Aplikacija koristi browser `localStorage` ili Capacitor Preferences, zavisno od platforme, za pamćenje odabranih postavki i funkcionalnog stanja. U pregledanom kodu odluka o pristanku čuva se pod ključem `tuzla_cookie_consent`. Ostale vrijednosti mogu uključivati jezik, Quest napredak i evidenciju skeniranja. neon SDK može lokalno čuvati podatke anonimne sesije.
+Aplikacija koristi browser `localStorage` ili Capacitor Preferences, zavisno od platforme, za pamćenje odabranih postavki i funkcionalnog stanja. U pregledanom kodu odluka o pristanku čuva se pod ključem `tuzla_cookie_consent`, a ostale lokalne vrijednosti uključuju jezik, lokalni identifikator igrača (`tuzla_player_id`), Quest napredak i evidenciju skeniranja (`tuzla_unlocked`, `tuzla_celebrated_phases`, `tuzla_scan_ledger`) te lične bilješke iz **Explorer's Chronicle / Dnevnika istraživača** (`tuzla_chronicle_memories_v1`). Neon SDK može lokalno čuvati podatke anonimne sesije.
 
 Lokalna pohrana nije isto što i serverska pohrana. Brisanje lokalnih postavki ili historije ne potvrđuje brisanje prethodnih serverskih Quest zapisa.
 
 ## 2. Pristanak i opcionalna analitika
 
-Opcionalni Vercel Analytics i Speed Insights učitavaju se kroz aplikacijski tok samo kada je odabrana opcionalna analitika. Odluka se pamti lokalno; nakon brisanja lokalnih podataka može se ponovo tražiti izbor.
+Opcionalni **Vercel Analytics**, **Speed Insights** i **Google Tag Manager (`GTM-TJTVB2X5`)** učitavaju se kroz aplikacijski tok tek kada je odabrana opcionalna analitika. Odluka se pamti lokalno; nakon brisanja lokalnih podataka može se ponovo tražiti izbor.
 
-Trenutna komponenta prikazuje traku za pristanak samo kada je jezik aplikacije bosanski (`bs`). To znači da jezička pokrivenost pristanka nije potpuna za sve podržane jezike. Prije oslanjanja na ovaj tok za produkcijsku obavijest, potrebno je dodati odgovarajuće prijevode i provjeriti ponašanje na svim platformama.
+Traka za pristanak je lokalizovana i prikazuje se na sva četiri podržana jezika aplikacije (`bs`, `en`, `de`, `tr`). Opcionalnu analitiku možete prihvatiti ili odbiti; osnovni vodič radi i ako odaberete samo neophodne kolačiće.
 
 ## 3. Vanjski sadržaj i tehnički podaci
 

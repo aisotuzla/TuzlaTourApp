@@ -27,7 +27,6 @@ import { Preferences } from '@capacitor/preferences';
 
 import { ensurePlayerSession } from '../lib/playerSession';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
-import { ContactUsModal } from './ContactUsModal';
 import QuestLandmarkCamera from './QuestLandmarkCamera';
 import { Language } from '../types';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
@@ -346,7 +345,6 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   const [activeRewardHtml, setActiveRewardHtml] = useState<{ url: string; title: string } | null>(null);
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
 
   // 5. FAQ State
@@ -475,50 +473,90 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
     ? Math.min(100, Math.max(0, ((data.xp_into_level || 0) / data.xp_for_level) * 100))
     : 100;
 
-  // FAQ Items Data
+  // FAQ Items Data (8 distinct, non-repetitive topics)
   const faqList: FaqItem[] = [
     {
       id: 1,
       icon: <Globe className="h-5 w-5 text-blue-500" />,
       question:
         lang === 'bs'
-          ? 'Šta je Tuzla Tour App i kako funkcionišu Tuzla Quest nagrade?'
+          ? 'Šta je Tuzla Tour Guide i da li je besplatan?'
           : lang === 'de'
-            ? 'Was ist die Tuzla Tour App und wie funktionieren die Tuzla Quest Belohnungen?'
+            ? 'Was ist der Tuzla Tour Guide und ist er kostenlos?'
             : lang === 'tr'
-              ? 'Tuzla Tour Uygulaması nedir ve Tuzla Quest ödülleri nasıl çalışır?'
-              : 'What is Tuzla Tour App & how does the Tuzla Quest reward system work?',
+              ? 'Tuzla Tour Guide nedir ve ücretsiz midir?'
+              : 'What is Tuzla Tour Guide and is it free?',
       answer:
         lang === 'bs'
-          ? 'Tuzla Tour App je turistički vodič s mapom, informacijama o gradu i potragom Tuzla Quest. U Questu pratite lokacije na mapi i skenirate zvanične QR kodove da biste napredovali kroz dostupne zadatke i sadržaje.'
+          ? 'Tuzla Tour Guide je besplatni interaktivni turistički vodič kroz Tuzlu sa 3D mapom, audio naracijama, informacijama o prevozu, smještaju i gastronomiji, te igrom istraživanja Tuzla Quest. Za korištenje nije potreban korisnički račun sa e-mailom i lozinkom.'
           : lang === 'de'
-            ? 'Die Tuzla Tour App ist ein Reiseführer mit Karte, Stadtinformationen und der Tuzla Quest-Schnitzeljagd. Im Quest folgen Sie den Standorten auf der Karte und scannen offizielle QR-Codes, um verfügbare Aufgaben und Inhalte freizuschalten.'
+            ? 'Der Tuzla Tour Guide ist ein kostenloser interaktiver Reiseführer für Tuzla mit 3D-Karte, Audio-Guides, Infos zu Transport, Unterkunft und Gastronomie sowie der Tuzla Quest. Es ist kein Konto mit E-Mail und Passwort erforderlich.'
             : lang === 'tr'
-              ? 'Tuzla Tour App; harita, şehir bilgileri ve Tuzla Quest adlı QR keşif oyununu içeren bir turist rehberidir. Quest bölümünde haritadaki konumları takip edip resmi QR kodlarını tarayarak mevcut görevlerde ve içeriklerde ilerlersiniz.'
-              : 'Tuzla Tour App is a city guide with a map, local information, and the Tuzla Quest QR exploration game. Follow the locations on the map and scan official QR codes to progress through available tasks and content.',
+              ? 'Tuzla Tour Guide; 3B harita, sesli rehber, ulaşım, konaklama ve gastronomi bilgileri ile Tuzla Quest oyununu içeren ücretsiz bir şehir rehberidir. E-posta veya şifreli hesap gerektirmez.'
+              : 'Tuzla Tour Guide is a free interactive guide to Tuzla featuring a 3D map, audio narrations, transport, accommodation and food info, plus the Tuzla Quest exploration game. No email or password account is required.',
     },
     {
       id: 2,
-      icon: <Compass className="h-5 w-5 text-sky-500" />,
+      icon: <Zap className="h-5 w-5 text-amber-500" />,
       question:
         lang === 'bs'
-          ? 'Kako pronaći lokaciju i koristiti navigaciju?'
+          ? 'Kako mogu instalirati aplikaciju na telefon (PWA)?'
           : lang === 'de'
-            ? 'Wie finde ich einen Ort und nutze die Navigation?'
+            ? 'Wie installiere ich die App auf meinem Smartphone (PWA)?'
             : lang === 'tr'
-              ? 'Bir konumu nasıl bulur ve navigasyonu nasıl kullanırım?'
-              : 'How do I find a location and use navigation?',
+              ? 'Uygulamayı telefonuma nasıl yüklerim (PWA)?'
+              : 'How do I install the app on my phone (PWA)?',
       answer:
         lang === 'bs'
-          ? 'Otvorite mapu i izaberite tačku interesa. Ako želite prikaz svoje pozicije ili rutu, dozvolite lokaciju kada je uređaj zatraži. Dostupnost rute zavisi od internet veze i mapnog servisa.'
+          ? 'Na Androidu (Chrome) otvorite meni i izaberite „Instaliraj aplikaciju“ ili „Dodaj na početni ekran“. Na iPhoneu (Safari) tapnite ikonu Dijeli → „Dodaj na početni ekran“. Na računaru (Chrome/Edge) kliknite ikonu za instalaciju u adresnoj traci.'
           : lang === 'de'
-            ? 'Öffnen Sie die Karte und wählen Sie einen Ort aus. Wenn Sie Ihre Position oder eine Route anzeigen möchten, erlauben Sie den Standortzugriff, wenn das Gerät danach fragt. Routen können eine Internetverbindung und einen Kartendienst benötigen.'
+            ? 'Auf Android (Chrome) öffnen Sie das Menü und wählen „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone (Safari) tippen Sie auf Teilen → „Zum Home-Bildschirm“. Am Desktop (Chrome/Edge) nutzen Sie das Installationssymbol in der Adressleiste.'
             : lang === 'tr'
-              ? 'Haritayı açıp bir konum seçin. Konumunuzu veya rotayı görmek istiyorsanız cihaz istediğinde konum izni verin. Rota için internet bağlantısı ve harita hizmeti gerekebilir.'
-              : 'Open the map and select a point of interest. Allow location access if you want to see your position or use a route. Routing may require an internet connection and a map service.',
+              ? 'Android (Chrome) üzerinde menüden „Uygulamayı yükle“ veya „Ana ekrana ekle“ seçeneğini seçin. iPhone (Safari) üzerinde Paylaş → „Ana Ekrana Ekle“ye dokunun. Masaüstünde (Chrome/Edge) adres çubuğundaki yükleme simgesini kullanın.'
+              : 'On Android (Chrome), open the menu and tap “Install app” or “Add to Home screen.” On iPhone (Safari), tap Share → “Add to Home Screen.” On desktop (Chrome/Edge), click the install icon in the address bar.',
     },
     {
       id: 3,
+      icon: <QrCode className="h-5 w-5 text-indigo-500" />,
+      question:
+        lang === 'bs'
+          ? 'Kako funkcioniše Tuzla Quest i skeniranje QR kodova?'
+          : lang === 'de'
+            ? 'Wie funktioniert die Tuzla Quest und das QR-Scanning?'
+            : lang === 'tr'
+              ? 'Tuzla Quest ve QR kod tarama nasıl çalışır?'
+              : 'How do Tuzla Quest and QR code scanning work?',
+      answer:
+        lang === 'bs'
+          ? 'Pratite 12 historijskih lokacija raspoređenih u 4 faze. Na lokaciji pokrenite QR skener iz aplikacije i usmjerite kameru prema zvaničnoj QR tabli. Uspješna potvrda donosi XP bodove, bedževe i otključava dodatne sadržaje (popusti partnera zavise od dostupnosti i nisu garantovani).'
+          : lang === 'de'
+            ? 'Folgen Sie 12 historischen Orten in 4 Phasen. Starten Sie vor Ort den QR-Scanner in der App und scannen Sie den offiziellen Quest-QR-Code. Nach erfolgreicher Prüfung erhalten Sie XP, Abzeichen und zusätzliche Inhalte (Partnerrabatte sind nicht garantiert).'
+            : lang === 'tr'
+              ? '4 aşamadaki 12 tarihi konumu takip edin. Konumda uygulama içindeki QR tarayıcıyı açıp resmi Quest QR kodunu tarayın. Doğrulama başarılı olduğunda XP, rozet ve ek içerikler açılır (iş ortağı indirimleri garanti edilmez).'
+              : 'Follow 12 historic locations across 4 phases. At each site, open the in-app QR scanner and scan the official Quest QR plaque. Verified scans award XP, badges, and bonus content (partner discounts depend on availability and are not guaranteed).',
+    },
+    {
+      id: 4,
+      icon: <Compass className="h-5 w-5 text-sky-500" />,
+      question:
+        lang === 'bs'
+          ? 'Šta radi offline, a za šta je potreban internet?'
+          : lang === 'de'
+            ? 'Was funktioniert offline und was benötigt Internet?'
+            : lang === 'tr'
+              ? 'Çevrimdışı neler çalışır, neler internet gerektirir?'
+              : 'What works offline and what requires internet?',
+      answer:
+        lang === 'bs'
+          ? 'Offline rade osnovni okvir aplikacije, sačuvana lokalna vektorska mapa (ako je prethodno preuzeta), planer, bilješke, Dnevnik istraživača te ranije otvorene slike i preslušane audio naracije. Internet je potreban za pješačko rutiranje, online mape, potvrdu Quest QR nagrada i kalendar događaja.'
+          : lang === 'de'
+            ? 'Offline funktionieren die App-Oberfläche, die zwischengespeicherte lokale Vektorkarte (sofern zuvor geladen), Planer, Notizen, Entdecker-Chronik sowie bereits geöffnete Bilder und abgespielte Audio-Guides. Internet wird für Fußgängerrouten, Online-Karten, Quest-Prüfung und Veranstaltungskalender benötigt.'
+            : lang === 'tr'
+              ? 'Çevrimdışı olarak uygulama arayüzü, önceden indirilmiş yerel vektör harita, planlayıcı, notlar, Kaşifin Günlüğü ile daha önce açılan görseller ve dinlenen sesli rehberler çalışır. Yaya rotaları, çevrimiçi haritalar, Quest doğrulaması ve etkinlik takvimi internet gerektirir.'
+              : 'Offline: the app shell, cached local vector map (once downloaded), planner, notes, Explorer’s Chronicle, and any previously loaded images or played audio tracks. Online: walking directions, live map tiles, Quest QR verification, and the Event Calendar.',
+    },
+    {
+      id: 5,
       icon: <ShieldCheck className="h-5 w-5 text-emerald-500" />,
       question:
         lang === 'bs'
@@ -530,72 +568,72 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               : 'Why does the app ask for location and camera permissions?',
       answer:
         lang === 'bs'
-          ? 'Lokacija se koristi za mapu i navigaciju. Kamera se koristi za skeniranje Quest QR kodova. Tokom Quest provjere aplikacija može poslati dostupne koordinate serveru. Dozvole možete odbiti ili opozvati u postavkama uređaja; funkcije koje ih koriste tada neće raditi.'
+          ? 'Lokacija se koristi za prikaz vaše pozicije na mapi, udaljenosti i provjeru blizine tokom Quest igre. Kamera služi isključivo za dekodiranje QR kodova (video se ne šalje na server). Obje dozvole možete odbiti ili opozvati u postavkama uređaja.'
           : lang === 'de'
-            ? 'Der Standort wird für Karte und Navigation verwendet. Die Kamera dient zum Scannen von Quest-QR-Codes. Bei einer Quest-Prüfung kann die App verfügbare Koordinaten an den Server senden. Berechtigungen können Sie in den Geräteeinstellungen ablehnen oder widerrufen.'
+            ? 'Der Standort dient der Positionsanzeige auf der Karte, der Entfernungsberechnung und der Quest-Näheprüfung. Die Kamera wird nur zum Dekodieren von QR-Codes genutzt (es wird kein Video hochgeladen). Beide Berechtigungen lassen sich in den Geräteeinstellungen widerrufen.'
             : lang === 'tr'
-              ? 'Konum, harita ve navigasyon için kullanılır. Kamera Quest QR kodlarını taramak içindir. Quest doğrulaması sırasında uygulama mevcut koordinatları sunucuya gönderebilir. İzinleri cihaz ayarlarından reddedebilir veya iptal edebilirsiniz.'
-              : 'Location is used for maps and navigation. The camera is used to scan Quest QR codes. Quest verification may send available coordinates to the server. You can deny or revoke permissions in your device settings; features that need them will then be unavailable.',
-    },
-    {
-      id: 4,
-      icon: <QrCode className="h-5 w-5 text-indigo-500" />,
-      question:
-        lang === 'bs'
-          ? 'Kako skenirati QR kodove i osvojiti nagrade?'
-          : lang === 'de'
-            ? 'Wie scanne ich Quest-QR-Codes?'
-            : lang === 'tr'
-              ? 'Quest QR kodlarını nasıl tararım?'
-              : 'How do I scan Quest QR codes?',
-      answer:
-        lang === 'bs'
-          ? 'Otvorite tab „Napredak & QR“, pokrenite kameru i skenirajte zvanični Quest QR kod na lokaciji. Aplikacija pokušava provjeriti skeniranje; nakon uspješne provjere prikazuje otključani napredak i sadržaj koji je dostupan za tu lokaciju. Popusti nisu garantovani.'
-          : lang === 'de'
-            ? 'Öffnen Sie „Fortschritt & QR“, starten Sie die Kamera und scannen Sie den offiziellen Quest-QR-Code vor Ort. Nach erfolgreicher Prüfung zeigt die App den freigeschalteten Fortschritt und verfügbaren Inhalt an. Rabatte sind nicht garantiert.'
-            : lang === 'tr'
-              ? '„İlerleme & QR“ sekmesini açın, kamerayı başlatın ve konumdaki resmi Quest QR kodunu tarayın. Doğrulama başarılı olursa uygulama açılan ilerlemeyi ve konum için mevcut içeriği gösterir. İndirim garantisi yoktur.'
-              : 'Open “Progress & QR,” start the camera, and scan the official Quest QR code at the location. If verification succeeds, the app shows unlocked progress and content available for that location. Discounts are not guaranteed.',
-    },
-    {
-      id: 5,
-      icon: <ShieldCheck className="h-5 w-5 text-cyan-500" />,
-      question:
-        lang === 'bs'
-          ? 'Mogu li koristiti aplikaciju i mape offline bez interneta?'
-          : lang === 'de'
-            ? 'Kann ich die App und Karten offline ohne Internet nutzen?'
-            : lang === 'tr'
-              ? 'Uygulamayı ve haritaları internet olmadan çevrimdışı kullanabilir miyim?'
-              : 'Can I use the app and maps offline without internet or roaming?',
-      answer:
-        lang === 'bs'
-          ? 'Dio podataka i mapa može biti dostupan iz keša, a planer i bilješke koriste lokalnu pohranu. Navigacija, Quest provjera skeniranja, događaji i vanjski sadržaj mogu zahtijevati internet.'
-          : lang === 'de'
-            ? 'Einige Karten- und App-Daten können aus dem Cache verfügbar sein; Notizen und Reisepläne nutzen lokale Speicherung. Navigation, Quest-Prüfung, Veranstaltungen und externe Inhalte können eine Internetverbindung benötigen.'
-            : lang === 'tr'
-              ? 'Bazı harita ve uygulama verileri önbellekten kullanılabilir; notlar ve seyahat planı yerel depolamayı kullanır. Navigasyon, Quest doğrulaması, etkinlikler ve harici içerikler internet bağlantısı gerektirebilir.'
-              : 'Some map and app data may be available from cache, while notes and itineraries use local storage. Navigation, Quest scan verification, events, and external content may require an internet connection.',
+              ? 'Konum; haritada pozisyonunuzu, mesafeyi ve Quest yakınlık kontrolünü göstermek için kullanılır. Kamera yalnızca QR kodlarını çözmek içindir (video sunucuya gönderilmez). Her iki izni de cihaz ayarlarından kapatabilirsiniz.'
+              : 'Location is used to show your position on the map, calculate distances, and check Quest proximity. The camera is used only to decode QR codes (no video is uploaded). You can deny or revoke either permission in your device settings.',
     },
     {
       id: 6,
-      icon: <ShieldCheck className="h-5 w-5 text-purple-500" />,
+      icon: <BookOpen className="h-5 w-5 text-cyan-500" />,
       question:
         lang === 'bs'
-          ? 'Gdje se čuvaju moje bilješke, plan puta i lični podaci?'
+          ? 'Šta je Dnevnik istraživača (Explorer’s Chronicle)?'
           : lang === 'de'
-            ? 'Wo werden meine Notizen, Reisepläne und persönlichen Daten gespeichert?'
+            ? 'Was ist die Entdecker-Chronik (Explorer’s Chronicle)?'
             : lang === 'tr'
-              ? 'Notlarım, seyahat planım ve kişisel verilerim nerede saklanıyor?'
-              : 'Where are my notes, itinerary, and personal data stored?',
+              ? 'Kaşifin Günlüğü (Explorer’s Chronicle) nedir?'
+              : 'What is the Explorer’s Chronicle?',
       answer:
         lang === 'bs'
-          ? 'Postavke, planer i bilješke mogu se čuvati lokalno na uređaju. Quest koristi pseudonimni neon gostujući identifikator, a provjera skeniranja može poslati ID zadatka, QR vrijednost i dostupne koordinate. Reset lokalne historije ne mora obrisati serverske zapise.'
+          ? 'Dnevnik istraživača je tab unutar Planera koji čuva vaše otključane faze potrage, mape etapa, 3D modele (npr. Povelja Kulina bana i Stara Česma) te vaše lične bilješke i reakcije. Bilješke se pohranjuju isključivo lokalno na vašem uređaju.'
           : lang === 'de'
-            ? 'Einstellungen, Reiseplan und Notizen können lokal gespeichert werden. Quest verwendet eine pseudonyme neon-Gastkennung; bei der Scan-Prüfung können Aufgaben-ID, QR-Wert und verfügbare Koordinaten gesendet werden. Das Zurücksetzen des lokalen Verlaufs löscht nicht unbedingt Serverdaten.'
+            ? 'Die Entdecker-Chronik ist ein Tab im Planer mit Ihren freigeschalteten Quest-Phasen, Etappenkarten, 3D-Modellen (z. B. Kulin-Ban-Urkunde und Stara Česma) sowie Ihren persönlichen Notizen. Diese werden ausschließlich lokal auf Ihrem Gerät gespeichert.'
             : lang === 'tr'
-              ? 'Ayarlar, seyahat planı ve notlar cihazda yerel olarak saklanabilir. Quest, takma adlı bir neon misafir kimliği kullanır; tarama doğrulaması görev kimliğini, QR değerini ve mevcut koordinatları gönderebilir. Yerel geçmişi sıfırlamak sunucu kayıtlarını mutlaka silmez.'
-              : 'Settings, itineraries, and notes may be stored locally. Quest uses a pseudonymous neon guest identifier; scan verification may submit the task ID, QR value, and available coordinates. Resetting local history does not necessarily delete server records.',
+              ? 'Kaşifin Günlüğü, Planlayıcı içindeki bir sekmedir; açılan Quest aşamalarını, haritaları, 3B modelleri (ör. Kulin Ban Fermanı ve Stara Česma) ve kişisel notlarınızı gösterir. Notlar yalnızca cihazınızda yerel olarak saklanır.'
+              : 'The Explorer’s Chronicle is a tab inside the Planner that tracks unlocked Quest phases, stage maps, 3D models (such as the Charter of Kulin Ban and Stara Česma), and your personal memory notes. Notes stay exclusively on your device.',
+    },
+    {
+      id: 7,
+      icon: <Trash2 className="h-5 w-5 text-purple-500" />,
+      question:
+        lang === 'bs'
+          ? 'Gdje se čuvaju podaci i kako mogu resetovati ili zatražiti brisanje?'
+          : lang === 'de'
+            ? 'Wo werden Daten gespeichert und wie kann ich sie zurücksetzen oder löschen lassen?'
+            : lang === 'tr'
+              ? 'Veriler nerede saklanır ve nasıl sıfırlanır veya silinir?'
+              : 'Where is my data stored and how can I reset or delete it?',
+      answer:
+        lang === 'bs'
+          ? 'Postavke, planer, izbor kolačića i bilješke iz Dnevnika istraživača čuvaju se lokalno na uređaju. Napredak u igri Tuzla Quest povezan je s pseudonimnim Neon gostujućim ID-jem na serveru. Lokalni reset briše samo podatke na uređaju i ne uklanja automatski serverske zapise — za brisanje serverskih podataka javite nam se putem Kontakt stranice.'
+          : lang === 'de'
+            ? 'Einstellungen, Planer, Cookie-Wahl und Chronik-Notizen bleiben lokal auf dem Gerät. Der Tuzla-Quest-Fortschritt ist mit einer pseudonymen Neon-Gastkennung auf dem Server verknüpft. Ein lokaler Reset löscht keine Serverdaten — kontaktieren Sie uns dafür über die Kontaktseite.'
+            : lang === 'tr'
+              ? 'Ayarlar, planlayıcı, çerez tercihi ve Günlük notları cihazda yerel olarak saklanır. Tuzla Quest ilerlemesi sunucudaki takma adlı bir Neon misafir kimliğiyle ilişkilidir. Yerel sıfırlama sunucu kayıtlarını silmez — bunun için İletişim sayfasından bize ulaşın.'
+              : 'Settings, planner entries, cookie choice, and Chronicle notes are stored locally on your device. Tuzla Quest progress uses a pseudonymous Neon guest ID on the server. Resetting local history does not automatically delete server records — use the Contact page to request server-side deletion.',
+    },
+    {
+      id: 8,
+      icon: <HelpCircle className="h-5 w-5 text-rose-500" />,
+      question:
+        lang === 'bs'
+          ? 'Koji jezici su u potpunosti podržani?'
+          : lang === 'de'
+            ? 'Welche Sprachen werden vollständig unterstützt?'
+            : lang === 'tr'
+              ? 'Hangi diller tam olarak destekleniyor?'
+              : 'Which languages are fully supported?',
+      answer:
+        lang === 'bs'
+          ? 'Bosanski (bs-BA) i engleski (en) su 100% prevedeni. Njemački (de) i turski (tr) su dodatni jezici prevedeni oko 85% (dijelovi bez prijevoda prikazuju engleski tekst). Audio POI naracije su dostupne na bosanskom (9), engleskom (7) i njemačkom (7).'
+          : lang === 'de'
+            ? 'Bosnisch (bs-BA) und Englisch (en) sind zu 100 % übersetzt. Deutsch (de) und Türkisch (tr) sind zu ca. 85 % übersetzt (fehlende Texte fallen auf Englisch zurück). POI-Audio-Guides gibt es auf Bosnisch (9), Englisch (7) und Deutsch (7).'
+            : lang === 'tr'
+              ? 'Boşnakça (bs-BA) ve İngilizce (en) %100 çevrilmiştir. Almanca (de) ve Türkçe (tr) yaklaşık %85 çevrilmiştir (eksik kısımlarda İngilizce gösterilir). POI sesli rehberleri Boşnakça (9), İngilizce (7) ve Almanca (7) olarak mevcuttur.'
+              : 'Bosnian (bs-BA) and English (en) are 100% translated. German (de) and Turkish (tr) are approximately 85% translated (with English fallback where needed). POI audio narrations are currently available in Bosnian (9), English (7), and German (7).',
     },
   ];
 
@@ -1249,10 +1287,10 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               <ExternalLink size={14} className="opacity-70 group-hover:opacity-100" />
             </a>
 
-            {/* CONTACT US (4th button) */}
+            {/* CONTACT US (4th button — opens /contact under Tour Info) */}
             <button
               type="button"
-              onClick={() => setIsContactModalOpen(true)}
+              onClick={() => navigate('/contact')}
               className="flex items-center justify-between p-3.5 rounded-xl bg-slate-900 text-white font-black shadow-xs hover:bg-slate-800 active:scale-95 transition-all group border-2 border-slate-700 cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
@@ -1270,12 +1308,6 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
         </footer>
 
       </div>
-
-      <ContactUsModal
-        isOpen={isContactModalOpen}
-        onClose={() => setIsContactModalOpen(false)}
-        lang={lang}
-      />
 
       {/* ── Interactive Reward HTML Modal ── */}
       <AnimatePresence>

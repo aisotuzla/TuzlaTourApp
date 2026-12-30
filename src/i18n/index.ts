@@ -21,6 +21,14 @@ export const resources = {
       offline: {
         banner: 'You are currently offline',
       },
+      pwa: {
+        offlineReadyTitle: 'Ready to work offline!',
+        offlineReadyDesc: 'The app shell has been saved on your device.',
+        updateTitle: 'New version available',
+        updateDesc: 'Tap Refresh below to load the latest version.',
+        close: 'Close',
+        refresh: 'Refresh',
+      },
     },
   },
   bs: {
@@ -41,6 +49,14 @@ export const resources = {
       },
       offline: {
         banner: 'Trenutno ste offline',
+      },
+      pwa: {
+        offlineReadyTitle: 'Spremno za offline rad!',
+        offlineReadyDesc: 'Osnovni okvir aplikacije je sačuvan na vašem uređaju.',
+        updateTitle: 'Nova verzija dostupna',
+        updateDesc: 'Kliknite na dugme ispod da osvježite aplikaciju.',
+        close: 'Zatvori',
+        refresh: 'Osvježi',
       },
     },
   },
@@ -63,6 +79,14 @@ export const resources = {
       offline: {
         banner: 'Sie sind derzeit offline',
       },
+      pwa: {
+        offlineReadyTitle: 'Bereit für den Offline-Modus!',
+        offlineReadyDesc: 'Die App wurde auf Ihrem Gerät gespeichert.',
+        updateTitle: 'Neue Version verfügbar',
+        updateDesc: 'Tippen Sie auf Aktualisieren, um die neueste Version zu laden.',
+        close: 'Schließen',
+        refresh: 'Aktualisieren',
+      },
     },
   },
   tr: {
@@ -83,6 +107,14 @@ export const resources = {
       },
       offline: {
         banner: 'Şu anda çevrimdışısınız',
+      },
+      pwa: {
+        offlineReadyTitle: 'Çevrimdışı kullanıma hazır!',
+        offlineReadyDesc: 'Uygulama cihazınıza kaydedildi.',
+        updateTitle: 'Yeni sürüm mevcut',
+        updateDesc: 'En son sürümü yüklemek için Yenile düğmesine dokunun.',
+        close: 'Kapat',
+        refresh: 'Yenile',
       },
     },
   },

@@ -108,7 +108,7 @@ const ROUTES = [
           author: { '@id': `${SITE_URL}/#organization` },
           inLanguage: ['en', 'bs-BA', 'de', 'tr'],
           applicationCategory: 'TravelApplication',
-          operatingSystem: 'Web (PWA)',
+          operatingSystem: 'Web, Android, iOS',
           description:
             'Free interactive web and PWA guide to Tuzla with 3D map, transportation, accommodation, gastronomy, history, and the Tuzla Quest GPS game. Available in English (en) and Bosnian (bs-BA).',
           offers: {
@@ -163,7 +163,7 @@ const ROUTES = [
           author: { '@id': `${SITE_URL}/#organization` },
           inLanguage: ['bs-BA', 'en', 'de', 'tr'],
           applicationCategory: 'TravelApplication',
-          operatingSystem: 'Web (PWA)',
+          operatingSystem: 'Web, Android, iOS',
           description:
             'Besplatni interaktivni web i PWA vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest. Dostupan u potpunosti na bosanskom (bs-BA) i engleskom (en) jeziku, uz dodatne prijevode na njemački (de) i turski (tr) jezik (oko 85% prevedeno).',
           offers: {
@@ -544,7 +544,7 @@ const ROUTES = [
       'Saznajte više o projektu Tuzla Tour Guide i timu AISO Tuzla posvećenom AI optimizaciji, digitalnom turizmu i kulturi Tuzle.',
     h1: 'O projektu Tuzla Tour Guide',
     bodyHtml: `
-      <p>Tuzla Tour Guide je interaktivni AI web i PWA vodič koji razvija AISO Tuzla za turiste, lokalno stanovništvo i e.</p>
+      <p>Tuzla Tour Guide je interaktivni AI web i PWA vodič koji razvija AISO Tuzla za turiste, lokalno stanovništvo i istraživače.</p>
       <section>
         <h2>Autor i kontakti: AISO Tuzla</h2>
         <p>Više o uslugama i projektima dostupno je na <a href="https://aiso-tuzla.lovable.app/">aiso-tuzla.lovable.app</a>. Kontakt adrese: aiso_tuzla@proton.me i aisotuzla@gmail.com.</p>

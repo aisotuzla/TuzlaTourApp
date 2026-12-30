@@ -27,10 +27,34 @@
       "purpose": "any"
     },
     {
+      "src": "/assets/icons/192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/resources/TuzlaTourGuideIcon512x512.webp",
       "sizes": "512x512",
       "type": "image/webp",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/resources/TuzlaTourGuideIcon512x512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/icons/z512icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/favicon.ico",
@@ -98,16 +122,18 @@
   ],
   "screenshots": [
     {
-      "src": "/assets/screenshot-wide.webp",
-      "sizes": "1280x720",
+      "src": "/assets/icons/ScreenShot2.webp",
+      "sizes": "900x1901",
       "type": "image/webp",
-      "form_factor": "wide"
+      "form_factor": "narrow",
+      "label": "Tuzla Tour Guide mobile preview"
     },
     {
-      "src": "/assets/screenshot-mobile.webp",
-      "sizes": "720x1280",
-      "type": "image/webp",
-      "form_factor": "narrow"
+      "src": "/assets/icons/ScreenShot.png",
+      "sizes": "1140x2436",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tuzla Tour Guide interactive map and quest"
     }
   ],
   "related_applications": [],

@@ -37,11 +37,52 @@ const readStoredConsent = async (): Promise<SavedConsent | null> => {
   }
 };
 
+const bannerCopy: Record<
+  'en' | 'bs' | 'de' | 'tr',
+  {
+    ariaLabel: string;
+    message: string;
+    learnMore: string;
+    necessaryOnly: string;
+    allowAnalytics: string;
+  }
+> = {
+  bs: {
+    ariaLabel: 'Postavke kolačića',
+    message: 'Koristimo neophodne kolačiće za rad aplikacije. Opcionalna analitika nam pomaže da je unaprijedimo.',
+    learnMore: 'Više informacija',
+    necessaryOnly: 'Samo neophodni',
+    allowAnalytics: 'Dozvoli analitiku',
+  },
+  en: {
+    ariaLabel: 'Cookie preferences',
+    message: 'We use essential cookies to keep the app working. Optional analytics help us improve it.',
+    learnMore: 'Learn more',
+    necessaryOnly: 'Essential only',
+    allowAnalytics: 'Allow analytics',
+  },
+  de: {
+    ariaLabel: 'Cookie-Einstellungen',
+    message: 'Wir verwenden notwendige Cookies für den Betrieb der App. Optionale Analysen helfen uns, sie zu verbessern.',
+    learnMore: 'Mehr erfahren',
+    necessaryOnly: 'Nur notwendige',
+    allowAnalytics: 'Analyse erlauben',
+  },
+  tr: {
+    ariaLabel: 'Çerez tercihleri',
+    message: 'Uygulamanın çalışması için gerekli çerezleri kullanıyoruz. İsteğe bağlı analizler uygulamayı geliştirmemize yardımcı olur.',
+    learnMore: 'Daha fazla bilgi',
+    necessaryOnly: 'Yalnızca gerekli',
+    allowAnalytics: 'Analize izin ver',
+  },
+};
+
 const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
   lang = 'en',
   onConsentChange,
 }) => {
   const [showBanner, setShowBanner] = useState(false);
+  const t = bannerCopy[lang] || bannerCopy.en;
 
   useEffect(() => {
     let active = true;
@@ -52,12 +93,12 @@ const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
         if (!active) return;
 
         onConsentChange?.(consent?.performance ?? false);
-        setShowBanner(lang === 'bs' && !consent);
+        setShowBanner(!consent);
       } catch (error) {
         console.error('[CookieConsent] Unable to load saved consent:', error);
         if (active) {
           onConsentChange?.(false);
-          setShowBanner(lang === 'bs');
+          setShowBanner(true);
         }
       }
     };
@@ -95,14 +136,14 @@ const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
 
   return (
     <AnimatePresence>
-      {showBanner && lang === 'bs' && (
+      {showBanner && (
         <motion.aside
           initial={{ y: 24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 24, opacity: 0 }}
           transition={{ duration: 0.18 }}
           role="dialog"
-          aria-label="Postavke kolačića"
+          aria-label={t.ariaLabel}
           aria-live="polite"
           className="fixed inset-x-0 bottom-0 z-[2000] border-t border-slate-200 bg-white/95 px-3 pt-2.5 shadow-[0_-4px_18px_rgba(15,23,42,0.12)] backdrop-blur-md"
           style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}
@@ -111,9 +152,9 @@ const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
             <div className="flex min-w-0 items-start gap-2">
               <Cookie className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
               <p className="text-[11px] leading-4 text-slate-700">
-                Koristimo neophodne kolačiće za rad aplikacije. Opcionalna analitika nam pomaže da je unaprijedimo.{' '}
+                {t.message}{' '}
                 <a href="/COOKIE_POLICY.md" className="font-semibold text-blue-700 underline underline-offset-2">
-                  Više informacija
+                  {t.learnMore}
                 </a>
               </p>
             </div>
@@ -123,14 +164,14 @@ const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
                 onClick={() => void saveConsent(false)}
                 className="min-h-8 rounded-lg border border-slate-300 px-2.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
-                Samo neophodni
+                {t.necessaryOnly}
               </button>
               <button
                 type="button"
                 onClick={() => void saveConsent(true)}
                 className="min-h-8 rounded-lg bg-blue-700 px-2.5 text-[11px] font-bold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
-                Dozvoli analitiku
+                {t.allowAnalytics}
               </button>
             </div>
           </div>

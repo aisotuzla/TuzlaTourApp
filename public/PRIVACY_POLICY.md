@@ -1,6 +1,6 @@
 # Politika privatnosti — Tuzla Tour Guide
 
-**Radni nacrt; posljednji pregled koda:** 26. novembar 2026.
+**Radni nacrt; posljednji pregled koda:** 30. decembar 2026.
 **Primjenjuje se na:** web aplikaciju/PWA i podržanu Android aplikaciju Tuzla Tour Guide.
 
 > **Obavijest o statusu:** Ovo je nacrt zasnovan na pregledu klijentskog repozitorija, a ne pravno mišljenje, procjena uticaja niti potvrda usklađenosti. Prije javnog korištenja voditelj obrade treba potvrditi svoj puni pravni identitet, produkcijske tokove, pružaoce usluga, rokove čuvanja i postupke za prava korisnika. Detaljniji radni dokument o privatnosti po dizajnu nalazi se u projektnoj dokumentaciji.
@@ -9,7 +9,7 @@
 
 Projekat se u aplikaciji i dokumentaciji naziva **Tuzla Tour Guide / AISO Tuzla**. Amir Mulaosmanović je predlagač projekta, a „AISO Tuzla“ je radni naziv budućeg startupa i trenutno nije registrovano pravno lice. Formalni voditelj obrade, njegova puna adresa i odgovornosti moraju se potvrditi prije objave konačne pravne obavijesti.
 
-Za pitanja i zahtjeve u vezi s privatnošću možete se javiti putem [kontakt forme](https://tuzlatour.vercel.app/contact) sa naslovom „Zahtjev za privatnost — Tuzla Tour Guide“. Nemojte slati lozinke, tajne ključeve ni nepotrebne identifikacione dokumente.
+Za pitanja i zahtjeve u vezi s privatnošću možete se javiti putem [kontakt stranice](https://tuzlatour.vercel.app/contact) (koja priprema e-mail poruku u vašem e-mail klijentu) sa naslovom „Zahtjev za privatnost — Tuzla Tour Guide“. Nemojte slati lozinke, tajne ključeve ni nepotrebne identifikacione dokumente.
 
 ## 2. Koje podatke aplikacija obrađuje?
 
@@ -27,13 +27,17 @@ Kamera se koristi kada otvorite QR skener. Klijentska aplikacija dekodira QR kod
 
 ### Gostujuća sesija i Quest napredak
 
-Za Quest aplikacija koristi neon anonimnu autentifikaciju. Ne traži se unos e-maila, lozinke, imena ni broja telefona, ali se kreira pseudonimni identifikator gosta. Pseudonimni identifikator nije isto što i potpuno anonimni podatak.
+Za Quest aplikacija koristi Neon anonimnu autentifikaciju. Ne traži se unos e-maila, lozinke, imena ni broja telefona, ali se kreira pseudonimni identifikator gosta. Pseudonimni identifikator nije isto što i potpuno anonimni podatak.
 
-Klijent šalje podatke potrebne za serversku provjeru Quest zadatka, uključujući ID zadatka, QR vrijednost i dostupne koordinate. neon shema projekta sadrži podatke o profilima i završecima zadataka. Tačan opseg zapisa, serversko logovanje i rok čuvanja moraju se potvrditi prema aktivnoj produkcijskoj bazi i RPC implementaciji.
+Klijent šalje podatke potrebne za serversku provjeru Quest zadatka, uključujući ID zadatka, QR vrijednost i dostupne koordinate. Neon shema projekta sadrži podatke o profilima i završecima zadataka. Tačan opseg zapisa, serversko logovanje i rok čuvanja moraju se potvrditi prema aktivnoj produkcijskoj bazi i RPC implementaciji.
 
-### Lokalni podaci
+### Lokalni podaci i Dnevnik istraživača (Explorer's Chronicle)
 
-Aplikacija pohranjuje odabrane postavke i funkcionalne podatke na uređaju, zavisno od platforme. To može uključivati jezik, pristanak, lokalni napredak i evidenciju skeniranja, planer ili bilješke. Brisanje podataka aplikacije ili preglednika može ukloniti lokalne podatke. Lokalno brisanje **ne garantuje** brisanje ranijih serverskih Quest zapisa.
+Aplikacija pohranjuje odabrane postavke i funkcionalne podatke na uređaju, zavisno od platforme. To može uključivati jezik, pristanak (`tuzla_cookie_consent`), lokalni identifikator igrača (`tuzla_player_id`), lokalni napredak i evidenciju skeniranja (`tuzla_unlocked`, `tuzla_celebrated_phases`, `tuzla_scan_ledger`), planer te lične bilješke i reakcije u **Dnevniku istraživača / Explorer's Chronicle** (`tuzla_chronicle_memories_v1` u `localStorage`). Ovi lokalni zapisi se ne šalju na vanjske servere. Brisanje podataka aplikacije ili preglednika može ukloniti lokalne podatke. Lokalno brisanje **ne garantuje** brisanje ranijih serverskih Quest zapisa.
+
+### Kalendar događaja
+
+Kalendar događaja učitava javno dostupne događaje putem edge-keširane rute `/api/calendar` povezane s Neon bazom. Taj poziv ne šalje lične podatke igrača osim standardnih tehničkih podataka mrežnog zahtjeva.
 
 ### Tehnički i mrežni podaci
 
@@ -41,7 +45,7 @@ Za isporuku aplikacije, mapa, ruta i medija, hosting, baza, mapni ili drugi vanj
 
 ### Opcionalna analitika
 
-Klijentska aplikacija može učitati Vercel Analytics i Speed Insights kada je opcionalna analitika prihvaćena. Trenutna traka za pristanak prikazuje se samo na bosanskom jeziku. Dok se obavijest ne obezbijedi na svim podržanim jezicima, taj tok treba doraditi i pravno provjeriti; nemojte pretpostaviti da je trenutni prikaz dovoljan za svaku publiku.
+Klijentska aplikacija učitava **Vercel Analytics**, **Speed Insights** i **Google Tag Manager (`GTM-TJTVB2X5`)** tek kada je opcionalna analitika prihvaćena putem trake za pristanak. Traka za pristanak je lokalizovana i prikazuje se na sva četiri podržana jezika aplikacije (`bs`, `en`, `de`, `tr`).
 
 ## 3. Svrhe i pravni osnov
 
@@ -53,8 +57,9 @@ Dozvola operativnog sistema za kameru ili lokaciju tehnički kontroliše pristup
 
 Prema tehnologijama i pozivima vidljivim u projektu, mogu se koristiti:
 
-- **neon** za anonimnu autentifikaciju, bazu i Quest RPC;
+- **Neon** za anonimnu autentifikaciju, bazu, Quest RPC i kalendar događaja (`/api/calendar`);
 - **Vercel** za hosting i opcionalnu analitiku;
+- **Google Tag Manager (`GTM-TJTVB2X5`)** samo nakon pristanka na opcionalnu analitiku;
 - **Geoapify** i drugi mapni/route pružaoci za odabrane mapne funkcije;
 - vanjski pružaoci sadržaja, CDN-a, fontova ili događaja, zavisno od funkcije.
 

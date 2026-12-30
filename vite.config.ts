@@ -36,7 +36,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
 
       VitePWA({
         strategies: 'generateSW',
-        registerType: 'autoUpdate',
+        registerType: 'prompt',
         devOptions: {
           enabled: false,
         },
@@ -55,6 +55,8 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           'assets/panonikalogo.webp',
           'assets/icons/TuzlaTourAppLogo192x192.webp',
           'assets/icons/TuzlaTourAppLogo512x512.webp',
+          'assets/icons/192x192.png',
+          'assets/icons/z512icon.png',
 
           'assets/Gallery/QuestQRLocations/wizzurl.webp',
           'assets/Gallery/QuestQRLocations/tztzlogo.webp',
@@ -62,13 +64,12 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           'assets/Gallery/QuestQRLocations/Zastava_tuzle.webp',
           'assets/bluesky.svg',
           'assets/x.svg',
-          'favicon.ico',
           'assets/PannonicaEN.webp',
           'assets/PannonicaBA.webp',
-          'assets/HistoryBA',
-          'assets/HistoryBA2',
-          'assets/HistoryEN',
-          'assets/HistoryEN2',
+          'assets/HistoryBA.webp',
+          'assets/HistoryBA2.webp',
+          'assets/HistoryEN.webp',
+          'assets/HistoryEN2.webp',
           'resources/TuzlaTourAppLogo96x96.webp',
           'resources/TuzlaTourGuideIcon192x192.webp',
           'resources/TuzlaTourGuideIcon512x512.webp',
@@ -82,50 +83,24 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           'maps/tour-data.geojson',
           'maps/slapoviO.webp'
         ],
-        manifest: {
-          name: 'Tuzla Tour Guide',
-          short_name: 'Tuzla vodič',
-          description: 'Bosanski interaktivni vodič kroz Tuzlu sa interaktivnom mapom, potragom i lokalnom historijom.',
-          lang: 'bs-BA',
-          theme_color: '#1e40af',
-          background_color: '#000000',
-          display: 'standalone',
-          orientation: 'portrait',
-          scope: '/',
-          start_url: '/',
-          icons: [
-            {
-              src: '/resources/TuzlaTourGuideIcon192x192.webp',
-              sizes: '192x192',
-              type: 'image/webp'
-            },
-            {
-              src: '/resources/TuzlaTourGuideIcon512x512.webp',
-              sizes: '512x512',
-              type: 'image/webp'
-            },
-            {
-              src: '/resources/TuzlaTourGuideIcon512x512.webp',
-              sizes: '512x512',
-              type: 'image/webp',
-              purpose: 'any'
-            },
-            {
-              src: '/resources/TuzlaTourGuideIcon512x512.webp',
-              sizes: '512x512',
-              type: 'image/webp',
-              purpose: 'maskable'
-            }
-          ]
-        },
+        // Use public/manifest.json as the single source of truth (linked in index.html)
+        manifest: false,
         workbox: {
           // Precache the app shell: all built JS/CSS/HTML + icons
-          skipWaiting: true,
           clientsClaim: true,
           globPatterns: mode === 'development' ? [] : [
             '**/*.{js,css,html,ico,svg}',
           ],
-          globIgnores: ['**/node_modules/**/*', 'sw.js', 'workbox-*.js', 'maps/tiles/**/*', 'assets/*.html', '**/tour-tts-backend/**', '**/QuestQR/**'],
+          globIgnores: [
+            '**/node_modules/**/*',
+            'sw.js',
+            'workbox-*.js',
+            'maps/tiles/**/*',
+            'assets/*.html',
+            '**/tour-tts-backend/**',
+            '**/QuestQR/**',
+            'googlej3go2LZ4eDRiiSw3g2hPPSBk7x9s4H-2qllyxlvXwIk.html',
+          ],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6MB limit for precached shell files
           cleanupOutdatedCaches: true,
           // SPA navigation fallback — serves index.html for all navigation requests when offline
@@ -243,9 +218,12 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
                 },
               },
             },
-            // 7. GeoJSON / static data files
+            // 7. Static GeoJSON / map JSON data files (keep SW out of /api/ and manifest.json)
             {
-              urlPattern: /\.(?:json|geojson)$/i,
+              urlPattern: ({ url }) =>
+                !url.pathname.startsWith('/api/') &&
+                url.pathname !== '/manifest.json' &&
+                /\.(?:json|geojson)$/i.test(url.pathname),
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'data-cache',

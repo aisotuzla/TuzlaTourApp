@@ -58,6 +58,7 @@ import { getSeoForPath, SITE_URL } from './utils/seoConfig';
 const TaskManager = React.lazy(() => import('./components/TaskManager'));
 const History = React.lazy(() => import('./components/History'));
 const Food = React.lazy(() => import('./components/Food'));
+const ContactPage = React.lazy(() => import('./components/ContactPage'));
 const Accommodation = React.lazy(() => import('./components/Accommodation'));
 const getTabFromPath = (path: string): AppTab => {
   switch (path) {
@@ -128,6 +129,20 @@ const AppContent: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [analyticsConsent, setAnalyticsConsent] = useState(false);
+
+  // Load Google Tag Manager only after explicit analytics consent
+  useEffect(() => {
+    if (!analyticsConsent || typeof document === 'undefined') return;
+    if (document.getElementById('gtm-script')) return;
+    const win = window as typeof window & { dataLayer?: unknown[] };
+    win.dataLayer = win.dataLayer || [];
+    win.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.id = 'gtm-script';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TJTVB2X5';
+    document.head.appendChild(script);
+  }, [analyticsConsent]);
   const isLocationTab = location.pathname === '/map' || location.pathname === '/quest';
   useDraggablePopups();
 
@@ -443,6 +458,7 @@ const AppContent: React.FC = () => {
                     }
                   />
                   <Route path="/accommodation" element={<Accommodation lang={lang} />} />
+                  <Route path="/contact" element={<ContactPage lang={lang} />} />
                   <Route path="/ar" element={<Navigate to="/quest" replace />} />
 
                 </Routes>
