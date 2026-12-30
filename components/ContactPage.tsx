@@ -43,7 +43,7 @@ const copy: Record<
     title: 'O nama i kontakt',
     subtitle: 'Pošaljite upit, prijavite grešku ili zatražite brisanje podataka.',
     aboutText:
-      'AISO Tuzla je inicijativa za AI Search Optimization (AISO), semantički web i PWA rješenja u Bosni i Hercegovini. Tuzla Tour Guide je naš besplatni interaktivni vodič sa 3D mapom, javnim prevozom, smještajem, gastronomijom i GPS/QR igrom Tuzla Quest za turiste, lokalno stanovništvo i istraživače.',
+      'AISO Tuzla je digitalna agencija koja se bavi AI Search Optimization (AISO), izradom AI i Aplikacijskih rješenja za lokalne firme u Bosni i Hercegovini. Tuzla Tour Guide je naša besplatna, sveobuhvatna pametna turistička platforma koja posjetiocima pruža interaktivnog vodiča kroz grad. Ključne funkcije uključuju 3D GPS mape i personaliziranu navigaciju koja vas prati u korak , gamificiranu QR potragu u 4 faze (Tuzla Quest), audio gradske vodiče na bosanskom, engleskom, njemačkom i turskom jeziku, te offline itinerary i praćenje troškova. javnim prevozom, smještajem, gastronomijom i GPS/QR igrom Tuzla Quest ',
     formTitle: 'Pošaljite upit',
     submittedText:
       'Otvoren je vaš e-mail klijent sa pripremljenom porukom za aiso_tuzla@proton.me (CC: aisotuzla@gmail.com).',

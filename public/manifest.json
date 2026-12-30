@@ -1,6 +1,6 @@
 {
   "name": "Tuzla Tour Guide",
-  "short_name": "Tuzla vodič",
+  "short_name": "Tuzla Guide",
   "description": "Bosanski interaktivni vodič kroz Tuzlu sa GPS mapom, QR potragom, audio vodičem i informacijama o gradu.",
   "id": "/",
   "start_url": "/",
@@ -64,9 +64,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Tuzla Quest i potraga",
+      "name": "Tuzla Quest",
       "short_name": "Tuzla Quest",
-      "description": "Istražite znamenitosti Tuzle QR kodovima i GPS lokacijama",
+      "description": "Istražite znamenitosti Tuzle uz pomoč pametne tehnologije (Geolokacije i QR kodova), napredujte kroz igru Potrage i osvojite nagrade",
       "url": "/quest",
       "icons": [
         {
@@ -137,7 +137,7 @@
     },
     {
       "src": "/assets/icons/ScreenShot.png",
-      "sizes": "1140x2436",
+      "sizes": "740x1581",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Tuzla Tour Guide interactive map and quest"
