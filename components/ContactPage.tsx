@@ -226,7 +226,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline"
             >
-              aiso-tuzla.lovable.app
+              AISO Website
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>

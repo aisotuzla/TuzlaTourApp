@@ -122,6 +122,13 @@
   ],
   "screenshots": [
     {
+      "src": "/assets/icons/ScreenShotWide.webp",
+      "sizes": "1217x768",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Tuzla Tour Guide desktop preview"
+    },
+    {
       "src": "/assets/icons/ScreenShot2.webp",
       "sizes": "900x1901",
       "type": "image/webp",

@@ -655,7 +655,7 @@ function buildHtml(template, route, robots = 'index, follow') {
   const enUrl = `${SITE_URL}/en`;
   let html = template;
 
-  html = html.replace(/<html\s+lang="[^"]*"/i, `<html lang="${escapeHtml(lang)}"`);
+  html = html.replace(/<html\s+lang=["'][^"']*["']/i, `<html lang="${escapeHtml(lang)}"`);
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"[^>]*>/i,

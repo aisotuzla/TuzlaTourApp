@@ -1251,15 +1251,6 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                     secondaryPhone: undefined,
                   },
                   {
-                    name: 'HIT Tours',
-                    category: lang === 'bs' ? 'Grupna putovanja • turistička agencija' : lang === 'de' ? 'Gruppenreisen • Reiseagentur' : lang === 'tr' ? 'Grup seyahatleri • tur acentesi' : 'Group travel • travel agency',
-                    detail: lang === 'bs' ? 'Turistička agencija za grupna putovanja; raspitajte se o aktuelnim programima i izletima.' : lang === 'de' ? 'Reiseagentur für Gruppenreisen; erkundigen Sie sich nach aktuellen Programmen und Ausflügen.' : lang === 'tr' ? 'Grup seyahatleri sunan acente; güncel programlar ve geziler için bilgi alın.' : 'Travel agency offering group travel; enquire about current programmes and excursions.',
-                    website: 'https://www.hit-tours.ba/',
-                    email: 'agencija@hit-tours.ba',
-                    phone: '+387 35 258 311',
-                    secondaryPhone: undefined,
-                  },
-                  {
                     name: lang === 'bs' ? 'Turistička zajednica grada Tuzle' : lang === 'de' ? 'Tourismusverband der Stadt Tuzla' : lang === 'tr' ? 'Tuzla Şehri Turizm Kurulu' : 'Tourist Board of the City of Tuzla',
                     logo: '/assets/icons/tztz.webp',
                     category: lang === 'bs' ? 'Zvanična turistička zajednica grada' : lang === 'de' ? 'Offizielle Tourismusorganisation der Stadt' : lang === 'tr' ? 'Şehrin resmî turizm kuruluşu' : 'Official city tourism organization',
