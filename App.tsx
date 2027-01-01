@@ -130,6 +130,15 @@ const AppContent: React.FC = () => {
   const location = useLocation();
   const [analyticsConsent, setAnalyticsConsent] = useState(false);
 
+  // Sync language when navigating directly to localized landing routes (/en, /bs, /de, /tr)
+  useEffect(() => {
+    const normalized = location.pathname.replace(/\/+$/, '');
+    if (normalized === '/bs') setLang('bs');
+    else if (normalized === '/de') setLang('de');
+    else if (normalized === '/tr') setLang('tr');
+    else if (normalized === '/en') setLang('en');
+  }, [location.pathname, setLang]);
+
   // Load Google Tag Manager only after explicit analytics consent
   useEffect(() => {
     if (!analyticsConsent || typeof document === 'undefined') return;
@@ -407,6 +416,10 @@ const AppContent: React.FC = () => {
               }>
                 <Routes>
                   <Route path="/" element={<LandingPage lang={lang} onNavigate={navigateToTab} />} />
+                  <Route path="/en" element={<LandingPage lang="en" onNavigate={navigateToTab} />} />
+                  <Route path="/bs" element={<LandingPage lang="bs" onNavigate={navigateToTab} />} />
+                  <Route path="/de" element={<LandingPage lang="de" onNavigate={navigateToTab} />} />
+                  <Route path="/tr" element={<LandingPage lang="tr" onNavigate={navigateToTab} />} />
                   <Route path="/city-guide" element={<CityGuide lang={lang} />} />
                   <Route path="/history" element={<History lang={lang} />} />
                   <Route path="/transportation" element={<Transportation lang={lang} />} />

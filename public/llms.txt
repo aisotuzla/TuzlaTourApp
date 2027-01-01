@@ -2,7 +2,7 @@
 
 > Besplatni interaktivni turistički vodič kroz Tuzlu, Bosna i Hercegovina.
 > Jezici: bosanski (`bs-BA`, u potpunosti), engleski (`en`, u potpunosti), te njemački (`de`) i turski (`tr`) kao dodatni jezici (~85% prevedeno).
-> Posljednja izmjena: 30. decembar 2026.
+> Posljednja izmjena: 1. januar 2027.
 
 ## Identitet
 
@@ -22,8 +22,11 @@
 
 ## Stranice aplikacije
 
-- [Početna](https://tuzlatour.vercel.app/): Glavni pregled platforme Tuzla Tour Guide, najvažnijih lokacija i brzih poveznica za posjetioce.
-- [English Home](https://tuzlatour.vercel.app/en): Engleska početna stranica vodiča Tuzla Tour Guide.
+- [Home (English)](https://tuzlatour.vercel.app/): Main overview of Tuzla Tour Guide, top landmarks, and quick links for visitors.
+- [English Route](https://tuzlatour.vercel.app/en): English landing page for Tuzla Tour Guide.
+- [Bosanski (bs-BA)](https://tuzlatour.vercel.app/bs): Bosnian landing page for Tuzla Tour Guide.
+- [Deutsch (de — DACH/EU)](https://tuzlatour.vercel.app/de): German travel guide to Tuzla covering TZL airport Bus 34 transfer, Pannonian Lakes, sights, and offline map.
+- [Türkçe (tr — Türkiye)](https://tuzlatour.vercel.app/tr): Turkish travel guide to Tuzla covering visa-free Bosnia travel, TZL airport transfer, Pannonian Salt Lakes, food, and sights.
 - [Gradski vodič](https://tuzlatour.vercel.app/city-guide): Tematski vodič kroz Panonska jezera, Trg slobode, Soni trg, Kapiju i Gradski park uz audio naraciju.
 - [Interaktivna mapa](https://tuzlatour.vercel.app/map): 3D mapa Tuzle sa GPS navigacijom, POI lokacijama i lokalnom PMTiles offline mapom.
 - [Prevoz](https://tuzlatour.vercel.app/transportation): Informacije o javnom prevozu, autobuskoj liniji 34 sa aerodroma Tuzla (TZL), međugradskim linijama, taksiju i rent-a-car uslugama.

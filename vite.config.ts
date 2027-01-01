@@ -99,13 +99,21 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
             'assets/*.html',
             '**/tour-tts-backend/**',
             '**/QuestQR/**',
-            'googlej3go2LZ4eDRiiSw3g2hPPSBk7x9s4H-2qllyxlvXwIk.html',
+            'google*.html',
           ],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6MB limit for precached shell files
           cleanupOutdatedCaches: true,
           // SPA navigation fallback — serves index.html for all navigation requests when offline
           navigateFallback: 'index.html',
-          navigateFallbackDenylist: [/^\/api\//, /^\/manifest\.json$/],
+          navigateFallbackDenylist: [
+            /^\/api\//,
+            /^\/manifest\.json$/,
+            /^\/google.*\.html$/,
+            /^\/BingSiteAuth\.xml$/,
+            /^\/sitemap\.xml$/,
+            /^\/robots\.txt$/,
+            /^\/llms\.txt$/,
+          ],
           runtimeCaching: [
             // Three.js used by the standalone Kulin Ban keepsake page
             {

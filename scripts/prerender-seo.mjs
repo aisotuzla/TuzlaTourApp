@@ -23,7 +23,13 @@ const ORGANIZATION_NODE = {
     contactType: 'customer support',
     url: `${SITE_URL}/contact`,
     email: 'aiso_tuzla@proton.me',
-    availableLanguage: ['bs-BA', 'en', 'de', 'tr'],
+    availableLanguage: ['en', 'bs-BA', 'de', 'tr'],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '10:00',
+      closes: '22:00',
+    },
   },
   areaServed: 'Tuzla, Bosna i Hercegovina',
 };
@@ -130,29 +136,35 @@ const ROUTES = [
   },
   {
     path: '/',
-    title: 'Tuzla Tour Guide — interaktivni vodič kroz Tuzlu',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogLocaleAlternate: 'bs_BA',
+    title: 'Tuzla Tour Guide — Interactive Travel Guide to Tuzla',
     description:
-      'Istražite Tuzlu i Panonska jezera uz interaktivni web i PWA vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.',
+      'Explore Tuzla, Bosnia and Herzegovina with our free interactive PWA travel guide featuring a 3D map, transport info, accommodation, local food, history, and the Tuzla Quest QR game.',
     h1: 'Tuzla Tour Guide',
     bodyHtml: `
-      <p>Interaktivni web i PWA vodič kroz Tuzlu sa 3D mapom, praktičnim informacijama, preporučenim turama i besplatnim Tuzla Quest programom.</p>
+      <p>Free interactive PWA travel guide to Tuzla, Bosnia and Herzegovina featuring a 3D map, practical travel info, curated tours, and the Tuzla Quest GPS/QR game.</p>
       <section>
-        <h2>Otkrijte Tuzlu i Panonska jezera</h2>
-        <p>Tuzla je grad u Bosni i Hercegovini poznat po bogatom naslijeđu soli i kompleksu slanih jezera Panonika u centralnoj gradskoj zoni.</p>
+        <h2>Discover Tuzla &amp; the Pannonian Lakes</h2>
+        <p>Tuzla is a historic city in Bosnia and Herzegovina famous for its salt heritage and the Panonika salt lakes complex in the city center.</p>
       </section>
       <section>
-        <h2>Jezici aplikacije / Supported Languages</h2>
-        <p>Tuzla Tour Guide je dostupan u potpunosti na <strong>bosanskom (bs-BA)</strong> i <strong>engleskom (en)</strong> jeziku, a nudi i dodatnu jezičku podršku na <strong>njemačkom (de)</strong> i <strong>turskom (tr)</strong> jeziku (približno 85% prevedeno).</p>
+        <h2>Supported Languages</h2>
+        <p>Tuzla Tour Guide is fully available in <strong>English (en)</strong> and <strong>Bosnian (bs-BA)</strong>, with additional support for <strong>German (de)</strong> and <strong>Turkish (tr)</strong> (~85% translated).</p>
       </section>
       <section>
-        <h2>Glavne sekcije vodiča</h2>
-        <p>Istražite <a href="/city-guide">gradski vodič</a>, <a href="/transportation">prevoz</a>, <a href="/accommodation">smještaj</a>, <a href="/food">lokalnu gastronomiju</a>, <a href="/history">historiju Tuzle</a> i <a href="/quest">Tuzla Quest</a>.</p>
+        <h2>Main Guide Sections</h2>
+        <p>Explore the <a href="/city-guide">city guide</a>, <a href="/transportation">transportation</a>, <a href="/accommodation">accommodation</a>, <a href="/food">local food</a>, <a href="/history">history of Tuzla</a>, <a href="/quest">Tuzla Quest</a>, and <a href="/contact">contact &amp; about</a>.</p>
       </section>`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         ORGANIZATION_NODE,
-        WEBSITE_NODE,
+        {
+          ...WEBSITE_NODE,
+          inLanguage: ['en', 'bs-BA', 'de', 'tr'],
+        },
         {
           '@type': 'SoftwareApplication',
           '@id': `${SITE_URL}/#app`,
@@ -160,11 +172,11 @@ const ROUTES = [
           alternateName: 'Tuzla Tour',
           url: `${SITE_URL}/`,
           author: { '@id': `${SITE_URL}/#organization` },
-          inLanguage: ['bs-BA', 'en', 'de', 'tr'],
+          inLanguage: ['en', 'bs-BA', 'de', 'tr'],
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web, Android, iOS',
           description:
-            'Besplatni interaktivni web i PWA vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest. Dostupan u potpunosti na bosanskom (bs-BA) i engleskom (en) jeziku, uz dodatne prijevode na njemački (de) i turski (tr) jezik (oko 85% prevedeno).',
+            'Free interactive travel guide to Tuzla with 3D map, transport, accommodation, local food, history, and the Tuzla Quest GPS/QR game. Fully available in English (en) and Bosnian (bs-BA), with additional support for German (de) and Turkish (tr) (~85% translated).',
           offers: {
             '@type': 'Offer',
             price: '0.00',
@@ -189,6 +201,165 @@ const ROUTES = [
             },
           },
         },
+      ],
+    },
+  },
+  {
+    path: '/bs',
+    lang: 'bs-BA',
+    ogLocale: 'bs_BA',
+    ogLocaleAlternate: 'en_US',
+    title: 'Tuzla Tour Guide — interaktivni vodič kroz Tuzlu',
+    description:
+      'Istražite Tuzlu i Panonska jezera uz besplatni interaktivni vodič, 3D mapu, liniju 34 sa aerodroma TZL, smještaj, lokalnu hranu, historiju i Tuzla Quest.',
+    h1: 'Tuzla Tour Guide (Bosanski)',
+    bodyHtml: `
+      <p>Besplatni interaktivni PWA vodič kroz Tuzlu sa 3D mapom, praktičnim informacijama, preporučenim turama i igrom Tuzla Quest.</p>
+      <section>
+        <h2>Panonska jezera i centar Tuzle</h2>
+        <p>Tuzla je poznata po bogatom naslijeđu soli i kompleksu slanih jezera Panonika u samom centru grada, uz Trg slobode, Soni trg, Kapiju i Gradski park.</p>
+      </section>
+      <section>
+        <h2>Prevoz sa Aerodroma Tuzla (TZL)</h2>
+        <p>Međunarodni aerodrom Tuzla (TZL) nalazi se u Dubravama, približno 15 km od centra. Povezan je gradskom autobuskom linijom 34 i taksi službama.</p>
+      </section>
+      <section>
+        <h2>Glavne sekcije vodiča</h2>
+        <p>Istražite <a href="/city-guide">gradski vodič</a>, <a href="/transportation">prevoz</a>, <a href="/accommodation">smještaj</a>, <a href="/food">lokalnu gastronomiju</a>, <a href="/history">historiju Tuzle</a>, <a href="/quest">Tuzla Quest</a> i <a href="/contact">kontakt</a>.</p>
+      </section>`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_NODE,
+        WEBSITE_NODE,
+        makeBreadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Bosanski', path: '/bs' },
+        ]),
+      ],
+    },
+  },
+  {
+    path: '/de',
+    lang: 'de',
+    ogLocale: 'de_DE',
+    ogLocaleAlternate: 'en_US',
+    title: 'Tuzla Reiseführer — Flughafen Transfer, Panonische Seen & Sehenswürdigkeiten',
+    description:
+      'Kostenloser interaktiver Offline-Reiseführer für Tuzla (Bosnien): Bus 34 Transfer vom Flughafen TZL, Panonische Seen (Panonika), Sehenswürdigkeiten, Hotels, Essen und Tuzla Quest.',
+    h1: 'Tuzla Reiseführer — Ihr Guide für Bosniens Salzstadt',
+    bodyHtml: `
+      <p>Entdecken Sie Tuzla in Bosnien und Herzegowina mit dem kostenlosen interaktiven <strong>Tuzla Reiseführer (Offline-PWA)</strong>: 3D-Karte, Flughafen-Transfer, Unterkünfte, Gastronomie, Geschichte und das GPS/QR-Spiel Tuzla Quest.</p>
+      <section>
+        <h2>Tuzla Flughafen (TZL) Transfer — Bus 34 &amp; Taxi</h2>
+        <p>Der Internationale Flughafen Tuzla (TZL) liegt in Dubrave, rund 15 km vom Stadtzentrum entfernt. Die lokale <strong>Buslinie 34</strong> sowie lizenzierte Taxis verbinden den Flughafen direkt mit der Innenstadt. Fahrkarten im Stadtbus werden in der Regel bar in Konvertibler Mark (BAM/KM; fest gekoppelt an 1 EUR = 1,95583 KM) bezahlt.</p>
+      </section>
+      <section>
+        <h2>Panonische Seen (Panonika) &amp; Top-Sehenswürdigkeiten</h2>
+        <ul>
+          <li><strong>Panonische Seen (Panonika):</strong> Einzigartige Salzwasserseen direkt im Zentrum von Tuzla — ideal für einen Sommer- oder Wochenendtrip.</li>
+          <li><strong>Trg slobode (Freiheitsplatz) &amp; Soni trg (Salzplatz):</strong> Historisches Herz der Stadt rund um das Jahrtausende alte Salzerbe.</li>
+          <li><strong>Gradski park &amp; König-Tvrtko-Denkmal:</strong> Grüne Oase mit Replik der Urkunde von Ban Kulin.</li>
+          <li><strong>Kapija &amp; Altstadt:</strong> Bewegende Gedenkstätte, Cafés und traditionelle bosnische Küche.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Offline-Karte &amp; Wochenendtrip planen</h2>
+        <p>Ohne EU-Roaming-Kosten unterwegs: Nutzen Sie die vorab gespeicherte lokale Vektorkarte, den persönlichen Reiseplaner sowie <a href="/transportation">Transportinfos</a>, <a href="/accommodation">Hotels &amp; Apartments</a>, <a href="/food">Restaurants</a>, <a href="/city-guide">Stadtführer</a> und <a href="/quest">Tuzla Quest</a>.</p>
+      </section>`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_NODE,
+        {
+          ...WEBSITE_NODE,
+          inLanguage: ['de', 'en', 'bs-BA', 'tr'],
+        },
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${SITE_URL}/de#app`,
+          name: 'Tuzla Tour Guide',
+          alternateName: 'Tuzla Reiseführer',
+          url: `${SITE_URL}/de`,
+          author: { '@id': `${SITE_URL}/#organization` },
+          inLanguage: ['de', 'en', 'bs-BA', 'tr'],
+          applicationCategory: 'TravelApplication',
+          operatingSystem: 'Web, Android, iOS',
+          description:
+            'Kostenloser interaktiver Offline-Reiseführer für Tuzla mit 3D-Karte, Flughafen-Transfer (Bus 34), Panonischen Seen, Unterkünften, Gastronomie und Tuzla Quest.',
+          offers: {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'BAM',
+            availability: 'https://schema.org/InStock',
+          },
+        },
+        makeBreadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Deutsch', path: '/de' },
+        ]),
+      ],
+    },
+  },
+  {
+    path: '/tr',
+    lang: 'tr',
+    ogLocale: 'tr_TR',
+    ogLocaleAlternate: 'en_US',
+    title: 'Tuzla Gezi Rehberi — Havalimanı Ulaşım, Panonya Gölleri & Gezilecek Yerler',
+    description:
+      'Bosna Hersek Tuzla için ücretsiz çevrimdışı gezi rehberi: TZL havalimanı şehir merkezi ulaşımı (Otobüs 34), Panonya Tuz Gölleri, gezilecek yerler, ne yenir ve konaklama.',
+    h1: 'Tuzla Gezi Rehberi — Bosna Hersek’in Tuz Şehri',
+    bodyHtml: `
+      <p>Vizesiz Bosna Hersek seyahatiniz için ücretsiz ve çevrimdışı kullanılabilen <strong>Tuzla Tour Guide</strong>: 3B harita, havalimanı ulaşımı, Panonya Tuz Gölleri, yöresel yemekler, tarih ve Tuzla Quest keşif oyunu.</p>
+      <section>
+        <h2>Tuzla Havalimanı (TZL) Şehir Merkezi Ulaşım</h2>
+        <p>Tuzla Uluslararası Havalimanı (TZL), şehir merkezine yaklaşık 15 km uzaklıktaki Dubrave bölgesindedir. Merkeze <strong>34 numaralı yerel otobüs hattı</strong> veya taksi ile ulaşabilirsiniz. Şehir içi otobüslerde ödeme genellikle nakit olarak Bosna Hersek Konvertibl Markı (BAM / KM; 1 EUR = 1,95583 KM) ile yapılır.</p>
+      </section>
+      <section>
+        <h2>Tuzla Gezilecek Yerler &amp; Panonya Tuz Gölleri</h2>
+        <ul>
+          <li><strong>Panonya Tuz Gölleri (Panonika):</strong> Şehir merkezinde yer alan eşsiz tuzlu göl kompleksi.</li>
+          <li><strong>Özgürlük Meydanı (Trg slobode) &amp; Tuz Meydanı (Soni trg):</strong> Tuzla’nın köklü tuz tarihini ve sosyal yaşamını yansıtan merkez noktalar.</li>
+          <li><strong>Şehir Parkı &amp; Kral Tvrtko Anıtı:</strong> Dinlenme alanı ve Kulin Ban Fermanı replikası.</li>
+          <li><strong>Kapija &amp; Tarihi Merkez:</strong> Anıtsal tarihî bölge, kafeler ve geleneksel Bosna mutfağı.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Tuzla’da Ne Yenir ve Nerede Kalınır?</h2>
+        <p>Geleneksel Boşnak köftesi (ćevapi), börek çeşitleri (pita) ve yerel kahve durakları için <a href="/food">yemek rehberine</a>; şehir merkezine ve Panonya Gölleri’ne yakın oteller için <a href="/accommodation">konaklama sayfasına</a>; tüm ulaşım ve pratik bilgiler için <a href="/transportation">ulaşım</a> ve <a href="/tour-info">seyahat bilgileri</a> bölümlerine göz atın.</p>
+      </section>`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_NODE,
+        {
+          ...WEBSITE_NODE,
+          inLanguage: ['tr', 'en', 'bs-BA', 'de'],
+        },
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${SITE_URL}/tr#app`,
+          name: 'Tuzla Tour Guide',
+          alternateName: 'Tuzla Gezi Rehberi',
+          url: `${SITE_URL}/tr`,
+          author: { '@id': `${SITE_URL}/#organization` },
+          inLanguage: ['tr', 'en', 'bs-BA', 'de'],
+          applicationCategory: 'TravelApplication',
+          operatingSystem: 'Web, Android, iOS',
+          description:
+            'Bosna Hersek Tuzla için ücretsiz çevrimdışı gezi rehberi: TZL havalimanı ulaşımı, Panonya Tuz Gölleri, gezilecek yerler, yemek ve Tuzla Quest.',
+          offers: {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'BAM',
+            availability: 'https://schema.org/InStock',
+          },
+        },
+        makeBreadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Türkçe', path: '/tr' },
+        ]),
       ],
     },
   },
@@ -612,11 +783,13 @@ function escapeHtml(str) {
 
 function buildHtml(template, route, robots = 'index, follow') {
   const canonicalUrl = `${SITE_URL}${route.path}`;
-  const lang = route.lang || 'bs-BA';
-  const ogLocale = route.ogLocale || (lang === 'en' ? 'en_US' : 'bs_BA');
-  const ogLocaleAlt = route.ogLocaleAlternate || (lang === 'en' ? 'bs_BA' : 'en_US');
-  const bsUrl = lang === 'en' ? `${SITE_URL}/` : canonicalUrl;
-  const enUrl = `${SITE_URL}/en`;
+  const lang = route.lang || 'en';
+  const ogLocale = route.ogLocale || (lang === 'bs-BA' ? 'bs_BA' : 'en_US');
+  const ogLocaleAlt = route.ogLocaleAlternate || (lang === 'bs-BA' ? 'en_US' : 'bs_BA');
+  const enUrl = `${SITE_URL}/`;
+  const bsUrl = `${SITE_URL}/bs`;
+  const deUrl = `${SITE_URL}/de`;
+  const trUrl = `${SITE_URL}/tr`;
   let html = template;
 
   html = html.replace(/<html\s+lang=["'][^"']*["']/i, `<html lang="${escapeHtml(lang)}"`);
@@ -642,7 +815,7 @@ function buildHtml(template, route, robots = 'index, follow') {
   html = html.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '');
   html = html.replace(
     /<link\s+rel="canonical"[^>]*>/i,
-    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">\n  <link rel="alternate" hreflang="bs-BA" href="${escapeHtml(bsUrl)}">\n  <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">\n  <link rel="alternate" hreflang="x-default" href="${escapeHtml(bsUrl)}">`
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">\n  <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">\n  <link rel="alternate" hreflang="bs-BA" href="${escapeHtml(bsUrl)}">\n  <link rel="alternate" hreflang="de" href="${escapeHtml(deUrl)}">\n  <link rel="alternate" hreflang="tr" href="${escapeHtml(trUrl)}">\n  <link rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}">`
   );
   html = html.replace(
     /<meta\s+property="og:locale"[^>]*>/i,
@@ -677,7 +850,15 @@ function buildHtml(template, route, robots = 'index, follow') {
   const jsonLdScript = `<script id="page-jsonld" type="application/ld+json">${JSON.stringify(route.jsonLd)}</script>`;
   html = html.replace('</head>', `  ${jsonLdScript}\n</head>`);
 
-  const prerenderBody = `<div id="root"><article style="max-width:900px;margin:0 auto;padding:32px 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#0f172a;"><header><h1>${escapeHtml(route.h1)}</h1><p><time datetime="${LAST_UPDATED_ISO}">Posljednja izmjena: ${LAST_UPDATED_BS}</time></p></header><main>${route.bodyHtml}</main><footer>${NAV_LINKS_HTML}</footer></article></div>`;
+  const updatedLabel =
+    lang === 'en'
+      ? `Last updated: ${LAST_UPDATED_ISO}`
+      : lang === 'de'
+        ? `Zuletzt aktualisiert: ${LAST_UPDATED_ISO}`
+        : lang === 'tr'
+          ? `Son güncelleme: ${LAST_UPDATED_ISO}`
+          : `Posljednja izmjena: ${LAST_UPDATED_BS}`;
+  const prerenderBody = `<div id="root"><article style="max-width:900px;margin:0 auto;padding:32px 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#0f172a;"><header><h1>${escapeHtml(route.h1)}</h1><p><time datetime="${LAST_UPDATED_ISO}">${updatedLabel}</time></p></header><main>${route.bodyHtml}</main><footer>${NAV_LINKS_HTML}</footer></article></div>`;
   html = html.replace('<div id="root"></div>', prerenderBody);
 
   return html;
@@ -704,10 +885,11 @@ for (const route of ROUTES) {
 
 const notFoundRoute = {
   path: '/404',
-  title: '404 — Stranica nije pronađena | Tuzla Tour Guide',
-  description: 'Tražena stranica ne postoji na Tuzla Tour Guide platformi.',
-  h1: '404 — Stranica nije pronađena',
-  bodyHtml: '<p>Tražena adresa ne postoji ili je premještena. Vratite se na <a href="/">početnu stranicu</a> ili pogledajte dostupne sekcije ispod.</p>',
+  lang: 'en',
+  title: '404 — Page Not Found | Tuzla Tour Guide',
+  description: 'The requested page could not be found on Tuzla Tour Guide.',
+  h1: '404 — Page Not Found',
+  bodyHtml: '<p>The requested URL does not exist or has been moved. Return to the <a href="/">home page</a> or browse the available sections below.</p>',
   jsonLd: {
     '@context': 'https://schema.org',
     '@graph': [WEBSITE_NODE],

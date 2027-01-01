@@ -25,7 +25,13 @@ const ORGANIZATION_NODE = {
     '@type': 'ContactPoint',
     contactType: 'customer support',
     url: `${SITE_URL}/contact`,
-    availableLanguage: ['bs-BA', 'en', 'de', 'tr'],
+    availableLanguage: ['en', 'bs-BA', 'de', 'tr'],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '10:00',
+      closes: '22:00',
+    },
   },
   areaServed: 'Tuzla, Bosna i Hercegovina',
 };
@@ -54,13 +60,13 @@ function makeBreadcrumb(items: Array<{ name: string; path: string }>) {
 export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
   '/': {
     path: '/',
-    title: 'Tuzla Tour Guide — interaktivni vodič kroz Tuzlu',
+    title: 'Tuzla Tour Guide — Interactive Travel Guide to Tuzla',
     description:
-      'Istražite Tuzlu i Panonska jezera uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.',
+      'Explore Tuzla, Bosnia and Herzegovina with our free interactive PWA travel guide featuring a 3D map, transport info, accommodation, local food, history, and the Tuzla Quest QR game.',
     h1: 'Tuzla Tour Guide',
-    subtitle: 'Interaktivni vodič kroz Tuzlu sa 3D mapom, praktičnim informacijama i Tuzla Quest programom.',
+    subtitle: 'Free interactive travel guide to Tuzla with 3D map, practical travel info, and the Tuzla Quest QR game.',
     lastUpdated: LAST_UPDATED_ISO,
-    lastUpdatedDisplay: LAST_UPDATED_DISPLAY_BS,
+    lastUpdatedDisplay: LAST_UPDATED_DISPLAY_EN,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -73,11 +79,11 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
           alternateName: 'Tuzla Tour',
           url: `${SITE_URL}/`,
           author: { '@id': `${SITE_URL}/#organization` },
-          inLanguage: ['bs-BA', 'en', 'de', 'tr'],
+          inLanguage: ['en', 'bs-BA', 'de', 'tr'],
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web, Android, iOS',
           description:
-            'Besplatni interaktivni vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest. Dostupan u potpunosti na bosanskom (bs-BA) i engleskom (en) jeziku, uz dodatne prijevode na njemački (de) i turski (tr) jezik (oko 85% prevedeno).',
+            'Free interactive travel guide to Tuzla with 3D map, transport, accommodation, local food, history, and the Tuzla Quest GPS/QR game. Fully available in English (en) and Bosnian (bs-BA), with additional support for German (de) and Turkish (tr) (~85% translated).',
           offers: {
             '@type': 'Offer',
             price: '0.00',
@@ -102,6 +108,68 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
             },
           },
         },
+      ],
+    },
+  },
+  '/bs': {
+    path: '/bs',
+    title: 'Tuzla Tour Guide — interaktivni vodič kroz Tuzlu (Bosanski)',
+    description:
+      'Istražite Tuzlu i Panonska jezera uz besplatni interaktivni vodič, 3D mapu, liniju 34 sa aerodroma TZL, smještaj, lokalnu hranu, historiju i Tuzla Quest.',
+    h1: 'Tuzla Tour Guide',
+    subtitle: 'Besplatni interaktivni vodič kroz Tuzlu sa 3D mapom, praktičnim informacijama i Tuzla Quest programom.',
+    lastUpdated: LAST_UPDATED_ISO,
+    lastUpdatedDisplay: LAST_UPDATED_DISPLAY_BS,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [ORGANIZATION_NODE, WEBSITE_NODE],
+    },
+  },
+  '/de': {
+    path: '/de',
+    title: 'Tuzla Reiseführer — Flughafen Transfer, Panonische Seen & Sehenswürdigkeiten',
+    description:
+      'Kostenloser interaktiver Offline-Reiseführer für Tuzla (Bosnien): Bus 34 Transfer vom Flughafen TZL, Panonische Seen (Panonika), Sehenswürdigkeiten, Hotels, Essen und Tuzla Quest.',
+    h1: 'Tuzla Reiseführer (Deutsch)',
+    subtitle: 'Ihr interaktiver Offline-Guide für einen Wochenendtrip nach Tuzla: Flughafen-Transfer, Seen, Altstadt & Karte.',
+    lastUpdated: LAST_UPDATED_ISO,
+    lastUpdatedDisplay: '1. Januar 2027',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_NODE,
+        {
+          ...WEBSITE_NODE,
+          inLanguage: ['de', 'en', 'bs-BA', 'tr'],
+        },
+        makeBreadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Deutsch', path: '/de' },
+        ]),
+      ],
+    },
+  },
+  '/tr': {
+    path: '/tr',
+    title: 'Tuzla Gezi Rehberi — Havalimanı Ulaşım, Panonya Gölleri & Gezilecek Yerler',
+    description:
+      'Bosna Hersek Tuzla için ücretsiz çevrimdışı gezi rehberi: TZL havalimanı şehir merkezi ulaşımı (Otobüs 34), Panonya Tuz Gölleri, gezilecek yerler, ne yenir ve konaklama.',
+    h1: 'Tuzla Gezi Rehberi (Türkçe)',
+    subtitle: 'Vizesiz Bosna Hersek seyahatiniz için Tuzla’da ulaşım, Panonya Gölleri, yemek ve 3B harita rehberi.',
+    lastUpdated: LAST_UPDATED_ISO,
+    lastUpdatedDisplay: '1 Ocak 2027',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_NODE,
+        {
+          ...WEBSITE_NODE,
+          inLanguage: ['tr', 'en', 'bs-BA', 'de'],
+        },
+        makeBreadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Türkçe', path: '/tr' },
+        ]),
       ],
     },
   },

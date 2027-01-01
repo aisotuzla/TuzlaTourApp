@@ -1,7 +1,7 @@
 {
   "name": "Tuzla Tour Guide",
   "short_name": "Tuzla Guide",
-  "description": "Bosanski interaktivni vodič kroz Tuzlu sa GPS mapom, QR potragom, audio vodičem i informacijama o gradu.",
+  "description": "Free interactive travel guide to Tuzla with 3D GPS map, QR quest, audio guide, and local city info.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -11,7 +11,7 @@
   "background_color": "#000000",
   "theme_color": "#1e3a8a",
   "categories": ["travel", "navigation", "entertainment", "lifestyle", "education"],
-  "lang": "bs-BA",
+  "lang": "en",
   "dir": "ltr",
   "icons": [
     {
@@ -66,7 +66,7 @@
     {
       "name": "Tuzla Quest",
       "short_name": "Tuzla Quest",
-      "description": "Istražite znamenitosti Tuzle uz pomoč pametne tehnologije (Geolokacije i QR kodova), napredujte kroz igru Potrage i osvojite nagrade",
+      "description": "Explore Tuzla landmarks with GPS & QR codes, progress through the Quest, and earn rewards",
       "url": "/quest",
       "icons": [
         {
@@ -78,9 +78,9 @@
       ]
     },
     {
-      "name": "3D GPS mapa i navigacija",
-      "short_name": "GPS mapa",
-      "description": "Krećite se Tuzlom putem 3D mape, ruta i offline podrške",
+      "name": "3D GPS Map & Navigation",
+      "short_name": "GPS Map",
+      "description": "Navigate Tuzla with 3D maps, routes, and offline support",
       "url": "/map",
       "icons": [
         {
@@ -92,9 +92,9 @@
       ]
     },
     {
-      "name": "Prevoz",
-      "short_name": "Prevoz",
-      "description": "Informacije o autobusima, taksijima i prevozu u Tuzli",
+      "name": "Transportation",
+      "short_name": "Transport",
+      "description": "Buses, airport line 34, taxis, and car rentals in Tuzla",
       "url": "/transportation",
       "icons": [
         {
@@ -106,9 +106,9 @@
       ]
     },
     {
-      "name": "Lični planer putovanja",
-      "short_name": "Planer",
-      "description": "Organizujte boravak i pratite mjesta koja želite posjetiti",
+      "name": "Personal Trip Planner",
+      "short_name": "Planner",
+      "description": "Organize your stay, events, and places to visit",
       "url": "/planner",
       "icons": [
         {

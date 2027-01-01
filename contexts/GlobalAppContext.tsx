@@ -24,11 +24,16 @@ const GlobalAppContext = createContext<GlobalAppContextProps | undefined>(undefi
 
 export const GlobalAppProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [lang, setLang] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'bs';
+    if (typeof window === 'undefined') return 'en';
+    const path = window.location.pathname.replace(/\/+$/, '');
+    if (path === '/bs') return 'bs';
+    if (path === '/de') return 'de';
+    if (path === '/tr') return 'tr';
+    if (path === '/en') return 'en';
     const requested = new URLSearchParams(window.location.search).get('lang');
     return requested === 'en' || requested === 'bs' || requested === 'de' || requested === 'tr'
       ? requested
-      : 'bs';
+      : 'en';
   });
   const [unlockedRewards, setUnlockedRewards] = useState<string[]>([]);
   const [hasLoadedUnlocked, setHasLoadedUnlocked] = useState(false);

@@ -1,39 +1,44 @@
 <!DOCTYPE html>
-<html lang="bs-BA">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="msvalidate.01" content="E8DEDA3B95C2B80BF7396CD281E22B08" />
+  <meta name="google-site-verification" content="uw8odJ2QU1mTJUqJCg8qTyjMINbG7NYf9nhS6qXGQVU" />
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, viewport-fit=cover, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes">
   <meta name="theme-color" content="#1e3a8a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="robots" content="index, follow">
-  <title>Tuzla Tour Guide — interaktivni vodič kroz Tuzlu</title>
+  <title>Tuzla Tour Guide — Interactive Travel Guide to Tuzla</title>
   <meta name="description"
-    content="Istražite Grad Tuzlu uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.">
-  <meta name="google-site-verification" content="uw8odJ2QU1mTJUqJCg8qTyjMINbG7NYf9nhS6qXGQVU" />
+    content="Explore Tuzla, Bosnia and Herzegovina with our free interactive PWA travel guide featuring a 3D map, transport info, accommodation, local food, history, and the Tuzla Quest QR game.">
   <link rel="canonical" href="https://tuzlatour.vercel.app/">
-  <link rel="alternate" hreflang="bs-BA" href="https://tuzlatour.vercel.app/">
-  <link rel="alternate" hreflang="en" href="https://tuzlatour.vercel.app/en">
+  <link rel="alternate" hreflang="en" href="https://tuzlatour.vercel.app/">
+  <link rel="alternate" hreflang="bs-BA" href="https://tuzlatour.vercel.app/bs">
+  <link rel="alternate" hreflang="de" href="https://tuzlatour.vercel.app/de">
+  <link rel="alternate" hreflang="tr" href="https://tuzlatour.vercel.app/tr">
   <link rel="alternate" hreflang="x-default" href="https://tuzlatour.vercel.app/">
+
+  <!-- Ahrefs Web Analytics -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="P+lk7EXUy8BFvmCXOgyL+Q" async></script>
 
   <!-- OpenGraph Metadata for AI and Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tuzlatour.vercel.app/">
-  <meta property="og:title" content="Tuzla Tour Guide — interaktivni vodič kroz Tuzlu">
+  <meta property="og:title" content="Tuzla Tour Guide — Interactive Travel Guide to Tuzla">
   <meta property="og:description"
-    content="Istražite Grad Tuzlu uz interaktivni turistički vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.">
+    content="Explore Tuzla, Bosnia and Herzegovina with our free interactive PWA travel guide featuring a 3D map, transport info, accommodation, local food, history, and the Tuzla Quest QR game.">
   <meta property="og:image" content="https://tuzlatour.vercel.app/assets/slaptz.webp">
-  <meta property="og:locale" content="bs_BA">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bs_BA">
   <meta property="og:site_name" content="Tuzla Tour Guide">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tuzla Tour Guide — interaktivni vodič kroz Tuzlu">
+  <meta name="twitter:title" content="Tuzla Tour Guide — Interactive Travel Guide to Tuzla">
   <meta name="twitter:description"
-    content="Istražite Grad Tuzlu uz interaktivni vodič, informacije o prevozu, smještaju, lokalnoj hrani, historiji i Tuzla Quest program.">
+    content="Explore Tuzla, Bosnia and Herzegovina with our free interactive PWA travel guide featuring a 3D map, transport info, accommodation, local food, history, and the Tuzla Quest QR game.">
   <meta name="twitter:image" content="https://tuzlatour.vercel.app/assets/slaptz.webp">
 
   <link rel="manifest" href="/manifest.json">
@@ -68,17 +73,30 @@
           "@type": "ContactPoint",
           "contactType": "customer support",
           "url": "https://tuzlatour.vercel.app/contact",
-          "availableLanguage": ["bs-BA", "en", "de", "tr"]
+          "availableLanguage": ["en", "bs-BA", "de", "tr"],
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "22:00"
+          }
         },
-        "areaServed": "Tuzla, Bosna i Hercegovina",
-        "Working hours": "10:00-22:00"
+        "areaServed": "Tuzla, Bosnia and Herzegovina"
       },
       {
         "@type": "WebSite",
         "@id": "https://tuzlatour.vercel.app/#website",
         "name": "Tuzla Tour Guide",
         "url": "https://tuzlatour.vercel.app/",
-        "inLanguage": ["bs-BA", "en", "de", "tr"],
+        "inLanguage": ["en", "bs-BA", "de", "tr"],
         "publisher": {
           "@id": "https://tuzlatour.vercel.app/#organization"
         }
@@ -92,10 +110,10 @@
         "author": {
           "@id": "https://tuzlatour.vercel.app/#organization"
         },
-        "inLanguage": ["bs-BA", "en", "de", "tr"],
+        "inLanguage": ["en", "bs-BA", "de", "tr"],
         "applicationCategory": "TravelApplication",
         "operatingSystem": "Web, Android, iOS",
-        "description": "Besplatni interaktivni vodič kroz Tuzlu sa mapom, prevozom, smještajem, gastronomijom, historijom i GPS igrom Tuzla Quest. Dostupan u potpunosti na bosanskom (bs-BA) i engleskom (en) jeziku, te kao dodatna podrška na njemačkom (de) i turskom (tr) jeziku (oko 85% prevedeno).",
+        "description": "Free interactive travel guide to Tuzla with 3D map, transport, accommodation, local food, history, and the Tuzla Quest GPS/QR game. Fully available in English (en) and Bosnian (bs-BA), with additional support for German (de) and Turkish (tr) (~85% translated).",
         "offers": {
           "@type": "Offer",
           "price": "0.00",

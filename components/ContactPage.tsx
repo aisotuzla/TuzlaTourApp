@@ -36,6 +36,7 @@ const copy: Record<
     privacyNote: string;
     privacyLink: string;
     cookieLink: string;
+    hoursLabel: string;
   }
 > = {
   bs: {
@@ -69,6 +70,7 @@ const copy: Record<
     privacyNote: 'Nemojte slati lozinke, tajne ključeve ni nepotrebne identifikacione dokumente.',
     privacyLink: 'Politika privatnosti',
     cookieLink: 'Politika kolačića',
+    hoursLabel: 'Radno vrijeme: 10:00 – 22:00 (svaki dan)',
   },
   en: {
     badge: 'AISO Tuzla — Tuzla Tour Guide',
@@ -101,6 +103,7 @@ const copy: Record<
     privacyNote: 'Please do not send passwords, secret keys, or unnecessary ID documents.',
     privacyLink: 'Privacy Policy',
     cookieLink: 'Cookie Policy',
+    hoursLabel: 'Support hours: 10:00 AM – 10:00 PM (daily)',
   },
   de: {
     badge: 'AISO Tuzla — Tuzla Tour Guide',
@@ -133,6 +136,7 @@ const copy: Record<
     privacyNote: 'Bitte senden Sie keine Passwörter, geheimen Schlüssel oder unnötigen Ausweisdokumente.',
     privacyLink: 'Datenschutzerklärung',
     cookieLink: 'Cookie-Richtlinie',
+    hoursLabel: 'Erreichbarkeit: 10:00 – 22:00 Uhr (täglich)',
   },
   tr: {
     badge: 'AISO Tuzla — Tuzla Tour Guide',
@@ -165,6 +169,7 @@ const copy: Record<
     privacyNote: 'Lütfen şifre, gizli anahtar veya gereksiz kimlik belgeleri göndermeyin.',
     privacyLink: 'Gizlilik Politikası',
     cookieLink: 'Çerez Politikası',
+    hoursLabel: 'Çalışma saatleri: 10:00 – 22:00 (her gün)',
   },
 };
 
@@ -241,6 +246,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
               aisotuzla@gmail.com
             </a>
             <span>@AIsoTuzlabot</span>
+            <span className="text-slate-500">• {t.hoursLabel}</span>
           </div>
         </section>
 
